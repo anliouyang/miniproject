@@ -126,3 +126,12 @@ coach:
     engagement_pattern: true
     process_deviation: true
     sustainability: true
+
+# --- Section 16: Review ---
+review:
+  custom_checks:
+    - "A requirement marked 'verified in sprint N' must cite a TST- that reads real shipped data — reject tautological tests (a helper asserted against itself)."
+    - "Every feature branch forks from the integration branch before its first commit — no stacked branches (sprint-1 deviation, DEC-005)."
+    - "All declared review perspectives must run before the DELIVER Gate — a two-perspective review is not 'reviewed'."
+    - "Review subagents write probe/scratch files outside the project tree, never in the working tree."
+    - "Set an artefact's status when the Gate approves it, not when the file is first written."
