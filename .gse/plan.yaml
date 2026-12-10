@@ -46,6 +46,12 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-10T12:20:00Z"
       notes: "9 REQs approved (6 functional, 3 non-functional); OQ-002 resolved (alphabetical tie-break); requirements-analyst pass applied 13 corrections, incl. splitting REQ-102's CI target and de-pinning REQ-002 criterion 2"
+    - activity: fix
+      completed_at: "2026-12-10T16:00:00Z"
+      notes: "Review findings applied: canonical-key dedupe, data-integrity test, policy test, lang threading, locale-free tie-break. Deferred RVW-042/043 to TASK-015/016."
+    - activity: review
+      completed_at: "2026-12-10T15:55:00Z"
+      notes: "Adversarial pair (devil's advocate + code reviewer): 1 HIGH, 6 MEDIUM, 8 LOW. All HIGH/MEDIUM fixed; 2 MEDIUM deferred with pool tasks."
     - activity: produce
       completed_at: "2026-12-10T15:33:00Z"
       notes: "4/4 tasks: TASK-009 (125 tag links), TASK-005 (vitest+eslint baseline), TASK-001 (filter extracted), TASK-002 (ranking). 26 tests, 95.45% coverage on new modules."
@@ -55,8 +61,8 @@ workflow:
     - activity: design
       completed_at: "2026-12-10T14:10:00Z"
       notes: "DES-001 filter extraction, DES-002 composed recommendDinner, DES-003 display-name tie-break; security pass raised REQ-104 (RVW-020) and hardened TASK-008"
-  active: review
-  pending: [review, deliver]
+  active: deliver
+  pending: [deliver]
   skipped:
     - activity: preview
       reason: "Sprint 1 delivers no user interface — the visible « Dinner tonight » screen is TASK-003 in sprint 2. Nothing to mock up."

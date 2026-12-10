@@ -10,15 +10,15 @@ items:
       implements: [REQ-002]
       derives_from: [INT-001, GAP-01]
     acceptance_criteria: "filterRecipes is exported from src/lib; RecipesPage imports it instead of defining it; identical behaviour on the card's filter examples (Vegetarian + Quick → 2 recipes; + Chinese → 0); a test existed and passed before the move and still passes after, with the same assertions unedited."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T16:00:00Z"
     origin: plan
     origin_ref: "GAP-01"
     git:
       branch: gse/sprint-01/feat/extract-filter-recipes
-      branch_status: active
+      branch_status: merged
       worktree: null
       worktree_status: null
       last_commit: null
@@ -45,15 +45,15 @@ items:
       implements: [REQ-002, REQ-101]
       derives_from: [INT-001, GAP-02]
     acceptance_criteria: "Table-driven tests cover: zero-missing first; ties alphabetical; 'scallions' matching 'spring onions'; 12 matches → 10 shown; 7 matches → 7 shown; empty pantry → all recipes at equal missing count. 80% line coverage on the new pure modules."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T16:00:00Z"
     origin: plan
     origin_ref: "GAP-02"
     git:
       branch: gse/sprint-01/feat/ranking-pure-functions
-      branch_status: active
+      branch_status: merged
       worktree: null
       worktree_status: null
       last_commit: null
@@ -150,15 +150,15 @@ items:
       implements: [REQ-101, REQ-102]
       derives_from: [INT-001, GAP-05]
     acceptance_criteria: "npm test runs vitest; npm run lint runs ESLint; both exit 0 on a clean tree; typecheck and build still pass; no new 'any' introduced by the config change."
-    status: review
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T16:00:00Z"
     origin: plan
     origin_ref: "GAP-05"
     git:
       branch: gse/sprint-01/chore/test-lint-baseline
-      branch_status: active
+      branch_status: merged
       worktree: null
       worktree_status: null
       last_commit: null
@@ -290,15 +290,15 @@ items:
       implements: [REQ-004]
       derives_from: [INT-001, GAP-09]
     acceptance_criteria: "All 53 recipes carry at least one tag in each of the four categories (cuisine, diet, time investment, meal type). The demo filters resolve against the whole library, not just a prepared subset. Recorded as DEC-003, overriding the frozen card's demo-only rule."
-    status: review
+    status: done
     requires_review: false
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T16:00:00Z"
     origin: plan
     origin_ref: "GAP-09"
     git:
       branch: gse/sprint-01/chore/tag-recipe-library
-      branch_status: active
+      branch_status: merged
       worktree: null
       worktree_status: null
       last_commit: null
@@ -489,3 +489,73 @@ items:
     created: "2026-12-10T14:25:00Z"
     updated: "2026-12-10T14:25:00Z"
 
+
+  - id: TASK-015
+    title: "Tighten lint so warnings can fail the build"
+    description: "npm run lint runs `eslint .` with no --max-warnings, so rules set to `warn` are inert. no-console is disabled for all of src/** — including the files where REQ-104 will need to surface failures. Raised as RVW-042 by the code reviewer."
+    artefact_type: config
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-102]
+      derives_from: [RVW-042]
+    acceptance_criteria: "npm run lint -- --max-warnings 0 exits 0 on the delivered tree; no-unused-vars is an error or the warning budget is explicit; no-console is relaxed per-file rather than across src/**."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-042"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T16:00:00Z"
+    updated: "2026-12-10T16:00:00Z"
+
+  - id: TASK-016
+    title: "A selected tag carried by no candidate must empty the filter, not widen it"
+    description: "filterRecipes builds its AND-groups only from tags present on the input recipes, so a selected tag no candidate carries contributes no constraint and the result is wider than requested. Inherited verbatim from RecipesPage; the extraction was required to preserve behaviour (REQ-005), so the fix is deliberately outside this sprint."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-002]
+      derives_from: [RVW-043, RVW-048, RVW-049, RVW-050]
+    acceptance_criteria: "Selecting a tag id that no recipe carries returns an empty list; the category grouping comes from the tag catalogue, not the candidate list; a test covers the case."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-043"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T16:00:00Z"
+    updated: "2026-12-10T16:00:00Z"
