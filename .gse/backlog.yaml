@@ -1,7 +1,3 @@
-# GSE-One Unified Backlog
-# Single source of truth for all work items (TASK).
-# Items are either in the pool (sprint: null) or assigned to a sprint.
-
 items:
   - id: TASK-001
     title: "Lift filterRecipes out of RecipesPage into a pure, testable module"
@@ -294,7 +290,7 @@ items:
       implements: [REQ-004]
       derives_from: [INT-001, GAP-09]
     acceptance_criteria: "All 53 recipes carry at least one tag in each of the four categories (cuisine, diet, time investment, meal type). The demo filters resolve against the whole library, not just a prepared subset. Recorded as DEC-003, overriding the frozen card's demo-only rule."
-    status: planned
+    status: review
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -302,19 +298,19 @@ items:
     origin_ref: "GAP-09"
     git:
       branch: gse/sprint-01/chore/tag-recipe-library
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     test_evidence:
-      status: absent
+      status: pass
       campaign_ref: null
-      timestamp: null
-      pass_rate: null
+      timestamp: "2026-12-10T14:35:00Z"
+      pass_rate: 100
       code_coverage: null
-      summary: null
+      summary: "125 tag links added; all 53 recipes now carry cuisine, diet, time investment and meal type; typecheck and build green"
     created: "2026-12-10T11:09:17Z"
     updated: "2026-12-10T11:09:17Z"
 
@@ -353,7 +349,6 @@ items:
     created: "2026-12-10T11:09:17Z"
     updated: "2026-12-10T11:09:17Z"
 
-
   - id: TASK-011
     title: "Repair paragraph-shaped ingredient lines in the seed data"
     description: "At least three recipes (Banana Bread, Beef Flatbread, Sauce-Glazed Pancake) store their whole dry/wet-mix text as a single ingredient line. They rank near the top of the recommendation and would render unreadable missing-ingredient text during the demo. Found while verifying REQ-002 criterion 1."
@@ -388,7 +383,6 @@ items:
       summary: null
     created: "2026-12-10T12:15:00Z"
     updated: "2026-12-10T12:15:00Z"
-
 
   - id: TASK-012
     title: "Accessibility baseline for the recommendation screen"
@@ -494,3 +488,4 @@ items:
       summary: null
     created: "2026-12-10T14:25:00Z"
     updated: "2026-12-10T14:25:00Z"
+
