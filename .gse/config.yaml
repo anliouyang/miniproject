@@ -5,6 +5,7 @@
 project:
   name: "KitchenMate"
   domain: "web"
+  app_dir: "Home&Food"                 # app package root (package.json, package-lock.json, src, vite.config.ts). The four pre-merge checks, the dependency audit, and CI (TASK-007) run here.
 
 # --- Section 2: Lifecycle ---
 lifecycle:
@@ -61,7 +62,7 @@ git:
   commit_convention: gse
   tag_on_deliver: true
   cleanup_on_deliver: true
-  pre_merge_check: "npm run typecheck && npm test && npm run lint && npm run build"
+  pre_merge_check: "cd 'Home&Food' && npm run typecheck && npm test && npm run lint && npm run build"
   post_tag_hook: ""
   rollback_on_deploy_failure: true
   backup_before_destructive: true
