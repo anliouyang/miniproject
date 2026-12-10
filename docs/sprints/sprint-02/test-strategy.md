@@ -16,7 +16,7 @@ gse:
 # Test Definitions — Sprint 2
 
 > Strategy and test data carried from sprint 1. TST definitions stay in the sprint
-> that wrote them; sprint 2 adds its own (TST-020 onward).
+> that wrote them; sprint 2 adds its own (TST-045 onward).
 
 ## Test Strategy
 
@@ -39,90 +39,90 @@ gse:
 
 ## Integration Tests (new this cycle)
 
-### TST-020 — « Dinner tonight » renders the card's ranking
+### TST-045 — « Dinner tonight » renders the card's ranking
 
 - **Validates:** REQ-002 (criterion 1)
 - **Component:** the Planner's « Dinner tonight » section → `filterRecipes` + `recommendDinner`
 - **Level:** integration
 - **Note:** with the card's pantry, 10 recipes render and Mapo tofu (1 missing) precedes ratatouille (3 missing).
 
-### TST-021 — A filter change narrows the list; an empty combination shows the empty state
+### TST-046 — A filter change narrows the list; an empty combination shows the empty state
 
 - **Validates:** REQ-002 (criterion 2)
 - **Component:** the « Dinner tonight » section + `FilterBar`
 - **Level:** integration
 - **Note:** the card's required single integration test — Vegetarian + Quick narrows to the two named recipes; adding Chinese shows the explicit empty state.
 
-### TST-022 — A zero-missing recipe shows « can cook now »
+### TST-047 — A zero-missing recipe shows « can cook now »
 
 - **Validates:** REQ-002 (criterion 3)
 - **Component:** the « Dinner tonight » section
 - **Level:** integration
 - **Note:** with Sichuan pepper added to the pantry, Mapo tofu shows « can cook now ».
 
-### TST-023 — The list caps at 10 when more match and shows all when fewer
+### TST-048 — The list caps at 10 when more match and shows all when fewer
 
 - **Validates:** REQ-002 (criterion 4)
 - **Component:** the « Dinner tonight » section
 - **Level:** integration
 
-### TST-024 — Adding a recipe's missing ingredients creates exactly one row
+### TST-049 — Adding a recipe's missing ingredients creates exactly one row
 
 - **Validates:** REQ-003 (criterion 1)
 - **Component:** the « Dinner tonight » action → the shopping list
 - **Level:** integration
 
-### TST-025 — Adding the same recipe again does not duplicate rows
+### TST-050 — Adding the same recipe again does not duplicate rows
 
 - **Validates:** REQ-003 (criterion 2)
 - **Component:** the add-missing action, against the uniqueness key chosen in DESIGN
 - **Level:** integration
 
-### TST-026 — A checked item survives a reload
+### TST-051 — A checked item survives a reload
 
 - **Validates:** REQ-003 (criterion 3)
 - **Component:** the shopping list + `localStorage`
 - **Level:** integration
 
-### TST-027 — A duplicate pantry name keeps one row (case-insensitive)
+### TST-052 — A duplicate pantry name keeps one row (case-insensitive)
 
 - **Validates:** REQ-001 (criteria 1, 2)
 - **Component:** the pantry add path
 - **Level:** integration
 
-### TST-028 — Pantry rows survive a reload and a removal persists
+### TST-053 — Pantry rows survive a reload and a removal persists
 
 - **Validates:** REQ-001 (criteria 3, 4)
 - **Component:** the pantry + `localStorage`
 - **Level:** integration
 
-### TST-029 — The planner keeps its week slots across the recommendation work
+### TST-054 — The planner keeps its week slots across the recommendation work
 
 - **Validates:** REQ-005 (criterion 1)
 - **Component:** the Planner page, exercised after the recommendation is wired in
 - **Level:** integration
 - **Note:** the regression baseline is written and green **before** the refactor (TASK-006), then re-run unchanged after.
 
-### TST-030 — The shopping list keeps its rows and check states
+### TST-055 — The shopping list keeps its rows and check states
 
 - **Validates:** REQ-005 (criterion 2)
 - **Component:** the shopping list, after the recommendation is wired in
 - **Level:** integration
 
-### TST-031 — The recipes screen lists the same recipes as before
+### TST-056 — The recipes screen lists the same recipes as before
 
 - **Validates:** REQ-005 (criterion 3)
 - **Component:** the Recipes screen, unchanged
 - **Level:** integration
 
-### TST-032 — A forced write failure sets a visible error state
+### TST-057 — A forced write failure sets a visible error state
 
 - **Validates:** REQ-104
 - **Component:** `LocalDb.persist()` / the app shell error state
 - **Level:** unit
 - **Note:** forces the store write to throw and asserts an error state is set — not a console-only `warn`.
 
-### TST-033 — The failure message renders in the app shell
+### TST-058 — The failure message renders in the app shell
 
 - **Validates:** REQ-104
 - **Component:** the app shell
@@ -130,7 +130,7 @@ gse:
 
 ## E2E Tests (new this cycle)
 
-### TST-034 — The ARM64 image builds from `Home&Food/` and serves the app
+### TST-059 — The ARM64 image builds from `Home&Food/` and serves the app
 
 - **Validates:** REQ-103
 - **Component:** `Home&Food/Dockerfile` (build context `Home&Food/`, DEC-007)
@@ -139,7 +139,7 @@ gse:
 
 ## Policy Tests (new this cycle)
 
-### TST-035 — The four checks and the audit run in `Home&Food/`
+### TST-060 — The four checks and the audit run in `Home&Food/`
 
 - **Validates:** REQ-102 (TASK-019)
 - **Enforces:** DEC-007 / GAP-11 — the app directory is `Home&Food/`, not the repo root
@@ -151,7 +151,7 @@ gse:
 | Requirement | Why not now | Where |
 |---|---|---|
 | REQ-006 (Restaurants hidden) | TASK-010 deferred to a later cycle (DEC-008) | later cycle |
-| REQ-102 (CI parity form) | TASK-007 deferred to a later cycle (DEC-008); the local four-check form is verified by TST-035 | later cycle |
+| REQ-102 (CI parity form) | TASK-007 deferred to a later cycle (DEC-008); the local four-check form is verified by TST-060 | later cycle |
 
 ## Carried from sprint 1
 

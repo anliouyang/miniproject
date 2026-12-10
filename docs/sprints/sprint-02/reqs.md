@@ -136,7 +136,7 @@ gse:
 - **Feature:** navigation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — verification deferred to a later cycle (TASK-010, DEC-008)
 - **Verified in:** a later cycle (TASK-010 deferred by DEC-008)
 - **Type:** functional
 - **Actor:** the household cook
@@ -170,7 +170,7 @@ gse:
 - **Feature:** engineering
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — checks now run from `Home&Food/` (TASK-019); the CI form is deferred (DEC-008)
 - **Verified in:** sprint 1 locally (TASK-005), invoked from `Home&Food/` since sprint 2 (TASK-019); CI parity deferred to a later cycle (TASK-007, DEC-008)
 - **Type:** non-functional
 - **Category:** maintainability
@@ -185,7 +185,7 @@ gse:
 - **Feature:** engineering
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — build context set to `Home&Food/` (DEC-007)
 - **Verified in:** sprint 2 (TASK-008)
 - **Type:** non-functional
 - **Category:** compatibility

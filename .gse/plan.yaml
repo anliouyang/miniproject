@@ -36,8 +36,8 @@ tasks:
 
 budget:
   total: 12
-  consumed: 0
-  remaining: 12
+  consumed: 1
+  remaining: 11
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -58,9 +58,11 @@ workflow:
     - activity: tests
       completed_at: "2026-12-10T14:11:04Z"
       notes: "Strategy updated: 16 new TSTs (TST-020..035) at integration/E2E/policy. Ran ahead of reqs/design/preview at the user's request."
-  active: design
-  pending: [preview, produce, review, deliver]
-  skipped: []
+  active: produce
+  pending: [design, review, deliver]
+  skipped:
+    - activity: preview
+      reason: "User chose to proceed without a preview at the first TASK of sprint 2 (TASK-019 is a config fix with no UI). DESIGN is still owed before TASK-004."
 
 coherence:
   last_evaluated: "2026-12-10T14:06:05Z"
