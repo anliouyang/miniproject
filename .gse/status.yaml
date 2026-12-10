@@ -86,6 +86,15 @@ workflow_observations:
     timestamp: "2026-12-10T11:35:00Z"
     sprint: 1
     summarized: false
+  - axis: workflow_health
+    moment: activity_close:/gse:reqs
+    decision: skip
+    severity: none
+    observation: "The requirements-analyst pass returned 4 HIGH findings, all resolved before approval (REQ-102's CI target was unverifiable in sprint 1; REQ-002 criterion 2 would have failed on correct code after bulk tagging). The delegated pass worked as designed — no process deviation to report."
+    evidence: "docs/sprints/sprint-01/reqs.md revised between draft and approval; DEC-004 recorded"
+    timestamp: "2026-12-10T12:20:00Z"
+    sprint: 1
+    summarized: false
   - axis: profile_calibration
     moment: recovery_check_end
     decision: skip
