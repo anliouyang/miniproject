@@ -5,9 +5,9 @@ gse:
   branch: gse/sprint-02/integration
   elicitation_summary: "User's own words, asked as 'what would make this feature wrong even if it technically works?': 'the recommendation is based on the shopping list or an outdated pantry list'. Agent reformulation: correctness of the recommendation is about the SOURCE of truth — it must read the pantry as it currently is, at the moment of asking, and must never derive availability from the shopping list nor serve a ranking computed from a stale pantry. The coupling this creates is itself tested (REQ-002 criterion 9): pushing missing ingredients to the shopping list must not alter the pantry or the ranking. Other quality expectations surfaced: honesty of the missing count, no invisible exclusions caused by incomplete tags, and no fiddly interaction at 6pm. The frozen project card (docs/project.md v8) supplies the functional detail; this elicitation adds the freshness/no-shopping-list constraint that the card leaves implicit."
   traces:
-    derives_from: [PLN-001, INT-001]
-    decided_by: [DEC-003]
-  status: seeded
+    derives_from: [PLN-002, INT-001]
+    decided_by: [DEC-003, DEC-006, DEC-007, DEC-008]
+  status: approved
   carried_from: 1
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -137,7 +137,7 @@ gse:
 - **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
-- **Verified in:** sprint 2 (TASK-010)
+- **Verified in:** a later cycle (TASK-010 deferred by DEC-008)
 - **Type:** functional
 - **Actor:** the household cook
 - **Capability:** not be offered a screen that is out of scope for this slice
@@ -171,12 +171,12 @@ gse:
 - **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
-- **Verified in:** sprint 1 locally (TASK-005); CI parity in sprint 2 (TASK-007)
+- **Verified in:** sprint 1 locally (TASK-005), invoked from `Home&Food/` since sprint 2 (TASK-019); CI parity deferred to a later cycle (TASK-007, DEC-008)
 - **Type:** non-functional
 - **Category:** maintainability
 - **Metric:** the four project checks — typecheck, test, lint, build — plus the count of new `any` types introduced
-- **Target:** all four pass **locally** on the sprint-1 delivered commit; CI parity is verified when TASK-007 lands in sprint 2; no new `any` introduced
-- **Measurement:** the local run log of the four commands on the delivered commit; the CI run log replaces it from sprint 2 onward
+- **Target:** all four pass **locally** on the delivered commit, invoked from `Home&Food/` (TASK-019); CI parity is verified when TASK-007 lands in a later cycle (DEC-008); no new `any` introduced
+- **Measurement:** the local run log of the four commands from `Home&Food/`; the CI run log replaces it when TASK-007 lands
 - **Priority:** Must
 - **Traces:** derives_from (TASK-005, TASK-007) | tested_by (—) | supersedes (—) | superseded_by (—)
 
@@ -190,7 +190,7 @@ gse:
 - **Type:** non-functional
 - **Category:** compatibility
 - **Metric:** image build result for linux/arm64, and the HTTP status of `/`
-- **Target:** `docker build --platform linux/arm64 .` succeeds; the running container answers GET / with HTTP 200; no secret is baked into the image
+- **Target:** `docker build --platform linux/arm64 ./Home&Food` succeeds (the app lives in `Home&Food/`, DEC-007); the running container answers GET / with HTTP 200; no secret is baked into the image
 - **Measurement:** the build command, then `curl -I` against the running container
 - **Priority:** Must
 - **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
@@ -224,10 +224,10 @@ _None yet._
 | REQ-003 | shopping-list  | sprint 1 |       | approved | verified sprint 2 (TASK-004)       | —             |
 | REQ-004 | recipe-tags    | sprint 1 |       | approved | verified sprint 1 (TASK-009)       | —             |
 | REQ-005 | regression     | sprint 1 |       | approved | verified sprint 2 (TASK-006)       | —             |
-| REQ-006 | navigation     | sprint 1 |       | approved | verified sprint 2 (TASK-010)       | —             |
+| REQ-006 | navigation     | sprint 1 |       | approved | deferred to a later cycle (TASK-010, DEC-008) | —             |
 | REQ-101 | recommendation | sprint 1 |       | approved | verified sprint 1 (TASK-002)       | —             |
-| REQ-102 | engineering    | sprint 1 |       | approved | local sprint 1 · CI sprint 2       | —             |
-| REQ-103 | engineering    | sprint 1 |       | approved | verified sprint 2 (TASK-008)       | —             |
+| REQ-102 | engineering    | sprint 1 |       | approved | local from Home&Food/ sprint 2 (TASK-019) · CI deferred (TASK-007, DEC-008) | —             |
+| REQ-103 | engineering    | sprint 1 |       | approved | verified sprint 2 (TASK-008, context Home&Food/ DEC-007) | —             |
 | REQ-104 | reliability    | sprint 1 |       | approved | verified sprint 2 (TASK-014)       | —             |
 
 ## Quality Coverage Matrix

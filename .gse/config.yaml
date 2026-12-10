@@ -38,7 +38,7 @@ guardrails:
 
 # --- Section 6: Complexity ---
 complexity:
-  budget_per_sprint: 10
+  budget_per_sprint: 12
 
 # --- Section 7: Health ---
 health:

@@ -1,0 +1,29 @@
+timestamp: "2026-12-10T14:12:04Z"
+activity: pre-produce
+sprint: 2
+task: TASK-019
+note: "Mini-checkpoint before producing TASK-019 (app-directory config). Tree held uncommitted sprint-02 planning artefacts."
+status_snapshot:
+  current_sprint: 2
+  current_phase: LC01
+  last_activity: /gse:reqs
+  health_score: 7.25
+backlog_sprint_snapshot:
+  - id: TASK-019
+    status: planned
+    complexity: 1
+  - id: TASK-006
+    status: planned
+    complexity: 2
+  - id: TASK-003
+    status: planned
+    complexity: 3
+  - id: TASK-004
+    status: planned
+    complexity: 2
+  - id: TASK-014
+    status: planned
+    complexity: 2
+  - id: TASK-008
+    status: planned
+    complexity: 2

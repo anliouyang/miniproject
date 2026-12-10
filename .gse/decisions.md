@@ -106,3 +106,71 @@
   - impacts: []
 - **Status:** accepted
 - **Decided by:** agent
+
+### DEC-006 — Advisor ticket #1 accepted: « Dinner tonight » becomes the next sprint
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan --strategic
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Accept external advisor ticket #1 into sprint 2: because the recommendation engine built in sprint 1 has no visible screen, the « Dinner tonight » section (TASK-003) is the next sprint's first deliverable.
+- **Context:** Advisor ticket #1 (nicolasguelfi) observed that « Dinner tonight » is tested but appears on no page. `missingIngredients` and `recommendDinner` shipped in sprint 1 with table-driven tests; the UI that renders them is TASK-003, still in the pool.
+- **Options considered:** (1) Accept into this sprint; (2) keep in the pool; (3) decline.
+- **Chosen:** Accept into this sprint.
+- **Rationale:** The demo's spine is the visible recommendation; the engine is worthless to the cook until it renders. TASK-003 already carries REQ-002's UI criteria.
+- **Reversibility:** Low cost
+- **Review trigger:** If sprint 2 is cut to a very small budget, the UI must be the item that survives.
+- **Traces:**
+  - derives_from: [GAP-03]
+  - impacts: [TASK-003]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-007 — Advisor ticket #3 accepted: the container's build context is the app directory
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan --strategic
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Accept advisor ticket #3: the Dockerfile is placed in `Home&Food/` and the image is built with `Home&Food/` as its context (not the repository root), so the build finds the Vite manifest.
+- **Context:** The app lives in `Home&Food/` (package.json, src, vite.config.ts); the repository root has no manifest. TASK-008 (the container task) and the sprint-1 config ignored this — the dependency audit silently no-opped for the same reason (TASK-019).
+- **Options considered:** (1) Accept into this sprint; (2) keep in the pool; (3) decline.
+- **Chosen:** Accept into this sprint.
+- **Rationale:** Without a stated context, the container build would fail or produce an empty image; the advisor named the exact ambiguity. It pins TASK-008 and reinforces TASK-019.
+- **Reversibility:** Low cost
+- **Review trigger:** If the app is later moved to the repository root, revert the context.
+- **Traces:**
+  - derives_from: [GAP-08, GAP-11]
+  - impacts: [TASK-008, TASK-019]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-008 — Sprint-2 budget raised to 12 points; the six Must tasks selected
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan --strategic
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Raise `complexity.budget_per_sprint` from 10 to 12 for sprint 2 and select the six Must tasks — TASK-019 (1) + TASK-003 (3) + TASK-004 (2) + TASK-006 (2) + TASK-008 (2) + TASK-014 (2) = 12 points. Defer CI (TASK-007) and every should/could item to a later cycle.
+- **Context:** Sprint 2's Must subset totals 12 points against a 10-point budget; the frozen card (docs/project.md, day-6 milestone) also schedules roughly 12 (shopping-list action, check-off, persistence, lint/CI, Docker). External advisor ticket #2 states "the course sprint is 3 points." The three sources disagree.
+- **Options considered:** (1) Raise the cap to 12 and take the card's scope; (2) keep 10 and trim two points; (3) adopt the advisor's 3-point cycle.
+- **Chosen:** Raise to 12 and select the six Must tasks (Selection B).
+- **Excluded alternative:** The advisor's 3-point cycle was excluded: the six-minute demo path (recommendation UI → add-missing → shopping list → reload persistence → deploy) cannot fit in 3 points, and the frozen card — a project-specific governing artefact — schedules ~12. The 3-point figure is treated as a scoping-convention mismatch (Moderate confidence), not a target.
+- **Rationale:** Selection B leaves no Must requirement unbuilt. TASK-014 (REQ-104, an unbuilt Must raised from a review finding) is included rather than deferred; CI is the automation of checks already executed locally in sprint 1.
+- **Consequence horizon:**
+  - **Now:** sprint 2 = 12/12 points; TASK-019 must run first or the CI/pre-merge checks go green on nothing. CI (TASK-007 / REQ-102's automated form) deferred — DELIVER may flag REQ-102.
+  - **3 months:** the demo feature set (visible screen + shopping list + ARM64 deploy) is complete; CI and the should/could backlog (16 points) remain for the next cycle.
+  - **1 year:** budget changes are cheap config edits; the deferred items are all still tracked in the pool.
+- **Reversibility:** Medium cost — the config field is trivially reversible, but a sprint's time is spent.
+- **Review trigger:** If "3 points per course sprint" turns out to be a hard course rule, revisit this with the trainer before sprint 3.
+- **Traces:**
+  - derives_from: [GAP-03, GAP-04, GAP-06, GAP-08, GAP-11]
+  - impacts: [TASK-003, TASK-004, TASK-006, TASK-008, TASK-014, TASK-019, TASK-007]
+- **Status:** accepted
+- **Decided by:** user

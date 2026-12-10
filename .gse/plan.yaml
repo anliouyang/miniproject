@@ -2,91 +2,89 @@
 # Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
 
 version: 1
-id: PLN-001
-sprint: 1
+id: PLN-002
+sprint: 2
 mode: full
-status: completed
-goal: "Prove the engine before the screen: complete the tag data, stand up a test and lint baseline, lift the tag filter out of the page it is trapped in with tests before and after, and verify the ranking logic against the card's own examples."
+status: active
+goal: "Make the recommendation visible and actionable: render « Dinner tonight », turn a near-miss into a shopping list idempotently, fix the app directory so the checks run for real, surface a failed save instead of swallowing it, and prove the ARM64 image builds and serves."
 
 tasks:
-  - id: TASK-009
+  - id: TASK-019
     order: 1
-    complexity: 3
-    branch: gse/sprint-01/chore/tag-recipe-library
-  - id: TASK-005
+    complexity: 1
+    branch: gse/sprint-02/chore/app-directory
+  - id: TASK-006
     order: 2
     complexity: 2
-    branch: gse/sprint-01/chore/test-lint-baseline
-  - id: TASK-001
+    branch: gse/sprint-02/test/regression-baseline
+  - id: TASK-003
     order: 3
-    complexity: 2
-    branch: gse/sprint-01/feat/extract-filter-recipes
-  - id: TASK-002
-    order: 4
     complexity: 3
-    branch: gse/sprint-01/feat/ranking-pure-functions
+    branch: gse/sprint-02/feat/dinner-tonight
+  - id: TASK-004
+    order: 4
+    complexity: 2
+    branch: gse/sprint-02/feat/shopping-list-action
+  - id: TASK-014
+    order: 5
+    complexity: 2
+    branch: gse/sprint-02/feat/visible-save-failure
+  - id: TASK-008
+    order: 6
+    complexity: 2
+    branch: gse/sprint-02/chore/dockerfile-arm64
 
 budget:
-  total: 10
-  consumed: 10
-  remaining: 0
+  total: 12
+  consumed: 0
+  remaining: 12
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-10T11:05:00Z"
-      notes: "Internal inventory — 261 files, no tests/lint/CI/Dockerfile, dead Supabase module, duplicated photo set, predecessor docs in Home&Food/system/"
+      completed_at: "2026-12-10T14:00:31Z"
+      notes: "Sprint-2 opening inventory: 289 files / 92 source; app lives in Home&Food/; sprint-01 artefacts frozen complete; sprint-02 seeded (reqs/design/test-strategy); 14 dependency advisories."
     - activity: assess
-      completed_at: "2026-12-10T11:12:00Z"
-      notes: "G1 covered, G2 uncovered, G3 and G4 partial; 10 pool tasks, 22 points"
+      completed_at: "2026-12-10T14:01:36Z"
+      sprint: 2
+      notes: "Goals G1/G5 covered, G2/G4/G6 partial; 10 pool tasks map to the gaps; GAP-11 (app working directory) created as TASK-019."
     - activity: plan
-      completed_at: "2026-12-10T11:35:00Z"
-      notes: "Strategic planning — sprint 1 at 10/10 points; OQ-001 resolved (bulk tagging, DEC-003); main fast-forwarded to include the app before branching"
+      completed_at: "2026-12-10T14:06:05Z"
+      notes: "Cap raised 10 → 12 (DEC-008); six Must tasks selected = 12/12; advisor tickets #1/#3 accepted (DEC-006/007), #2 discussed and not adopted as a 3-point cycle; CI deferred."
     - activity: reqs
-      completed_at: "2026-12-10T12:20:00Z"
-      notes: "9 REQs approved (6 functional, 3 non-functional); OQ-002 resolved (alphabetical tie-break); requirements-analyst pass applied 13 corrections, incl. splitting REQ-102's CI target and de-pinning REQ-002 criterion 2"
-    - activity: deliver
-      completed_at: "2026-12-10T16:40:00Z"
-      notes: "Merged to main, tagged v0.1.0, branches cleaned"
-    - activity: fix
-      completed_at: "2026-12-10T16:00:00Z"
-      notes: "Review findings applied: canonical-key dedupe, data-integrity test, policy test, lang threading, locale-free tie-break. Deferred RVW-042/043 to TASK-015/016."
-    - activity: review
-      completed_at: "2026-12-10T15:55:00Z"
-      notes: "Adversarial pair (devil's advocate + code reviewer): 1 HIGH, 6 MEDIUM, 8 LOW. All HIGH/MEDIUM fixed; 2 MEDIUM deferred with pool tasks."
-    - activity: produce
-      completed_at: "2026-12-10T15:33:00Z"
-      notes: "4/4 tasks: TASK-009 (125 tag links), TASK-005 (vitest+eslint baseline), TASK-001 (filter extracted), TASK-002 (ranking). 26 tests, 95.45% coverage on new modules."
+      completed_at: "2026-12-10T14:12:04Z"
+      notes: "Carried requirements confirmed for sprint 2; REQ-006/102/103 verification notes updated for the DEC-006/007/008 scope changes; no new REQs; approved."
     - activity: tests
-      completed_at: "2026-12-10T14:18:00Z"
-      notes: "Strategy saved: 14 TSTs (13 unit + 1 policy), 80% coverage on new pure modules, CI deferred to sprint 2, atdd for TASK-001"
-    - activity: design
-      completed_at: "2026-12-10T14:10:00Z"
-      notes: "DES-001 filter extraction, DES-002 composed recommendDinner, DES-003 display-name tie-break; security pass raised REQ-104 (RVW-020) and hardened TASK-008"
-  active: null
-  pending: []
-  skipped:
-    - activity: preview
-      reason: "Sprint 1 delivers no user interface — the visible « Dinner tonight » screen is TASK-003 in sprint 2. Nothing to mock up."
+      completed_at: "2026-12-10T14:11:04Z"
+      notes: "Strategy updated: 16 new TSTs (TST-020..035) at integration/E2E/policy. Ran ahead of reqs/design/preview at the user's request."
+  active: design
+  pending: [preview, produce, review, deliver]
+  skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T11:35:00Z"
+  last_evaluated: "2026-12-10T14:06:05Z"
   scope_changes:
-    - timestamp: "2026-12-10T11:30:00Z"
-      trigger: plan-open-question
-      description: "OQ-001 resolved in favour of bulk tagging all 53 recipes (125 tag assignments), overriding the frozen card's demo-only rule. TASK-009 raised 1 → 3 points; CI and Docker deferred to sprint 2."
+    - timestamp: "2026-12-10T14:06:05Z"
+      trigger: plan-budget-raise
+      description: "Sprint-2 budget raised from 10 to 12 (DEC-008) to fit the six Must tasks; advisor ticket #2's 3-point course guidance not adopted. CI and all should/could items deferred."
       budget_impact: "+2 pts"
-  alerts:
-    - budget_pressure
+    - timestamp: "2026-12-10T14:11:04Z"
+      trigger: out-of-order-activity
+      description: "/gse:tests --strategy ran before REQS persist/approval and before DESIGN/PREVIEW, at the user's explicit request. 16 new TSTs defined (TST-020..035)."
+      budget_impact: "0 pts"
+  alerts: []
 
 risks:
-  - description: "Sprint 2 inherits 12 points of work against a 10-point budget (recommendation UI, shopping-list action, regression test, CI, Docker, nav cleanup). It is over budget before it starts."
-    likelihood: high
-    mitigation: "Cut at /gse:plan --strategic for sprint 2: prioritise the « Dinner tonight » UI and CI; defer the nav cleanup and fold the regression test into the refactor if needed."
-  - description: "Sprint 1 delivers no visible screen. The demo depends on sprint 2 landing the recommendation UI on top of today's logic."
+  - description: "CI (TASK-007 / REQ-102's automated form) is deferred while the frozen card schedules lint/CI for this cycle; DELIVER may flag REQ-102 until it lands."
     likelihood: medium
-    mitigation: "Keep TASK-002's acceptance criteria anchored to the card's own examples so sprint 2 has a verified engine to render."
+    mitigation: "Pull TASK-007 into the sprint if capacity frees, or accept REQ-102's local-execution form explicitly at DELIVER."
+  - description: "TASK-019 must run before TASK-008 and before any pre-merge check; if the checks still point at the repo root while the app lives in Home&Food/ they pass on nothing."
+    likelihood: medium
+    mitigation: "Sequence TASK-019 first (order 1); its acceptance criterion proves the four checks and the audit run in Home&Food/."
+  - description: "TASK-004 carries a data-model decision (the shopping-list uniqueness key) that must be settled in DESIGN before code."
+    likelihood: medium
+    mitigation: "Open DESIGN with the uniqueness key as its first decision; TASK-004 stays blocked until it is recorded."
 
-created: "2026-12-10T11:35:00Z"
-updated: "2026-12-10T11:35:00Z"
+created: "2026-12-10T14:06:05Z"
+updated: "2026-12-10T14:06:05Z"

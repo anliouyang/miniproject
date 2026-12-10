@@ -2,8 +2,8 @@
 # Auto-maintained by the GSE-One agent. Do not edit manually.
 
 gse_version: "0.93.7"
-current_sprint: 1
-current_phase: LC03
+current_sprint: 2
+current_phase: LC01
 
 session_paused: false
 pause_checkpoint: ""
@@ -133,60 +133,180 @@ workflow_observations:
   closed_at: "2026-12-10T13:56:29Z"
   timestamp: "2026-12-10T13:56:29Z"
   note: First sprint, no interaction history; watch-list note (beginner + terse) not yet at threshold.
-last_activity: "/gse:integrate"
-last_activity_timestamp: "2026-12-10T13:56:29Z"
+- axis: sprint_velocity
+  sprint: 1
+  decision: advise
+  severity: high
+  moment: go_post_recovery
+  closed_at: "2026-12-10T13:59:58Z"
+  timestamp: "2026-12-10T13:59:58Z"
+  note: Sprint 2 over budget before it starts (~12 vs 10). Decide the cap at the planning Gate — raise to 12 or cut scope (keep the recommendation UI + CI; defer nav cleanup; fold the regression test into the refactor).
+- axis: workflow_health
+  sprint: 1
+  decision: advise
+  severity: medium
+  moment: go_post_recovery
+  closed_at: "2026-12-10T13:59:58Z"
+  timestamp: "2026-12-10T13:59:58Z"
+  note: The app lives in Home&Food/, but git.pre_merge_check, the dependency audit and the planned CI (TASK-007) all assume the repo root — the audit silently no-opped. Record the app working directory or move the app to the root.
+- axis: profile_calibration
+  sprint: 1
+  decision: skip
+  moment: go_post_recovery
+  closed_at: "2026-12-10T13:59:58Z"
+  timestamp: "2026-12-10T13:59:58Z"
+  note: 2 watch signals only, below the 3-signal threshold; watch-list persists in profile_drift_signals.
+- axis: quality_trends
+  sprint: 1
+  decision: skip
+  moment: go_post_recovery
+  closed_at: "2026-12-10T13:59:58Z"
+  timestamp: "2026-12-10T13:59:58Z"
+  note: Trend needs >= 3 sprint archives; only sprint 1 exists. The tautological-test item is already enforced by config.yaml review.custom_checks[0].
+- axis: engagement_pattern
+  sprint: 1
+  decision: skip
+  moment: go_post_recovery
+  closed_at: "2026-12-10T13:59:58Z"
+  timestamp: "2026-12-10T13:59:58Z"
+  note: consecutive_acceptances and pushback_dismissed both 0; nothing near the beginner threshold of 3.
+- axis: process_deviation
+  sprint: 1
+  decision: skip
+  moment: go_post_recovery
+  closed_at: "2026-12-10T13:59:58Z"
+  timestamp: "2026-12-10T13:59:58Z"
+  note: No recurring cross-sprint deviation yet (1 sprint). Sprint-1 deviations are encoded as review.custom_checks[1..4]; recurrence due for a check at sprint-2 close.
+- axis: sustainability
+  sprint: 1
+  decision: skip
+  moment: go_post_recovery
+  closed_at: "2026-12-10T13:59:58Z"
+  timestamp: "2026-12-10T13:59:58Z"
+  note: Sprint 1 at 10 points under and sprint 2 at 12 matches feature-cycle guidance — no drift.
+- axis: workflow_health
+  sprint: 1
+  decision: skip
+  moment: activity_closure:/gse:collect
+  closed_at: "2026-12-10T14:00:31Z"
+  timestamp: "2026-12-10T14:00:31Z"
+  note: Collect closure — coach workflow axes folded into the go_post_recovery invocation minutes earlier in the same session (no state change between).
+- axis: workflow_health
+  sprint: 1
+  decision: skip
+  moment: activity_closure:/gse:assess
+  closed_at: "2026-12-10T14:01:36Z"
+  timestamp: "2026-12-10T14:01:36Z"
+  note: Assess closure — coach workflow axes folded into the go_post_recovery invocation in the same session (no material state change).
+- axis: sprint_velocity
+  sprint: 1
+  decision: advise
+  severity: high
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: Sprint 2's six Must tasks total 12 points against a 10-point budget; the frozen card also schedules ~12. Cap raised to 12 by user decision. The advisor's "3-point course sprint" treated as a scoping-convention mismatch, not a target (Moderate confidence).
+- axis: workflow_health
+  sprint: 1
+  decision: advise
+  severity: medium
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: The four checks and the dependency audit point at the repo root while the app lives in Home&Food/ — they no-op. Sequence TASK-019 first, before TASK-007/CI and any pre-merge gate.
+- axis: pedagogy
+  sprint: 1
+  decision: skip
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: Sprint-promotion moment — pedagogy fires at activity start; no preamble requested.
+- axis: profile_calibration
+  sprint: 1
+  decision: skip
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: Not activated at sprint promotion; watch-list has 2 signals, below the 3-signal threshold.
+- axis: quality_trends
+  sprint: 1
+  decision: skip
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: Only sprint 1 archived; the >= 3-sprint trend threshold is not met. Tautology check already encoded in config review.custom_checks[0].
+- axis: engagement_pattern
+  sprint: 1
+  decision: skip
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: consecutive_acceptances and pushback_dismissed both 0; nothing near the beginner threshold.
+- axis: process_deviation
+  sprint: 1
+  decision: skip
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: One sprint of history; sprint-1 deviations encoded as review.custom_checks[1..4]; recurrence due at sprint-2 close.
+- axis: sustainability
+  sprint: 1
+  decision: skip
+  moment: sprint_promotion
+  closed_at: "2026-12-10T14:05:12Z"
+  timestamp: "2026-12-10T14:05:12Z"
+  note: Sprint 1 at 10 (under foundation guidance) and sprint 2 at 12 (feature-cycle guidance) — no cadence drift; the 10 vs 12 gap is a budget matter carried by sprint_velocity.
+- axis: sprint_velocity
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:plan
+  closed_at: "2026-12-10T14:06:05Z"
+  timestamp: "2026-12-10T14:06:05Z"
+  note: Plan closure — the sprint_promotion analysis ran within this same activity; its recommendation (raise to 12, six Must tasks, TASK-019 first) was adopted. No further advice.
+- axis: workflow_health
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:tests
+  closed_at: "2026-12-10T14:11:04Z"
+  timestamp: "2026-12-10T14:11:04Z"
+  note: Tests-strategy closure — ran out of the planned order (REQS approval + DESIGN/PREVIEW pending) at the user's request; coach workflow axes folded into the go_post_recovery / sprint_promotion analyses, no material change.
+- axis: workflow_health
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:reqs
+  closed_at: "2026-12-10T14:12:04Z"
+  timestamp: "2026-12-10T14:12:04Z"
+  note: Requirements closure — carried REQs confirmed; only three verification-note lines changed. Coach axes folded; no advice.
+last_activity: "/gse:reqs"
+last_activity_timestamp: "2026-12-10T14:12:04Z"
 
 activity_history:
-  - activity: reqs
-    completed_at: "2026-12-10T12:20:00Z"
-    sprint: 1
-    notes: "10 REQs approved; analyst pass applied 13 corrections; DEC-004 (mutually exclusive diet tags)"
-  - activity: design
-    completed_at: "2026-12-10T14:10:00Z"
-    sprint: 1
-    notes: "DES-001..003 accepted; REQ-104 raised from RVW-020 (silent store failure); preview skipped — no UI this sprint"
   - activity: tests --strategy
-    completed_at: "2026-12-10T14:18:00Z"
-    sprint: 1
-    notes: "14 TSTs defined; unit-heavy pyramid justified by sprint scope; CI deliberately deferred to sprint 2"
-  - activity: produce
-    completed_at: "2026-12-10T15:35:00Z"
-    sprint: 1
-    notes: "4/4 tasks delivered to review; branches stacked (DEC-005)"
-  - activity: review
-    completed_at: "2026-12-10T15:55:00Z"
-    sprint: 1
-    notes: "Devil's advocate + code reviewer: 1 HIGH (REQ-004 unverified), 6 MEDIUM, 8 LOW"
-  - activity: fix
-    completed_at: "2026-12-10T16:00:00Z"
-    sprint: 1
-    notes: "All HIGH/MEDIUM applied; 35 tests pass, coverage 98.64%; TASK-015/016 created for deferred findings"
+    completed_at: "2026-12-10T14:11:04Z"
+    sprint: 2
+    notes: "Sprint-2 strategy: 16 new TSTs (TST-020..035) at integration/E2E/policy; pyramid shifted up from unit-only for the rendered screen. Ran ahead of the plan order (REQS persist + DESIGN/PREVIEW pending) at the user's explicit request."
+  - activity: reqs
+    completed_at: "2026-12-10T14:12:04Z"
+    sprint: 2
+    notes: "Carried requirements confirmed for cycle 2; REQ-006/102/103 verification notes updated (DEC-006/007/008); no new REQs; approved."
 
-  - activity: deliver
-    completed_at: "2026-12-10T16:40:00Z"
-    sprint: 1
-    notes: "Sprint 1 merged to main and tagged v0.1.0; 4 tasks delivered"
-  - activity: integrate
-    completed_at: "2026-12-10T13:56:29Z"
-    sprint: 1
-    notes: "Axe 1: 5 review checks routed to config; Axe 2: local export only, nothing submitted upstream; Axe 3: competency map already current. Sprint cycle complete — LC03 closed."
-
-sessions_without_progress: 0
+sessions_without_progress: 1
 task_status_snapshot:
-  TASK-003: open
-  TASK-004: open
-  TASK-006: open
+  TASK-003: planned
+  TASK-004: planned
+  TASK-006: planned
   TASK-007: open
-  TASK-008: open
+  TASK-008: planned
   TASK-010: open
   TASK-011: open
   TASK-012: open
   TASK-013: open
-  TASK-014: open
+  TASK-014: planned
   TASK-015: open
   TASK-016: open
   TASK-017: open
   TASK-018: open
+  TASK-019: planned
 
 review_findings_open: 4
 
