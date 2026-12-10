@@ -273,3 +273,9 @@ boundaries)._
 
 _Pending questions with `resolves_in: DESIGN`: none. OQ-001 and OQ-002 were resolved
 at PLAN and REQS respectively._
+
+## Inform-tier Decisions
+
+- Placed « Dinner tonight » as a child section of `PlannerPage` (no new route) — matches the card's "top of the Planner page".
+- Named the new module `lib/shopping-list-action.ts` (action `addMissingToShoppingList`), following the `lib/recipe-filter` / `lib/recommendation` naming.
+- Recorded the design security pass's LOW findings (RVW-086…088) in `## Security Notes` above, so PRODUCE and REVIEW read them.
