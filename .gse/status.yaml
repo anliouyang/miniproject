@@ -31,16 +31,114 @@ activity_start_sha: ""
 learning_preambles: []
 detected_gaps: []
 profile_drift_signals: {}
-workflow_observations: []
+workflow_observations:
+  - axis: sustainability
+    moment: recovery_check_end
+    decision: advise
+    severity: high
+    observation: "Sprint 1 is scoped against a same-day deadline while the workflow in front of it is the heaviest of the cycle. P10 costing (architectural change 3-5 + test tooling 2-3 + CI 2-4 + deploy 2-4) is roughly 12-16 pts against a 10-pt budget. The feature is greenfield inside a 74-file app, so nothing half-built accelerates the demo."
+    evidence: "INT-001 sprint-1 scope; config.yaml complexity.budget_per_sprint=10; 7 Full-mode activities before first code; zero src files matching 'recommend' or 'Dinner tonight'"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: recovery_check_end
+    decision: advise
+    severity: medium
+    observation: "git.pre_merge_check names two npm scripts that do not exist (test, lint). First /gse:deliver would block on its own pre-merge check at maximum deadline pressure. Test+lint baseline should be the first Sprint 1 TASK."
+    evidence: "config.yaml:pre_merge_check; package.json scripts lack test and lint; no vitest/eslint/c8 in devDependencies; no .github/workflows"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: recovery_check_end
+    decision: advise
+    severity: low
+    observation: "Dependency-audit baseline is not exclusively dev tooling: npm audit --omit=dev reports 1 moderate direct advisory on i18next@23.16.8 (shipped via react-i18next). The other 6 are build-time transitives."
+    evidence: "npm audit --omit=dev: 1 moderate direct; npm audit: 7 (4 high, 3 moderate) in vite/postcss/nanoid/browserslist/source-map-js/baseline-browser-mapping"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: activity_close:/gse:collect
+    decision: skip
+    severity: none
+    observation: "No new signal: the coach baseline ran minutes earlier in the same session. COLLECT produced the inventory the assessment needed; nothing deviated from the plan."
+    evidence: "activity_history collect entry; inventory consistent with recovery_check_end reading"
+    timestamp: "2026-12-10T11:05:00Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: activity_close:/gse:assess
+    decision: skip
+    severity: none
+    observation: "Gap analysis confirms the sustainability finding already raised at recovery_check_end: the card's scope is 20 points against a 10-point budget. No additional advice offered to respect max_advice_per_check and avoid duplicating the same finding."
+    evidence: "backlog.yaml: 10 tasks, 20 points total; config.yaml budget_per_sprint=10"
+    timestamp: "2026-12-10T11:12:00Z"
+    sprint: 0
+    summarized: false
+  - axis: profile_calibration
+    moment: recovery_check_end
+    decision: skip
+    severity: none
+    observation: "First session, no interaction history. Watch list: beginner + abstract-first is coherent; beginner + terse verbosity may under-explain at Gates."
+    evidence: "profile_drift_signals={}"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: recovery_check_end
+    decision: skip
+    severity: none
+    observation: "No completed sprint; no estimate-vs-actual pair exists. Any velocity figure would be invented."
+    evidence: "activity_history has one entry (go/adopt); no plan.yaml"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: recovery_check_end
+    decision: skip
+    severity: none
+    observation: "No review or test archives; trend detection needs >= 3 sprints. The zero-tests fact is carried by the workflow_health advice instead."
+    evidence: "no review.md, no test-reports/, no tests"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: recovery_check_end
+    decision: skip
+    severity: none
+    observation: "consecutive_acceptances=0, pushback_dismissed=0; beginner threshold 3. Nothing near a threshold."
+    evidence: "status.yaml counters"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: recovery_check_end
+    decision: skip
+    severity: none
+    observation: "No activity skips or non-standard sequences; plan.yaml does not exist yet."
+    evidence: "no plan.yaml"
+    timestamp: "2026-12-10T10:58:00Z"
+    sprint: 0
+    summarized: false
 
-last_activity: "/gse:go (adopt)"
-last_activity_timestamp: "2026-12-10T10:53:17Z"
+last_activity: "/gse:assess"
+last_activity_timestamp: "2026-12-10T11:12:00Z"
 
 activity_history:
   - activity: "go (adopt)"
     completed_at: "2026-12-10T10:53:17Z"
     sprint: 0
     notes: "Adopted KitchenMate: app committed as sprint 0 baseline (252dc68), project card v8 registered as INT-001, Full mode confirmed, branch-only git strategy"
+  - activity: "collect"
+    completed_at: "2026-12-10T11:05:00Z"
+    sprint: 0
+    notes: "Internal inventory: 261 files, 74 source files / 9,558 lines, 11 direct deps (16 outdated, 7 advisories), no tests/lint/CI/Dockerfile; found dead supabase module, stray .save copy, duplicated photo set, predecessor docs in Home&Food/system/"
+  - activity: "assess"
+    completed_at: "2026-12-10T11:12:00Z"
+    sprint: 0
+    notes: "Gap analysis against the card's four requirements: G1 covered, G2 uncovered, G3 partial, G4 partial; 10 candidate tasks created in the pool totalling 20 points"
 
 sessions_without_progress: 0
 task_status_snapshot: {}

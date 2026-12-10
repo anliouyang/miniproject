@@ -2,4 +2,353 @@
 # Single source of truth for all work items (TASK).
 # Items are either in the pool (sprint: null) or assigned to a sprint.
 
-items: []
+items:
+  - id: TASK-001
+    title: "Lift filterRecipes out of RecipesPage into a pure, testable module"
+    description: "The tag-filter engine exists but is a private function inside the RecipesPage component, unreachable by any other screen. Move it to src/lib as a pure function, keep the recipes screen working on it, and cover both states (before and after) with tests. This is the card's 'one named refactor with tests before and after'."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-01]
+    acceptance_criteria: "filterRecipes is exported from src/lib; RecipesPage imports it instead of defining it; identical behaviour on the card's filter examples (Vegetarian + Quick → 2 recipes; + Chinese → 0); a test existed and passed before the move and still passes after, with the same assertions unedited."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-01"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-002
+    title: "Pure missing-count and ranking functions with table-driven tests"
+    description: "Compose filter → missing count → sort as pure functions under src/lib. Missing count uses the existing canonical names (pantryKey / canonicalName) so plurals and synonyms match. Ranking: fewest missing first, zero first, ties alphabetical. Ordered match set is capped at 10 only when more than 10 match."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-02]
+    acceptance_criteria: "Table-driven tests cover: zero-missing first; ties alphabetical; 'scallions' matching 'spring onions'; 12 matches → 10 shown; 7 matches → 7 shown; empty pantry → all recipes at equal missing count. 80% line coverage on the new pure modules."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-02"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-003
+    title: "« Dinner tonight » section at the top of the Planner page"
+    description: "Compact row of recommendations at the top of the Planner: 10 when 10+ match, every match otherwise, each with its missing ingredient names, reusing FilterBar for cuisine/diet/time/meal-type selection. Explicit empty state when a filter combination matches nothing; 'can cook now' when missing count is zero."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-03]
+    acceptance_criteria: "One integration test covers a filter change and the empty state. With silken tofu, spring onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing 1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine; adding Chinese shows the explicit empty state."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-03"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-004
+    title: "Add a recommendation's missing ingredients to the shopping list, idempotently"
+    description: "One action on a recommendation pushes its missing ingredient names onto the shopping list. shopping_list_items currently has no uniqueness constraint, so a naive insert duplicates rows on the second press. The dedupe rule is a data-model decision and must be settled in DESIGN before implementation."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-04]
+    acceptance_criteria: "Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row; checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-04"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-005
+    title: "Test and lint baseline: vitest, Testing Library, ESLint, npm scripts"
+    description: "The repository has no test runner and no linter, yet git.pre_merge_check in config.yaml invokes 'npm test' and 'npm run lint'. Without this task the first delivery blocks on its own pre-merge check. Also the prerequisite for every other test task."
+    artefact_type: config
+    sprint: null
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-05]
+    acceptance_criteria: "npm test runs vitest; npm run lint runs ESLint; both exit 0 on a clean tree; typecheck and build still pass; no new 'any' introduced by the config change."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-05"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-006
+    title: "Regression test for existing planner and shopping-list behaviour"
+    description: "The recommendation work touches shared filter and storage code. A small regression test pins the behaviour the card says must keep working: the planner's week and the shopping list's rows and check state."
+    artefact_type: test
+    sprint: null
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-06]
+    acceptance_criteria: "A test fails if the planner loses its week slots or the shopping list loses a row or its checked state; it passes on the current code before refactoring begins."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-06"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-007
+    title: "CI workflow: typecheck, test, lint, build"
+    description: "GitHub Actions workflow running the four checks on push and pull request, with no secret and no network dependency beyond install."
+    artefact_type: config
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-07]
+    acceptance_criteria: "A green run on the delivered commit shows all four checks executed and passing; a deliberately broken ranking rule makes the run red."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-07"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-008
+    title: "Multi-stage Dockerfile serving the static build with nginx on ARM64"
+    description: "Build the Vite output and serve it from nginx:alpine in one container on port 80, built for linux/arm64. Vite is the only memory risk under 512 MB, so the build may be done outside the container and the dist copied in."
+    artefact_type: config
+    sprint: null
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-08]
+    acceptance_criteria: "docker build --platform linux/arm64 . succeeds; the running container answers GET / with HTTP 200; no secret baked into the image."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-08"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-009
+    title: "Tag the 8–12 demo recipes so the filters have real data"
+    description: "Manual data work, not UI work. Only 13 of 53 recipes carry a meal type today and 40 carry none. The demo path needs its recipes tagged across cuisine, diet, time investment and meal type. The remaining 41 recipes stay untagged by design."
+    artefact_type: import
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-09]
+    acceptance_criteria: "The recipes used in the demo script (Mapo tofu, ratatouille, Pesto Pasta, Zesty Garlic & Herb Linguine and the rest of the visible ten) carry the tags the demo filters select; untagged recipes appear only under « All »."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-09"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
+
+  - id: TASK-010
+    title: "Remove Restaurants from the deployed navigation"
+    description: "The card keeps the Restaurants code but takes the screen out of navigation. Also covers the two dead artefacts found during collect: src/lib/supabase.ts (imported by nothing) and src/hooks/usePlanner.ts.save, plus the now-unused @supabase/supabase-js dependency."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [INT-001, GAP-10]
+    acceptance_criteria: "Restaurants is not reachable from navigation; typecheck, test, lint and build stay green; the Supabase dependency is gone from package.json and no source file references it."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-10"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:09:17Z"
+    updated: "2026-12-10T11:09:17Z"
