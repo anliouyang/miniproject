@@ -289,11 +289,11 @@ items:
     artefact_type: import
     sprint: null
     priority: must
-    complexity: 1
+    complexity: 3
     traces:
       implements: []
       derives_from: [INT-001, GAP-09]
-    acceptance_criteria: "The recipes used in the demo script (Mapo tofu, ratatouille, Pesto Pasta, Zesty Garlic & Herb Linguine and the rest of the visible ten) carry the tags the demo filters select; untagged recipes appear only under « All »."
+    acceptance_criteria: "All 53 recipes carry at least one tag in each of the four categories (cuisine, diet, time investment, meal type). The demo filters resolve against the whole library, not just a prepared subset. Recorded as DEC-003, overriding the frozen card's demo-only rule."
     status: open
     requires_review: false
     delivered_at: null

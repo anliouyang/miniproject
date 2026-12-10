@@ -44,3 +44,28 @@
   - impacts: []
 - **Status:** accepted
 - **Decided by:** agent
+
+### DEC-003 — Bulk-tag all 53 recipes before building, overriding the frozen card
+
+- **Sprint:** 1
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan --strategic
+- **Decision:** Tag all 53 recipes across cuisine, diet, time investment and meal type before starting the recommendation work, instead of the card's rule of tagging only the 8–12 demo recipes.
+- **Context:** OQ-001 asked whether the tag data was complete enough for filters to be useful beyond the demo. Measured coverage: cuisine 48/53, diet 13/53, time investment 13/53, meal type 13/53 — roughly 125 tag assignments outstanding across 40 recipes. The frozen card (INT-001) explicitly places bulk tagging out of scope: "tag only the 8–12 recipes used in the demo… the rest after delivery, not before."
+- **Options considered:** (1) Resolve as the card froze it — default to all recipes, tag only the demo set (1 point); (2) bulk-tag all 53 first (+2 points, overrides the frozen card); (3) keep the question open until the retrospective. Option (2) was confirmed a second time after the cost was quantified at 125 decisions and after being told it buys nothing for the demo.
+- **Chosen:** Bulk-tag all 53 (option 2).
+- **Excluded alternative:** Tagging only the demo recipes would have honoured the frozen card and preserved two must-tasks in sprint 1. Excluded because the user judged complete tag data to be worth more than the sprint capacity, and chose it twice with the cost known.
+- **Rationale:** Partial tags make the filters look unreliable outside the demo path. The user prefers a product whose filters are honest everywhere over a demo that works only on prepared data.
+- **Consequence horizon:**
+  - **Now:** TASK-009 rises from 1 to 3 points. Sprint 1 becomes exactly 10/10 points. Two must-tasks (CI, Docker) move to sprint 2.
+  - **3 months:** filters behave consistently on every recipe; no "why is this missing?" surprises.
+  - **1 year:** the taxonomy is complete and stable, and the post-delivery backlog item for tagging no longer exists.
+- **Reversibility:** Medium cost — tag assignments can be revised, but the sprint time is spent.
+- **Review trigger:** If sprint 2 cannot fit CI and Docker alongside the recommendation UI, reopen this decision at /gse:plan --tactical.
+- **Traces:**
+  - derives_from: [OQ-001]
+  - impacts: [TASK-009, TASK-007, TASK-008]
+- **Status:** accepted
+- **Decided by:** user

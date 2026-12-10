@@ -75,8 +75,14 @@ here so they are not lost:
   the demo?
   - resolves_in: PLAN
   - impact: scope-shaping
-  - status: pending
+  - status: resolved
   - raised_at: INT-001
+  - resolved_at: "2026-12-10"
+  - resolved_in: PLAN
+  - answer: "No, and it will not be left incomplete: the user chose to tag all 53 recipes across all four categories (125 tag assignments) before building, explicitly overriding the frozen card's rule that bulk tagging is backlog-until-complete. Consequence: TASK-009 rises from 1 to 3 points, and two must-tasks move from sprint 1 to sprint 2."
+  - answered_by: user
+  - confidence: Verified
+  - traces: [DEC-003, TASK-009]
 
 - **OQ-002** — Does the ranking need a tie-break beyond alphabetical?
   - resolves_in: REQS
