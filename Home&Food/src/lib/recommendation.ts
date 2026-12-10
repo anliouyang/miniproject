@@ -106,7 +106,11 @@ export function recommendDinner(input: RecommendInput): Recommendation[] {
       collator.compare(a.shown, b.shown) ||
       a.entry.recipe.title_en.localeCompare(b.entry.recipe.title_en, "en") ||
       // Locale-free comparison: determinism must not depend on the runtime ICU (RVW-038).
-      a.entry.recipe.id < b.entry.recipe.id ? -1 : a.entry.recipe.id > b.entry.recipe.id ? 1 : 0,
+      // Parenthesised deliberately: `?:` binds looser than `||`, so without the parens the
+      // whole chain above becomes the conditional's test and the comparator is inconsistent
+      // for every pair whose missing-count differs — the array is then left unsorted
+      // (sprint-1 RVW-046 regression; caught by TASK-003's acceptance tests, fixed here).
+      (a.entry.recipe.id < b.entry.recipe.id ? -1 : a.entry.recipe.id > b.entry.recipe.id ? 1 : 0),
   );
 
   const ranked = keyed.map((k) => k.entry);
