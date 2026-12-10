@@ -14,12 +14,12 @@ health:
     requirements_coverage: 4
     test_pass_rate: 10
     design_debt: 7
-    review_findings: 8
+    review_findings: 7
     complexity_budget: 5
     traceability: 9
     git_hygiene: 8
     ai_integrity: 7
-  last_computed: "2026-12-10T16:10:00Z"
+  last_computed: "2026-12-10T16:30:00Z"
 
 consecutive_acceptances: 0
 pushback_dismissed: 0
@@ -173,6 +173,6 @@ activity_history:
 sessions_without_progress: 0
 task_status_snapshot: {}
 
-review_findings_open: 2
+review_findings_open: 4
 
 audit_history: []
