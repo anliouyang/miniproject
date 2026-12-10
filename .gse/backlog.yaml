@@ -250,7 +250,7 @@ items:
 
   - id: TASK-008
     title: "Multi-stage Dockerfile serving the static build with nginx on ARM64"
-    description: "Build the Vite output and serve it from nginx:alpine in one container on port 80, built for linux/arm64. Vite is the only memory risk under 512 MB, so the build may be done outside the container and the dist copied in."
+    description: "Build the Vite output and serve it from nginx:alpine in one container on port 80, built for linux/arm64. Vite is the only memory risk under 512 MB, so the build may be done outside the container and the dist copied in. A .dockerignore file is a named deliverable, and the no-secret property is proven by a positive assertion over the image contents rather than by a successful build (RVW-021)."
     artefact_type: config
     sprint: null
     priority: must
@@ -258,7 +258,7 @@ items:
     traces:
       implements: [REQ-103]
       derives_from: [INT-001, GAP-08]
-    acceptance_criteria: "docker build --platform linux/arm64 . succeeds; the running container answers GET / with HTTP 200; no secret baked into the image."
+    acceptance_criteria: "docker build --platform linux/arm64 . succeeds; the running container answers GET / with HTTP 200; a positive assertion over the image contents finds no secret value in the built output; .dockerignore excludes node_modules, dist, .git, docs, env files and *.local."
     status: open
     requires_review: true
     delivered_at: null
@@ -424,3 +424,73 @@ items:
       summary: null
     created: "2026-12-10T12:15:00Z"
     updated: "2026-12-10T12:15:00Z"
+
+  - id: TASK-013
+    title: "Validate the backup-restore payload before persisting it"
+    description: "restore() checks JSON shape but not types: a string column can arrive as an object, React throws 'Objects are not valid as a React child', and because restore() persists the payload the white screen survives a reload. client.local.rescue() also calls localStorage.getItem outside try/catch, unlike every other access."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-104]
+      derives_from: [RVW-022]
+    acceptance_criteria: "A restore payload containing a non-string in a string column is rejected with a visible message and changes nothing; a valid payload still restores; rescue() cannot throw on a storage access failure."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-022"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T14:25:00Z"
+    updated: "2026-12-10T14:25:00Z"
+
+  - id: TASK-014
+    title: "Surface a failed local-store write instead of swallowing it"
+    description: "LocalDb.persist() catches every write error and only console.warns. With the storage quota exhausted, the cook's pantry edits vanish on reload with nothing on screen. REQ-104 requires a bounded, user-visible failure state."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 2
+    traces:
+      implements: [REQ-104]
+      derives_from: [RVW-020]
+    acceptance_criteria: "A forced write failure sets a visible error state; the message renders in the app shell; the edit is not silently discarded; the app stays usable after the failure."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-020"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T14:25:00Z"
+    updated: "2026-12-10T14:25:00Z"

@@ -192,6 +192,22 @@ gse:
 - **Priority:** Must
 - **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
 
+### REQ-104 — A failed save is visible, never silent
+
+- **Feature:** reliability
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** —
+- **Verified in:** sprint 2 (TASK-014)
+- **Type:** non-functional
+- **Category:** reliability
+- **Metric:** what the user sees when a write to the local store fails (quota exceeded, storage denied, or an unreadable stored payload)
+- **Target:** a persistent, visible message appears in the same interaction; the failure is never reported only to the console; the app does not silently lose the user's edit; the rest of the app remains usable
+- **Measurement:** a unit test forces the store write to throw and asserts an error state is set; one integration test asserts the message renders; a manual check that filling the storage quota surfaces the message rather than a silent loss
+- **Priority:** Must
+- **Rationale:** the whole product is `localStorage`; a store that fails silently has no integrity guarantee, and the pantry is the input to every recommendation. Raised as RVW-020 (HIGH) by the design security pass.
+- **Traces:** derives_from (RVW-020) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Retired Requirements
 
 _None yet._
@@ -209,6 +225,7 @@ _None yet._
 | REQ-101 | recommendation | sprint 1 |       | approved | verified sprint 1 (TASK-002)       | —             |
 | REQ-102 | engineering    | sprint 1 |       | approved | local sprint 1 · CI sprint 2       | —             |
 | REQ-103 | engineering    | sprint 1 |       | approved | verified sprint 2 (TASK-008)       | —             |
+| REQ-104 | reliability    | sprint 1 |       | approved | verified sprint 2 (TASK-014)       | —             |
 
 ## Quality Coverage Matrix
 
@@ -218,7 +235,7 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 |-------------------|----------|--------------|-----------------|
 | Performance       | Partial  | REQ-002 (5–10), REQ-101 | No timing target. Tripwire agreed: REQ-002 returns under 50 ms for 53 recipes in a unit test. Formal NFR deferred — the data set is fixed and browser-local. |
 | Security          | Yes      | REQ-103      | No auth by design (INT-001). No secret in the image is asserted. |
-| Reliability       | Partial  | REQ-002 (7–9), REQ-003 (3), REQ-101 | Freshness and persistence asserted; no availability target — local-first, no server. localStorage failure (quota / corrupt JSON) is a declared gap; `local-db` already implements rescue/restore but no test asserts it. |
+| Reliability       | Partial  | REQ-002 (7–9), REQ-003 (3), REQ-104, REQ-101 | Freshness and persistence asserted; no availability target — local-first, no server. **RVW-020 (HIGH)** promoted to REQ-104: a failed store write must be visible, never console-only. Backup-restore type validation is pool TASK-013 (RVW-022), a separate vector from quota/corrupt JSON. |
 | Usability         | Yes      | REQ-002 (2)  | Empty state is explicit, not silent. |
 | Maintainability   | Yes      | REQ-101, REQ-102 | Coverage target and four checks both measurable. |
 | Accessibility     | Gap      | —            | Deferred and user-acknowledged; no WCAG target for this slice. Tracked as pool TASK-012 so sprint 3 inherits it rather than a table row. |
