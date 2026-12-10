@@ -291,8 +291,15 @@ workflow_observations:
   closed_at: "2026-12-10T14:34:40Z"
   timestamp: "2026-12-10T14:34:40Z"
   note: Design closure — coach axes folded; the design security pass already produced the actionable findings (RVW-085 MEDIUM resolved, LOW recorded).
-last_activity: "/gse:design"
-last_activity_timestamp: "2026-12-10T14:34:40Z"
+- axis: workflow_health
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:produce
+  closed_at: "2026-12-10T14:38:10Z"
+  timestamp: "2026-12-10T14:38:10Z"
+  note: Produce closure (TASK-006, test) — coach axes folded; the branch now forks from integration (non-stacked), addressing review.custom_checks[1] from cycle 1.
+last_activity: "/gse:produce"
+last_activity_timestamp: "2026-12-10T14:38:10Z"
 
 activity_history:
   - activity: tests --strategy
@@ -311,6 +318,10 @@ activity_history:
     completed_at: "2026-12-10T14:34:40Z"
     sprint: 2
     notes: "DES-004/005/006; DEC-009 (shopping-list canonical key). Security pass: RVW-085 (MEDIUM) resolved with a stored item_key + unique index + backfill migration; RVW-086..088 LOW recorded. Design approved."
+  - activity: produce
+    completed_at: "2026-12-10T14:38:10Z"
+    sprint: 2
+    notes: "TASK-006 produced → review: regression baseline (TST-054/055), 38 tests pass. Cycle-2 progress 2/6. TST-056 (recipes screen) still unimplemented — flagged for REVIEW (TST-COVERAGE, MEDIUM)."
 
 sessions_without_progress: 1
 task_status_snapshot:

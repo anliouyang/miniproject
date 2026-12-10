@@ -34,7 +34,7 @@ gse:
 - **Feature:** pantry
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — verified in sprint 2 (TASK-006); the behaviour already exists, this REQ pins it
 - **Verified in:** sprint 2 (TASK-006 regression test) — the behaviour already exists; this REQ pins it.
 - **Type:** functional
 - **Actor:** the household cook
@@ -54,7 +54,7 @@ gse:
 - **Feature:** recommendation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — UI criteria (1–4) now in scope (TASK-003)
 - **Verified in:** sprint 1 for the pure logic (criteria 5–10, TASK-002); sprint 2 for the screen (criteria 1–4, TASK-003).
 - **Type:** functional
 - **Actor:** the household cook at 6 pm
@@ -80,7 +80,7 @@ gse:
 - **Feature:** shopping-list
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — built in sprint 2 (TASK-004)
 - **Verified in:** sprint 2 (TASK-004)
 - **Type:** functional
 - **Actor:** the household cook
@@ -118,7 +118,7 @@ gse:
 - **Feature:** regression
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — verified in sprint 2 (TASK-006)
 - **Verified in:** sprint 2 (TASK-006)
 - **Type:** functional
 - **Actor:** the household cook
@@ -200,7 +200,7 @@ gse:
 - **Feature:** reliability
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — built in sprint 2 (TASK-014)
 - **Verified in:** sprint 2 (TASK-014)
 - **Type:** non-functional
 - **Category:** reliability

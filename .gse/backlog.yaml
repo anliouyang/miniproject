@@ -98,7 +98,7 @@ items:
     - GAP-06
   acceptance_criteria: A test fails if the planner loses its week slots or the shopping list loses a row or its
     checked state; it passes on the current code before refactoring begins.
-  status: planned
+  status: review
   requires_review: false
   delivered_at: null
   completed_at: null
@@ -106,21 +106,21 @@ items:
   origin_ref: GAP-06
   git:
     branch: gse/sprint-02/test/regression-baseline
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: bd2cd99
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-002
+    timestamp: "2026-12-10T14:38:10Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "38 tests pass (36 existing + TST-054/TST-055 baseline); baseline confirmed on the current code."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T14:38:10Z'
 - id: TASK-007
   title: 'CI workflow: typecheck, test, lint, build'
   description: GitHub Actions workflow running the four checks on push and pull request, with no secret and no network
