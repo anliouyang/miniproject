@@ -86,7 +86,7 @@ submitted upstream. The user declined public submission.
 
 **Calibration falsifiability review:** skipped — one sprint delivers one `plan-summary.md`, and the review requires ≥ 2 archives with `## Outcome Metrics`.
 
-**Workflow ledger:** 16 raw observations from 8 axes condensed into 8 summary entries (Step 2.7).
+**Workflow ledger:** 12 raw observations across 7 axes condensed into 7 per-axis summary entries (Step 2.7), so cross-sprint trend analysis survives without unbounded growth.
 
 ## Axe 3: Competency Capitalization
 
