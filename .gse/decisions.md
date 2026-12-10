@@ -88,3 +88,21 @@
   - impacts: [TASK-001, TASK-009]
 - **Status:** accepted
 - **Decided by:** agent
+### DEC-005 — Sprint-1 feature branches were stacked, not forked from integration
+
+- **Sprint:** 1
+- **Type:** methodology-deviation
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:produce
+- **Decision:** The four sprint-1 branches were created one after another (`chore/tag-recipe-library` → `chore/test-lint-baseline` → `feat/extract-filter-recipes` → `feat/ranking-pure-functions`), so each contains its predecessors. They were merged into `gse/sprint-01/integration` as a single fast-forward rather than four independent merges.
+- **Context:** P12 prescribes one feature branch per task forked independently. The tasks were executed sequentially in one working tree and each checkout carried the previous task's commits; TASK-002 was even committed first onto TASK-001's branch and corrected afterwards (`git branch -f` on the extract branch, a new branch for the ranking work).
+- **Options considered:** not applicable (Inform tier) — the alternative was rewriting four branches and force-moving refs on work that had already been verified green.
+- **Rationale:** Rewriting history to satisfy a naming and topology convention, at 15:30 on a delivery day, would have risked the one thing that was working. The deviation is recorded rather than hidden: the branch names still map one-to-one to tasks, and the commits are individually traceable.
+- **Reversibility:** Low cost — the topology is cosmetic; the commits are not.
+- **Review trigger:** If a mid-sprint rollback of a single task is ever needed, stacking makes it harder — then this decision was the wrong call.
+- **Traces:**
+  - derives_from: [TASK-001, TASK-002, TASK-005, TASK-009]
+  - impacts: []
+- **Status:** accepted
+- **Decided by:** agent
