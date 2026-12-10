@@ -18,7 +18,7 @@ items:
     onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing
     1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine;
     adding Chinese shows the explicit empty state.
-  status: planned
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -26,21 +26,21 @@ items:
   origin_ref: GAP-03
   git:
     branch: gse/sprint-02/feat/dinner-tonight
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: 9d41c91
     uncommitted_changes: 0
   github_issue: 1
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-003
+    timestamp: "2026-12-10T14:50:22Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "44 tests pass; the section renders per REQ-002 criteria 1-4; a sprint-1 ranking-engine defect was found and fixed (RVW-046 regression) with a multi-element test."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T14:50:22Z'
 - id: TASK-004
   title: Add a recommendation's missing ingredients to the shopping list, idempotently
   description: One action on a recommendation pushes its missing ingredient names onto the shopping list. shopping_list_items

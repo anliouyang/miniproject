@@ -298,8 +298,16 @@ workflow_observations:
   closed_at: "2026-12-10T14:38:10Z"
   timestamp: "2026-12-10T14:38:10Z"
   note: Produce closure (TASK-006, test) — coach axes folded; the branch now forks from integration (non-stacked), addressing review.custom_checks[1] from cycle 1.
+- axis: quality_trends
+  sprint: 2
+  decision: advise
+  severity: high
+  moment: activity_closure:/gse:produce
+  closed_at: "2026-12-10T14:50:22Z"
+  timestamp: "2026-12-10T14:50:22Z"
+  note: TASK-003's acceptance tests exposed a sprint-1 ranking-engine defect (RVW-046 comparator regression) that the sprint-1 suite could not detect — 1-2 element arrays passed by luck. Fixed + multi-element regression test added. Confirms the tests-as-evidence learning gap; strengthens review.custom_checks[0].
 last_activity: "/gse:produce"
-last_activity_timestamp: "2026-12-10T14:38:10Z"
+last_activity_timestamp: "2026-12-10T14:50:22Z"
 
 activity_history:
   - activity: tests --strategy
@@ -322,6 +330,10 @@ activity_history:
     completed_at: "2026-12-10T14:38:10Z"
     sprint: 2
     notes: "TASK-006 produced → review: regression baseline (TST-054/055), 38 tests pass. Cycle-2 progress 2/6. TST-056 (recipes screen) still unimplemented — flagged for REVIEW (TST-COVERAGE, MEDIUM)."
+  - activity: produce
+    completed_at: "2026-12-10T14:50:22Z"
+    sprint: 2
+    notes: "TASK-003 produced → review: « Dinner tonight » section (TST-045..048); 44 tests pass. Fixed a sprint-1 ranking-engine defect (RVW-046 comparator regression) found by the acceptance tests. Cycle-2 progress 3/6; budget 6/12."
 
 sessions_without_progress: 1
 task_status_snapshot:
