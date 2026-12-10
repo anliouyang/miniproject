@@ -32,115 +32,50 @@ learning_preambles: []
 detected_gaps: []
 profile_drift_signals: {}
 workflow_observations:
-  - axis: sustainability
-    moment: recovery_check_end
-    decision: advise
-    severity: high
-    observation: "Sprint 1 is scoped against a same-day deadline while the workflow in front of it is the heaviest of the cycle. P10 costing (architectural change 3-5 + test tooling 2-3 + CI 2-4 + deploy 2-4) is roughly 12-16 pts against a 10-pt budget. The feature is greenfield inside a 74-file app, so nothing half-built accelerates the demo."
-    evidence: "INT-001 sprint-1 scope; config.yaml complexity.budget_per_sprint=10; 7 Full-mode activities before first code; zero src files matching 'recommend' or 'Dinner tonight'"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-  - axis: workflow_health
-    moment: recovery_check_end
-    decision: advise
-    severity: medium
-    observation: "git.pre_merge_check names two npm scripts that do not exist (test, lint). First /gse:deliver would block on its own pre-merge check at maximum deadline pressure. Test+lint baseline should be the first Sprint 1 TASK."
-    evidence: "config.yaml:pre_merge_check; package.json scripts lack test and lint; no vitest/eslint/c8 in devDependencies; no .github/workflows"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-  - axis: workflow_health
-    moment: recovery_check_end
-    decision: advise
-    severity: low
-    observation: "Dependency-audit baseline is not exclusively dev tooling: npm audit --omit=dev reports 1 moderate direct advisory on i18next@23.16.8 (shipped via react-i18next). The other 6 are build-time transitives."
-    evidence: "npm audit --omit=dev: 1 moderate direct; npm audit: 7 (4 high, 3 moderate) in vite/postcss/nanoid/browserslist/source-map-js/baseline-browser-mapping"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-  - axis: workflow_health
-    moment: activity_close:/gse:collect
-    decision: skip
-    severity: none
-    observation: "No new signal: the coach baseline ran minutes earlier in the same session. COLLECT produced the inventory the assessment needed; nothing deviated from the plan."
-    evidence: "activity_history collect entry; inventory consistent with recovery_check_end reading"
-    timestamp: "2026-12-10T11:05:00Z"
-    sprint: 0
-    summarized: false
-  - axis: workflow_health
-    moment: activity_close:/gse:assess
-    decision: skip
-    severity: none
-    observation: "Gap analysis confirms the sustainability finding already raised at recovery_check_end: the card's scope is 20 points against a 10-point budget. No additional advice offered to respect max_advice_per_check and avoid duplicating the same finding."
-    evidence: "backlog.yaml: 10 tasks, 20 points total; config.yaml budget_per_sprint=10"
-    timestamp: "2026-12-10T11:12:00Z"
-    sprint: 0
-    summarized: false
-  - axis: workflow_health
-    moment: activity_close:/gse:plan
-    decision: skip
-    severity: none
-    observation: "Sprint 1 planned at exactly 10/10 points. The sprint-2 over-budget risk (12/10 before it starts) is already carried in plan.yaml.risks and was surfaced to the user during planning, so no duplicate advice is emitted."
-    evidence: "plan.yaml budget 10/10; plan.yaml risks[0]; backlog sprint-2 pool = 12 points"
-    timestamp: "2026-12-10T11:35:00Z"
-    sprint: 1
-    summarized: false
-  - axis: workflow_health
-    moment: activity_close:/gse:reqs
-    decision: skip
-    severity: none
-    observation: "The requirements-analyst pass returned 4 HIGH findings, all resolved before approval (REQ-102's CI target was unverifiable in sprint 1; REQ-002 criterion 2 would have failed on correct code after bulk tagging). The delegated pass worked as designed — no process deviation to report."
-    evidence: "docs/sprints/sprint-01/reqs.md revised between draft and approval; DEC-004 recorded"
-    timestamp: "2026-12-10T12:20:00Z"
-    sprint: 1
-    summarized: false
-  - axis: profile_calibration
-    moment: recovery_check_end
-    decision: skip
-    severity: none
-    observation: "First session, no interaction history. Watch list: beginner + abstract-first is coherent; beginner + terse verbosity may under-explain at Gates."
-    evidence: "profile_drift_signals={}"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-  - axis: sprint_velocity
-    moment: recovery_check_end
-    decision: skip
-    severity: none
-    observation: "No completed sprint; no estimate-vs-actual pair exists. Any velocity figure would be invented."
-    evidence: "activity_history has one entry (go/adopt); no plan.yaml"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-  - axis: quality_trends
-    moment: recovery_check_end
-    decision: skip
-    severity: none
-    observation: "No review or test archives; trend detection needs >= 3 sprints. The zero-tests fact is carried by the workflow_health advice instead."
-    evidence: "no review.md, no test-reports/, no tests"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-  - axis: engagement_pattern
-    moment: recovery_check_end
-    decision: skip
-    severity: none
-    observation: "consecutive_acceptances=0, pushback_dismissed=0; beginner threshold 3. Nothing near a threshold."
-    evidence: "status.yaml counters"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-  - axis: process_deviation
-    moment: recovery_check_end
-    decision: skip
-    severity: none
-    observation: "No activity skips or non-standard sequences; plan.yaml does not exist yet."
-    evidence: "no plan.yaml"
-    timestamp: "2026-12-10T10:58:00Z"
-    sprint: 0
-    summarized: false
-
+- axis: sustainability
+  sprint: 1
+  summarized: true
+  timestamp: '2026-12-10T17:00:00Z'
+  count_raw_entries: 1
+  summary_text: Sprint 1 was scoped at exactly 10/10 points with a known 12-16 pt workload; sprint 2 opens at 12/10 before
+    it starts.
+- axis: workflow_health
+  sprint: 1
+  summarized: true
+  timestamp: '2026-12-10T17:00:00Z'
+  count_raw_entries: 6
+  summary_text: Pre-merge check named npm scripts that did not exist; the one shipped dependency advisory (i18next) was corrected
+    from dev-only; requirement closures recorded without duplicate advice.
+- axis: profile_calibration
+  sprint: 1
+  summarized: true
+  timestamp: '2026-12-10T17:00:00Z'
+  count_raw_entries: 1
+  summary_text: 'First session, no interaction history. Watch list: beginner with terse verbosity may under-explain at Gates.'
+- axis: sprint_velocity
+  sprint: 1
+  summarized: true
+  timestamp: '2026-12-10T17:00:00Z'
+  count_raw_entries: 1
+  summary_text: No completed sprint at observation time; velocity undefined until sprint 1 closed.
+- axis: quality_trends
+  sprint: 1
+  summarized: true
+  timestamp: '2026-12-10T17:00:00Z'
+  count_raw_entries: 1
+  summary_text: No review or test archives at observation time; the zero-tests fact was carried by workflow_health instead.
+- axis: engagement_pattern
+  sprint: 1
+  summarized: true
+  timestamp: '2026-12-10T17:00:00Z'
+  count_raw_entries: 1
+  summary_text: Acceptance and pushback counters both zero; nothing near threshold.
+- axis: process_deviation
+  sprint: 1
+  summarized: true
+  timestamp: '2026-12-10T17:00:00Z'
+  count_raw_entries: 1
+  summary_text: No activity skips or non-standard sequences at observation time; plan.yaml did not yet exist.
 last_activity: "/gse:deliver"
 last_activity_timestamp: "2026-12-10T16:40:00Z"
 
@@ -148,7 +83,7 @@ activity_history:
   - activity: reqs
     completed_at: "2026-12-10T12:20:00Z"
     sprint: 1
-    notes: "9 REQs approved; analyst pass applied 13 corrections; DEC-004 (mutually exclusive diet tags)"
+    notes: "10 REQs approved; analyst pass applied 13 corrections; DEC-004 (mutually exclusive diet tags)"
   - activity: design
     completed_at: "2026-12-10T14:10:00Z"
     sprint: 1

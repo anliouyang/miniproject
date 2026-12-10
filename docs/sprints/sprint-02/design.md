@@ -1,0 +1,162 @@
+---
+gse:
+  type: design
+  sprint: 2
+  branch: gse/sprint-02/integration
+  traces:
+    derives_from: []
+    implements: []
+    tested_by: []
+    decided_by: []
+  status: seeded
+  carried_from: 1
+  created: "2026-12-10"
+  updated: "2026-12-10"
+---
+
+# Design — Sprint 2
+
+> System overview carried from sprint 1. DES- decisions are per-sprint: sprint 2's
+> decisions are written here when DESIGN runs; nothing from sprint 1 is copied.
+
+## Architecture Overview
+
+KitchenMate is a single-page React 19 + TypeScript app with **no server**. Every
+read and write goes through `src/lib/local-db` — a small Supabase-shaped client
+over `localStorage`. React Query sits above it as the cache; screens never touch
+storage directly.
+
+Sprint 1 adds two pure modules under `src/lib` and changes nothing else:
+
+```
+  pages/RecipesPage ──────────────→ lib/recipe-filter ─→ types (type-only)
+                                          ▲
+                                          │
+  pages/PlannerPage (sprint 2) ──→ lib/recommendation ──┬→ lib/recipe-filter
+                                          │             ├→ lib/ingredients
+                                          │             └→ lib/pick-lang
+                                          ▼
+                                   lib/ingredients ─→ @/hooks (TYPE-ONLY)
+
+  Arrows point from consumer to dependency. Nothing under lib/ imports a page
+  or a component; the only upward edges are `import type` declarations, which
+  are erased at build time (RVW-063).
+```
+
+Direction of dependency is one-way and downward: pages depend on `lib`, `lib`
+never imports a page or a component. `recommendation` depends on `recipe-filter`
+and `ingredients`; neither depends on `recommendation`.
+
+
+## Component Diagram
+
+```
+Pages (RecipesPage, PlannerPage)          ← consumer only
+        │
+        ├── lib/recipe-filter.ts          filterRecipes(recipes, selected) → recipes
+        │        └── types/recipe
+        │
+        └── lib/recommendation.ts
+                 ├── lib/recipe-filter      (DES-001)
+                 ├── lib/ingredients        (pantryKey / canonicalName)
+                 └── types/recipe
+```
+
+No cycles. `lib/recipe-filter` imports only types. `lib/recommendation` imports
+`recipe-filter` and `ingredients`, never a page or a component.
+
+
+## Interface Contracts
+
+### Interface: `filterRecipes` (src/lib/recipe-filter.ts)
+
+- **Provider:** `lib/recipe-filter`
+- **Consumer:** `pages/RecipesPage`, `lib/recommendation`
+- **Contract:**
+  - `filterRecipes(recipes: Recipe[], selected: Set<string>): Recipe[]`
+  - Input: any recipe list; a set of selected tag ids (may be empty)
+  - Output: recipes matching the selection. Empty selection returns the input list.
+  - Semantics: OR within a tag category, AND across categories; a recipe with no
+    tags matches only an empty selection.
+  - Errors: none — total function, no throws
+  - Side effects: none (read-only, no mutation of `recipes`)
+
+### Interface: `recommendDinner` (src/lib/recommendation.ts)
+
+- **Provider:** `lib/recommendation`
+- **Consumer:** `pages/PlannerPage` (sprint 2), the tests
+- **Contract:**
+  - `recommendDinner(input: RecommendInput): Recommendation[]`
+  - `RecommendInput = { recipes: Recipe[]; selected: Set<string>; pantryKeys: Set<string>; lang: Lang; limit?: number }`
+  - `Recommendation = { recipe: Recipe; missing: string[]; missingCount: number }`
+  - Output: filtered, ranked, capped. `limit` defaults to 10 and applies **only
+    when more than `limit` entries match** (REQ-002 criterion 4). A `limit` ≤ 0
+    falls back to the default rather than returning a silently truncated list (RVW-047).
+  - **Second exclusion, beyond the tag filter:** recipes with **no ingredient lines**
+    are dropped. A recipe with nothing to cook is not a 0-missing winner, and ranking
+    it first would recommend the uncookable (RVW-044). This is an exclusion, so it is
+    named here rather than left implicit (RVW-061).
+  - Ordering: `missingCount` ascending → displayed name ascending → `name_en` → id.
+  - Errors: none — total function, no throws; malformed ingredient lines are skipped
+  - Side effects: none. **Never reads the shopping list** (REQ-002 criterion 7).
+
+### Interface: `missingIngredients` (src/lib/recommendation.ts, exported for tests)
+
+- **Provider:** `lib/recommendation`
+- **Consumer:** `recommendDinner`, focused unit tests
+- **Contract:**
+  - `missingIngredients(recipe: Recipe, pantryKeys: Set<string>, lang?: Lang): string[]`
+  - Output: the display names **in `lang`** of ingredients whose `pantryKey` is absent
+    from `pantryKeys`. Omitting `lang` yields English — `recommendDinner` always passes
+    it, so the default exists only for focused unit tests (RVW-041, RVW-060).
+  - Matching: `pantryKey` on both sides, so plurals and synonyms fold (REQ-002 criterion 5)
+  - **`missing` carries DISPLAY text, never keys — and that text is language-dependent.**
+    It exists to be rendered. Any write path (sprint 2, REQ-003) must persist
+    `pantryKey(name_en)`, never these strings: persisting them would make a shopping
+    row's visible text depend on the language the user happened to be viewing, and the
+    list's dedupe would compare display text, re-opening the plural/synonym drift
+    `pantryKey` closes (RVW-060).
+  - Errors: none; an empty or missing ingredient name contributes nothing
+
+
+## Data Model
+
+**Unchanged in sprint 1.** The sprint writes no schema change: `pantry_items`
+already carries `idx_pantry_items_name_lower` (the case-insensitive identity of
+REQ-001), and `recipe_tags` already exists for the tagging work of TASK-009.
+
+**Deferred to sprint 2, and Gate-tier when it arrives:** `shopping_list_items` has
+**no uniqueness index**, so "adding the same recipe again does not duplicate rows"
+(REQ-003) cannot rely on a constraint the way the pantry does. That is a data-model
+decision (`decisions.always_gate` includes `data-model`) and is deliberately not
+taken here — TASK-004 is not in this sprint.
+
+
+## Shared State
+
+| Name | Scope (components) | Mechanism | Rationale | Traces |
+|------|-------------------|-----------|-----------|--------|
+| `pantry` | PantryPage, PlannerPage, recommendation | `local-db` store + React Query cache | One pantry, one truth. The recommendation reads the current pantry keys at call time — a copy would be the "outdated pantry" failure the user named | REQ-002 (criteria 7, 8) |
+| `shoppingList` | ShoppingListPage, recipe detail | `local-db` store + React Query cache | Existing behaviour, protected by REQ-005. Never read by the recommendation | REQ-002 (criterion 7), REQ-005 |
+| `language` | every screen | `i18next` singleton | Display names and the tie-break both depend on it | REQ-002 (criterion 6) |
+
+**Deliberately not shared:** the selected tag set. The recipes screen and the
+recommendation keep independent selections. Sharing them would make filtering the
+library silently hide dinner suggestions — a coupling no requirement asks for.
+
+
+## Technology Choices
+
+No new runtime dependency. Sprint 1 adds **dev-only** tooling already approved by
+PLN-001 (TASK-005): `vitest`, `@testing-library/react`, `@vitest/coverage-v8`,
+`eslint`. The `external-dependency` Gate is satisfied by the plan's approval; if any
+of these pulls a runtime dependency, that is re-gated at PRODUCE.
+
+Tests run against pure functions — no DOM needed for REQ-002/REQ-101. Testing
+Library is needed only when sprint 2 renders the screen.
+
+
+## Open Questions
+
+_Pending questions with `resolves_in: DESIGN`: none. OQ-001 and OQ-002 were resolved
+at PLAN and REQS respectively._

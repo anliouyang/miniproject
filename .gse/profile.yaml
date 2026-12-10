@@ -39,4 +39,19 @@ inferred:
 expertise_domains: {}
 
 competency_map:
-  topics: {}
+  topics:
+    tests-as-evidence:
+      level: mentioned
+      last_session: "2026-12-10"
+      mode: contextual
+      note: "Two tautological tests reached a green delivery (RVW-045, RVW-070) — the gap to address next"
+    recommendation-pipeline:
+      level: explained
+      last_session: "2026-12-10"
+      mode: contextual
+      note: "filter → missing count → rank → cap; source-of-truth freshness"
+    deployment:
+      level: not-seen
+      last_session: "2026-12-10"
+      mode: contextual
+      note: "Learning goal with zero contact in sprint 1"
