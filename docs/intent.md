@@ -14,7 +14,9 @@ traces:
 
 > Source: `docs/project.md` — frozen project card v8, 10 December 2026. This intent
 > restates the card for GSE-One traceability; the card remains the authoritative
-> statement of the sprint slice. No new elicitation was performed at adoption.
+> statement of the sprint slice — except where a recorded decision overrides it.
+> Currently: DEC-003 (bulk tagging all 53 recipes) overrides the card's demo-only
+> tagging rule. No new elicitation was performed at adoption.
 
 ## Description (verbatim user statement)
 
@@ -61,6 +63,9 @@ eat the result; they are not separate users in this slice.
 - No AI recommendation, nutrition, allergies, dietary rules, substitutions or
   explanations beyond the missing count.
 - No bulk tagging of all 53 recipes before the demo — only the 8–12 demo recipes.
+  **Overridden by DEC-003** (2026-12-10): the user chose to tag all 53 across all four
+  categories before building. This project now requires complete tag data. See
+  `.gse/decisions.md` → DEC-003 and `docs/sprints/sprint-01/reqs.md` → REQ-004.
 - No multi-household support, invitations, roles, password reset, OAuth or email.
 - No real-time sync, conflict resolution, offline/PWA or data migration.
 - No visual redesign, manual shopping-list items, categories, export or auto-stocking.
@@ -87,5 +92,11 @@ here so they are not lost:
 - **OQ-002** — Does the ranking need a tie-break beyond alphabetical?
   - resolves_in: REQS
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: INT-001
+  - resolved_at: "2026-12-10"
+  - resolved_in: REQS
+  - answer: "No. Zero-missing first, then alphabetical, and nothing further. Alphabetical is deterministic and predictable; a secondary tie-break (fewer total ingredients, then id) would add test surface with no user-visible benefit at 53 recipes. Encoded as REQ-002 acceptance criterion 6."
+  - answered_by: user
+  - confidence: Verified
+  - traces: [REQ-002]

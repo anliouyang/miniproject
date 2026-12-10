@@ -43,7 +43,10 @@ workflow:
     - activity: plan
       completed_at: "2026-12-10T11:35:00Z"
       notes: "Strategic planning — sprint 1 at 10/10 points; OQ-001 resolved (bulk tagging, DEC-003); main fast-forwarded to include the app before branching"
-  active: reqs
+    - activity: reqs
+      completed_at: "2026-12-10T12:20:00Z"
+      notes: "9 REQs approved (6 functional, 3 non-functional); OQ-002 resolved (alphabetical tie-break); requirements-analyst pass applied 13 corrections, incl. splitting REQ-102's CI target and de-pinning REQ-002 criterion 2"
+  active: design
   pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 

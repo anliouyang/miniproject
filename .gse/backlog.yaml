@@ -11,7 +11,7 @@ items:
     priority: must
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-002]
       derives_from: [INT-001, GAP-01]
     acceptance_criteria: "filterRecipes is exported from src/lib; RecipesPage imports it instead of defining it; identical behaviour on the card's filter examples (Vegetarian + Quick → 2 recipes; + Chinese → 0); a test existed and passed before the move and still passes after, with the same assertions unedited."
     status: planned
@@ -46,7 +46,7 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-002, REQ-101]
       derives_from: [INT-001, GAP-02]
     acceptance_criteria: "Table-driven tests cover: zero-missing first; ties alphabetical; 'scallions' matching 'spring onions'; 12 matches → 10 shown; 7 matches → 7 shown; empty pantry → all recipes at equal missing count. 80% line coverage on the new pure modules."
     status: planned
@@ -81,7 +81,7 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-002]
       derives_from: [INT-001, GAP-03]
     acceptance_criteria: "One integration test covers a filter change and the empty state. With silken tofu, spring onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing 1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine; adding Chinese shows the explicit empty state."
     status: open
@@ -116,7 +116,7 @@ items:
     priority: must
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-003]
       derives_from: [INT-001, GAP-04]
     acceptance_criteria: "Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row; checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code."
     status: open
@@ -151,7 +151,7 @@ items:
     priority: must
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-101, REQ-102]
       derives_from: [INT-001, GAP-05]
     acceptance_criteria: "npm test runs vitest; npm run lint runs ESLint; both exit 0 on a clean tree; typecheck and build still pass; no new 'any' introduced by the config change."
     status: planned
@@ -186,7 +186,7 @@ items:
     priority: must
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-001, REQ-005]
       derives_from: [INT-001, GAP-06]
     acceptance_criteria: "A test fails if the planner loses its week slots or the shopping list loses a row or its checked state; it passes on the current code before refactoring begins."
     status: open
@@ -221,7 +221,7 @@ items:
     priority: should
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-102]
       derives_from: [INT-001, GAP-07]
     acceptance_criteria: "A green run on the delivered commit shows all four checks executed and passing; a deliberately broken ranking rule makes the run red."
     status: open
@@ -256,7 +256,7 @@ items:
     priority: must
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-103]
       derives_from: [INT-001, GAP-08]
     acceptance_criteria: "docker build --platform linux/arm64 . succeeds; the running container answers GET / with HTTP 200; no secret baked into the image."
     status: open
@@ -291,7 +291,7 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-004]
       derives_from: [INT-001, GAP-09]
     acceptance_criteria: "All 53 recipes carry at least one tag in each of the four categories (cuisine, diet, time investment, meal type). The demo filters resolve against the whole library, not just a prepared subset. Recorded as DEC-003, overriding the frozen card's demo-only rule."
     status: planned
@@ -326,7 +326,7 @@ items:
     priority: should
     complexity: 1
     traces:
-      implements: []
+      implements: [REQ-006]
       derives_from: [INT-001, GAP-10]
     acceptance_criteria: "Restaurants is not reachable from navigation; typecheck, test, lint and build stay green; the Supabase dependency is gone from package.json and no source file references it."
     status: open
@@ -353,3 +353,74 @@ items:
     created: "2026-12-10T11:09:17Z"
     updated: "2026-12-10T11:09:17Z"
 
+
+  - id: TASK-011
+    title: "Repair paragraph-shaped ingredient lines in the seed data"
+    description: "At least three recipes (Banana Bread, Beef Flatbread, Sauce-Glazed Pancake) store their whole dry/wet-mix text as a single ingredient line. They rank near the top of the recommendation and would render unreadable missing-ingredient text during the demo. Found while verifying REQ-002 criterion 1."
+    artefact_type: import
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-002]
+      derives_from: [INT-001, RVW-019]
+    acceptance_criteria: "No recipe has an ingredient line longer than 60 characters; the three named recipes list discrete ingredients; the recommendation renders every missing name as a single readable item."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-019"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T12:15:00Z"
+    updated: "2026-12-10T12:15:00Z"
+
+
+  - id: TASK-012
+    title: "Accessibility baseline for the recommendation screen"
+    description: "No accessibility target exists for this slice; the QA matrix records it as a declared gap rather than losing it. Keyboard reachability and a contrast check on the recommendation row."
+    artefact_type: design
+    sprint: null
+    priority: could
+    complexity: 2
+    traces:
+      implements: [REQ-002]
+      derives_from: [INT-001, RVW-016]
+    acceptance_criteria: "The recommendation row is reachable and operable by keyboard; text meets WCAG AA contrast; a decision records the chosen target level."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-016"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T12:15:00Z"
+    updated: "2026-12-10T12:15:00Z"

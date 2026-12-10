@@ -69,3 +69,22 @@
   - impacts: [TASK-009, TASK-007, TASK-008]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-004 — The diet category is mutually exclusive; Vegan is not counted as Vegetarian
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:reqs
+- **Decision:** Keep the library's existing filter semantics for diet: a recipe tagged Vegan appears under Vegan and not under Vegetarian. The three diet tags are mutually exclusive.
+- **Context:** The requirements-analyst (RVW-012) observed that "Vegetarian" today matches only the Vegetarian tag id, so vegan dishes never appear under it. At 13 tagged recipes nobody notices; once all 53 are tagged (DEC-003) the demo's Vegetarian filter visibly omits vegan food. The card does not specify the intended behaviour.
+- **Options considered:** not applicable (Inform tier) — the alternative (Vegetarian ⊇ Vegan) would change existing filter behaviour beyond the sprint's scope.
+- **Rationale:** Reusing the existing, tested filter semantics keeps TASK-001 a pure extraction with no behaviour change. Widening the diet relationship is a product decision that deserves its own requirement, not a silent edit inside a refactor.
+- **Reversibility:** Low cost — the rule lives in the filter function and its test table.
+- **Review trigger:** If the demo or the trainer exposes the omission as a defect, open a REQ for diet implication and change it deliberately.
+- **Traces:**
+  - derives_from: [REQ-004]
+  - impacts: [TASK-001, TASK-009]
+- **Status:** accepted
+- **Decided by:** agent
