@@ -45,7 +45,7 @@ items:
       implements: [REQ-002, REQ-101]
       derives_from: [INT-001, GAP-02]
     acceptance_criteria: "Table-driven tests cover: zero-missing first; ties alphabetical; 'scallions' matching 'spring onions'; 12 matches → 10 shown; 7 matches → 7 shown; empty pantry → all recipes at equal missing count. 80% line coverage on the new pure modules."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -53,19 +53,19 @@ items:
     origin_ref: "GAP-02"
     git:
       branch: gse/sprint-01/feat/ranking-pure-functions
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     test_evidence:
-      status: absent
+      status: pass
       campaign_ref: null
       timestamp: null
-      pass_rate: null
-      code_coverage: null
-      summary: null
+      pass_rate: 100
+      code_coverage: 95.45
+      summary: "26 tests pass; coverage 100% recipe-filter, 93.61% recommendation; typecheck, lint, build green"
     created: "2026-12-10T11:09:17Z"
     updated: "2026-12-10T11:09:17Z"
 

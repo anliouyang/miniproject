@@ -28,8 +28,8 @@ tasks:
 
 budget:
   total: 10
-  consumed: 7
-  remaining: 3
+  consumed: 10
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -46,14 +46,17 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-10T12:20:00Z"
       notes: "9 REQs approved (6 functional, 3 non-functional); OQ-002 resolved (alphabetical tie-break); requirements-analyst pass applied 13 corrections, incl. splitting REQ-102's CI target and de-pinning REQ-002 criterion 2"
+    - activity: produce
+      completed_at: "2026-12-10T15:33:00Z"
+      notes: "4/4 tasks: TASK-009 (125 tag links), TASK-005 (vitest+eslint baseline), TASK-001 (filter extracted), TASK-002 (ranking). 26 tests, 95.45% coverage on new modules."
     - activity: tests
       completed_at: "2026-12-10T14:18:00Z"
       notes: "Strategy saved: 14 TSTs (13 unit + 1 policy), 80% coverage on new pure modules, CI deferred to sprint 2, atdd for TASK-001"
     - activity: design
       completed_at: "2026-12-10T14:10:00Z"
       notes: "DES-001 filter extraction, DES-002 composed recommendDinner, DES-003 display-name tie-break; security pass raised REQ-104 (RVW-020) and hardened TASK-008"
-  active: produce
-  pending: [produce, review, deliver]
+  active: review
+  pending: [review, deliver]
   skipped:
     - activity: preview
       reason: "Sprint 1 delivers no user interface — the visible « Dinner tonight » screen is TASK-003 in sprint 2. Nothing to mock up."
