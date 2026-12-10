@@ -1,0 +1,168 @@
+items:
+- id: TASK-001
+  title: Lift filterRecipes out of RecipesPage into a pure, testable module
+  description: The tag-filter engine exists but is a private function inside the RecipesPage component, unreachable
+    by any other screen. Move it to src/lib as a pure function, keep the recipes screen working on it, and cover
+    both states (before and after) with tests. This is the card's 'one named refactor with tests before and after'.
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 2
+  traces:
+    implements:
+    - REQ-002
+    derives_from:
+    - INT-001
+    - GAP-01
+  acceptance_criteria: filterRecipes is exported from src/lib; RecipesPage imports it instead of defining it; identical
+    behaviour on the card's filter examples (Vegetarian + Quick → 2 recipes; + Chinese → 0); a test existed and
+    passed before the move and still passes after, with the same assertions unedited.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T16:40:00Z'
+  completed_at: '2026-12-10T16:00:00Z'
+  origin: plan
+  origin_ref: GAP-01
+  git:
+    branch: gse/sprint-01/feat/extract-filter-recipes
+    branch_status: merged
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: 'TST-013 written before extraction (failed: module not found), green after; 11 tests pass; typecheck,
+      lint, build green'
+  created: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T11:09:17Z'
+- id: TASK-002
+  title: Pure missing-count and ranking functions with table-driven tests
+  description: 'Compose filter → missing count → sort as pure functions under src/lib. Missing count uses the existing
+    canonical names (pantryKey / canonicalName) so plurals and synonyms match. Ranking: fewest missing first, zero
+    first, ties alphabetical. Ordered match set is capped at 10 only when more than 10 match.'
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 3
+  traces:
+    implements:
+    - REQ-002
+    - REQ-101
+    derives_from:
+    - INT-001
+    - GAP-02
+  acceptance_criteria: 'Table-driven tests cover: zero-missing first; ties alphabetical; ''scallions'' matching
+    ''spring onions''; 12 matches → 10 shown; 7 matches → 7 shown; empty pantry → all recipes at equal missing count.
+    80% line coverage on the new pure modules.'
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T16:40:00Z'
+  completed_at: '2026-12-10T16:00:00Z'
+  origin: plan
+  origin_ref: GAP-02
+  git:
+    branch: gse/sprint-01/feat/ranking-pure-functions
+    branch_status: merged
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: null
+    timestamp: null
+    pass_rate: 100
+    code_coverage: 95.45
+    summary: 26 tests pass; coverage 100% recipe-filter, 93.61% recommendation; typecheck, lint, build green
+  created: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T11:09:17Z'
+- id: TASK-005
+  title: 'Test and lint baseline: vitest, Testing Library, ESLint, npm scripts'
+  description: The repository has no test runner and no linter, yet git.pre_merge_check in config.yaml invokes 'npm
+    test' and 'npm run lint'. Without this task the first delivery blocks on its own pre-merge check. Also the prerequisite
+    for every other test task.
+  artefact_type: config
+  sprint: 1
+  priority: must
+  complexity: 2
+  traces:
+    implements:
+    - REQ-101
+    - REQ-102
+    derives_from:
+    - INT-001
+    - GAP-05
+  acceptance_criteria: npm test runs vitest; npm run lint runs ESLint; both exit 0 on a clean tree; typecheck and
+    build still pass; no new 'any' introduced by the config change.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-10T16:40:00Z'
+  completed_at: '2026-12-10T16:00:00Z'
+  origin: plan
+  origin_ref: GAP-05
+  git:
+    branch: gse/sprint-01/chore/test-lint-baseline
+    branch_status: merged
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: null
+    timestamp: '2026-12-10T15:02:00Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: typecheck, test (4 passed), lint (0 errors), build — all green locally
+  created: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T11:09:17Z'
+- id: TASK-009
+  title: Tag the 8–12 demo recipes so the filters have real data
+  description: Manual data work, not UI work. Only 13 of 53 recipes carry a meal type today and 40 carry none. The
+    demo path needs its recipes tagged across cuisine, diet, time investment and meal type. The remaining 41 recipes
+    stay untagged by design.
+  artefact_type: import
+  sprint: 1
+  priority: must
+  complexity: 3
+  traces:
+    implements:
+    - REQ-004
+    derives_from:
+    - INT-001
+    - GAP-09
+  acceptance_criteria: All 53 recipes carry at least one tag in each of the four categories (cuisine, diet, time
+    investment, meal type). The demo filters resolve against the whole library, not just a prepared subset. Recorded
+    as DEC-003, overriding the frozen card's demo-only rule.
+  status: delivered
+  requires_review: false
+  delivered_at: '2026-12-10T16:40:00Z'
+  completed_at: '2026-12-10T16:00:00Z'
+  origin: plan
+  origin_ref: GAP-09
+  git:
+    branch: gse/sprint-01/chore/tag-recipe-library
+    branch_status: merged
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: null
+    timestamp: '2026-12-10T14:35:00Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 125 tag links added; all 53 recipes now carry cuisine, diet, time investment and meal type; typecheck
+      and build green
+  created: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T11:09:17Z'
