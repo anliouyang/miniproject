@@ -36,3 +36,9 @@ Now scans `Home&Food/package-lock.json` (previously `ENOLOCK` at the repo root).
 - `Home&Food` contains `&`, so the directory must be quoted (`cd 'Home&Food'`); the unquoted form is a shell syntax error. The sub-agent caught this and quoted it.
 - Lint passes with a warning; making warnings fail the build is TASK-015 (deferred).
 - The app directory is recorded in `.gse/config.yaml → project.app_dir` (new field).
+
+## Inform-tier Decisions (accepted as-is)
+
+1. Quoted the app directory (`cd 'Home&Food'`) — required because `&` is a shell operator; the naive unquoted form breaks.
+2. Added `project.app_dir: "Home&Food"` to `.gse/config.yaml` as the single explicit record of the app root (a new, non-stock field; no audit check flags unknown keys).
+3. Committed only `.gse/config.yaml` as the deliverable; the orchestrator's bookkeeping was committed separately so the scope diff stayed clean.
