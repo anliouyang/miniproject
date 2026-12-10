@@ -48,38 +48,38 @@ const untagged = recipe("r5", "Mystery Dish", []);
 const all = [pesto, linguine, mapo, stew, untagged];
 
 describe("filterRecipes — existing library semantics", () => {
-  it("returns every recipe when nothing is selected, untagged included", () => {
+  it("TST-013 — returns every recipe when nothing is selected, untagged included", () => {
     expect(filterRecipes(all, new Set()).map((r) => r.id)).toEqual([
       "r1", "r2", "r3", "r4", "r5",
     ]);
   });
 
-  it("ORs within one category: Italian + Chinese keeps recipes carrying either", () => {
+  it("TST-013 — ORs within one category: Italian + Chinese keeps recipes carrying either", () => {
     const ids = filterRecipes(all, new Set([ITALIAN.id, CHINESE.id])).map((r) => r.id);
     expect(ids).toEqual(["r1", "r2", "r3", "r4"]);
   });
 
-  it("ANDs across categories: Vegetarian + Quick narrows to recipes carrying both", () => {
+  it("TST-013 — ANDs across categories: Vegetarian + Quick narrows to recipes carrying both", () => {
     const ids = filterRecipes(all, new Set([VEG.id, QUICK.id])).map((r) => r.id);
     expect(ids).toEqual(["r1", "r2"]);
   });
 
-  it("ANDs across categories: adding a cuisine keeps only the overlap", () => {
+  it("TST-013 — ANDs across categories: adding a cuisine keeps only the overlap", () => {
     const ids = filterRecipes(all, new Set([ITALIAN.id, VEG.id, QUICK.id])).map((r) => r.id);
     expect(ids).toEqual(["r1", "r2"]);
   });
 
-  it("returns an empty list when no recipe carries every selected category", () => {
+  it("TST-013 — returns an empty list when no recipe carries every selected category", () => {
     const ids = filterRecipes(all, new Set([ITALIAN.id, VEGAN.id])).map((r) => r.id);
     expect(ids).toEqual([]);
   });
 
-  it("hides an untagged recipe as soon as any tag is selected", () => {
+  it("TST-007 — hides an untagged recipe as soon as any tag is selected", () => {
     const ids = filterRecipes(all, new Set([ITALIAN.id])).map((r) => r.id);
     expect(ids).not.toContain("r5");
   });
 
-  it("does not mutate the input list", () => {
+  it("TST-013 — does not mutate the input list", () => {
     const before = all.map((r) => r.id);
     filterRecipes(all, new Set([VEG.id]));
     expect(all.map((r) => r.id)).toEqual(before);

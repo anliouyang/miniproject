@@ -55,7 +55,14 @@ function ingredientName(
  * `missing` carries DISPLAY text, never keys — it exists to be rendered. A write
  * path must re-derive its own keys rather than persisting these strings.
  */
-export function missingIngredients(recipe: Recipe, pantryKeys: Set<string>): string[] {
+export function missingIngredients(
+  recipe: Recipe,
+  pantryKeys: Set<string>,
+  lang: Lang = "en",
+): string[] {
+  // Dedupe on the CANONICAL KEY, not the displayed string. Two lines that fold to
+  // one key ("Scallions" + "Spring onions") are one thing to buy; keying on the
+  // display text counted them twice and corrupted the sort (RVW-040).
   const seen = new Set<string>();
   const missing: string[] = [];
   for (const line of recipe.ingredient_lines) {
@@ -63,10 +70,9 @@ export function missingIngredients(recipe: Recipe, pantryKeys: Set<string>): str
     if (!name) continue;
     const key = pantryKey(name);
     if (pantryKeys.has(key)) continue;
-    const shown = ingredientName(line, "en");
-    if (seen.has(shown)) continue;
-    seen.add(shown);
-    missing.push(shown);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    missing.push(ingredientName(line, lang));
   }
   return missing;
 }
@@ -81,19 +87,29 @@ export function missingIngredients(recipe: Recipe, pantryKeys: Set<string>): str
 export function recommendDinner(input: RecommendInput): Recommendation[] {
   const { recipes, selected, pantryKeys, lang, limit = DEFAULT_LIMIT } = input;
 
-  const entries: Recommendation[] = filterRecipes(recipes, selected).map((recipe) => {
-    const missing = missingIngredients(recipe, pantryKeys);
-    return { recipe, missing, missingCount: missing.length };
-  });
+  const entries: Recommendation[] = filterRecipes(recipes, selected)
+    // A recipe with no ingredient lines cannot be cooked. Counting it as
+    // "0 missing" would rank it first and call it ready (RVW-044).
+    .filter((recipe) => recipe.ingredient_lines.length > 0)
+    .map((recipe) => {
+      const missing = missingIngredients(recipe, pantryKeys, lang);
+      return { recipe, missing, missingCount: missing.length };
+    });
 
-  entries.sort((a, b) => {
-    if (a.missingCount !== b.missingCount) return a.missingCount - b.missingCount;
-    const byDisplay = displayName(a.recipe, lang).localeCompare(displayName(b.recipe, lang), lang);
-    if (byDisplay !== 0) return byDisplay;
-    const byEnglish = a.recipe.title_en.localeCompare(b.recipe.title_en, "en");
-    if (byEnglish !== 0) return byEnglish;
-    return a.recipe.id.localeCompare(b.recipe.id);
-  });
+  // Decorate once (RVW-046): display names and the collator are resolved per entry,
+  // not twice per comparison.
+  const collator = new Intl.Collator(lang, { sensitivity: "base" });
+  const keyed = entries.map((entry) => ({ entry, shown: displayName(entry.recipe, lang) }));
+  keyed.sort(
+    (a, b) =>
+      a.entry.missingCount - b.entry.missingCount ||
+      collator.compare(a.shown, b.shown) ||
+      a.entry.recipe.title_en.localeCompare(b.entry.recipe.title_en, "en") ||
+      // Locale-free comparison: determinism must not depend on the runtime ICU (RVW-038).
+      a.entry.recipe.id < b.entry.recipe.id ? -1 : a.entry.recipe.id > b.entry.recipe.id ? 1 : 0,
+  );
 
-  return entries.length > limit ? entries.slice(0, limit) : entries;
+  const ranked = keyed.map((k) => k.entry);
+  const cap = limit > 0 ? limit : DEFAULT_LIMIT;
+  return ranked.length > cap ? ranked.slice(0, cap) : ranked;
 }

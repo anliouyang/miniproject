@@ -27,10 +27,11 @@ gse:
 
 ## Test Data
 
-- **Recipes, tags, pantry:** read from `Home&Food/backup/data/*.json` (53 recipes, 14 tags, 91 tag links) — the same data the app seeds from, so a test cannot pass on data the app does not have.
+- **Recipes, tags, pantry:** read from `Home&Food/backup/data/*.json` (53 recipes, 14 tags, 216 tag links) — the same data the app seeds from, so a test cannot pass on data the app does not have.
 - **The card's pantry fixture:** silken tofu, spring onions, doubanjiang, white rice, onion — defined once in a shared fixture, used by TST-004 and TST-008.
 - **Synthetic fixtures** where the real data is inconvenient (e.g. a deliberately untagged recipe for TST-007) are built inline and clearly named as synthetic.
 - **No network, no clock, no random values** in any test — every case is deterministic.
+- **The data tests read the real seed files** (`recipe-tags.test.ts`) rather than fixtures, so a claim about the library cannot pass on data the app does not ship. Added after RVW-030: REQ-004 had been marked verified while no test read the data.
 
 ## Unit Tests
 
@@ -116,6 +117,14 @@ gse:
 - **Note:** written and green **before** the extraction (this is the "before" of the named refactor), then re-run unchanged after it.
 
 ## Policy Tests
+
+### TST-011 · TST-012 · TST-036 — data integrity of the tag library
+
+- **Validates:** REQ-004 (criteria 1, 2, 4), DEC-004
+- **Component:** `backup/data/recipes.json`, `tags.json`, `recipe_tags.json`
+- **Level:** unit (data integrity)
+- **Implemented in:** `src/lib/recipe-tags.test.ts`
+- **Note:** asserts all four categories present, no unknown tag ids, no duplicate pairs, no recipe with two diet tags, and that Vegetarian + Quick resolves to the card's two named recipes while adding Chinese empties it.
 
 ### TST-014 — `lib` never imports from `pages` or `components`
 

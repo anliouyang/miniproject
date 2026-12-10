@@ -10,19 +10,19 @@ import { pantryKey } from "./ingredients";
  * every missing count is wrong.
  */
 describe("pantryKey — canonical ingredient identity", () => {
-  it("folds the scallions / spring onions synonym pair to one key", () => {
+  it("TST-001 — folds the scallions / spring onions synonym pair to one key", () => {
     expect(pantryKey("scallions")).toBe(pantryKey("spring onions"));
   });
 
-  it("is case-insensitive", () => {
+  it("TST-001 — is case-insensitive", () => {
     expect(pantryKey("Silken Tofu")).toBe(pantryKey("silken tofu"));
   });
 
-  it("folds simple English plurals", () => {
+  it("TST-001 — folds simple English plurals", () => {
     expect(pantryKey("onions")).toBe(pantryKey("onion"));
   });
 
-  it("keeps genuinely different ingredients apart", () => {
+  it("TST-001 — keeps genuinely different ingredients apart", () => {
     expect(pantryKey("silken tofu")).not.toBe(pantryKey("firm tofu"));
   });
 });

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { missingIngredients, recommendDinner, type RecommendInput } from "./recommendation";
 import { pantryKey } from "./ingredients";
 import type { IngredientLine, Recipe, Tag, TagCategory } from "@/types/recipe";
@@ -76,78 +76,78 @@ const ratatouille = recipe(
 );
 
 describe("missingIngredients", () => {
-  it("counts the card's Mapo tofu as exactly 1 missing", () => {
+  it("TST-010 — counts the card's Mapo tofu as exactly 1 missing", () => {
     expect(missingIngredients(mapoTofu, cardPantry)).toEqual(["Sichuan pepper"]);
   });
 
-  it("counts the card's ratatouille as exactly 3 missing", () => {
+  it("TST-010 — counts the card's ratatouille as exactly 3 missing", () => {
     expect(missingIngredients(ratatouille, cardPantry)).toHaveLength(3);
   });
 
-  it("matches scallions to spring onions through the canonical key (criterion 5)", () => {
+  it("TST-001 — matches scallions to spring onions through the canonical key (criterion 5)", () => {
     const withPepper = pantry("silken tofu", "spring onions", "doubanjiang", "white rice", "onion", "Sichuan pepper");
     expect(missingIngredients(mapoTofu, withPepper)).toEqual([]);
   });
 
-  it("returns display text, not canonical keys", () => {
+  it("TST-001 — returns display text, not canonical keys", () => {
     const r = recipe("x", "X", [ing("Sichuan pepper")]);
     expect(missingIngredients(r, new Set())).toContain("Sichuan pepper");
   });
 
-  it("ignores empty ingredient names instead of counting them", () => {
+  it("TST-001 — ignores empty ingredient names instead of counting them", () => {
     const r = recipe("x", "X", [ing(""), ing("Salt")]);
     expect(missingIngredients(r, new Set())).toEqual(["Salt"]);
   });
 });
 
 describe("recommendDinner — ranking", () => {
-  it("puts a zero-missing recipe ahead of any recipe with missing items (criterion 3)", () => {
+  it("TST-009 — puts a zero-missing recipe ahead of any recipe with missing items (criterion 3)", () => {
     const ready = recipe("a", "A Ready Dish", [ing("Onion")]);
     const out = recommendDinner(input({ recipes: [mapoTofu, ready], pantryKeys: cardPantry }));
     expect(out[0].recipe.id).toBe("a");
     expect(out[0].missingCount).toBe(0);
   });
 
-  it("orders by fewest missing: Mapo tofu (1) before ratatouille (3) (criterion 1)", () => {
+  it("TST-010 — orders by fewest missing: Mapo tofu (1) before ratatouille (3) (criterion 1)", () => {
     const out = recommendDinner(input({ recipes: [ratatouille, mapoTofu], pantryKeys: cardPantry }));
     expect(out.map((e) => e.recipe.id)).toEqual(["mapo", "rat"]);
     expect(out.map((e) => e.missingCount)).toEqual([1, 3]);
   });
 
-  it("breaks ties alphabetically on the displayed English name (criterion 6)", () => {
+  it("TST-002 — breaks ties alphabetically on the displayed English name (criterion 6)", () => {
     const z = recipe("z", "Zucchini Bake", [ing("Onion")]);
     const a = recipe("a", "Apple Bake", [ing("Onion")]);
     const out = recommendDinner(input({ recipes: [z, a], pantryKeys: cardPantry }));
     expect(out.map((e) => e.recipe.title_en)).toEqual(["Apple Bake", "Zucchini Bake"]);
   });
 
-  it("breaks ties on the displayed Italian name when the language is it (DES-003)", () => {
+  it("TST-003 — breaks ties on the displayed Italian name when the language is it (DES-003)", () => {
     const z = recipe("z", "Zuppa", [ing("Onion")], { titleIt: "Zuppa" });
     const a = recipe("a", "Duck", [ing("Onion")], { titleIt: "Anatra" });
     const out = recommendDinner(input({ recipes: [z, a], pantryKeys: cardPantry, lang: "it" }));
     expect(out.map((e) => e.recipe.title_it)).toEqual(["Anatra", "Zuppa"]);
   });
 
-  it("caps at 10 when 12 match (criterion 4)", () => {
+  it("TST-008 — caps at 10 when 12 match (criterion 4)", () => {
     const recipes = Array.from({ length: 12 }, (_, i) => recipe(`r${i}`, `Dish ${i}`, [ing("Onion")]));
     const out = recommendDinner(input({ recipes, pantryKeys: cardPantry }));
     expect(out).toHaveLength(10);
   });
 
-  it("returns all 7 when only 7 match (criterion 4)", () => {
+  it("TST-008 — returns all 7 when only 7 match (criterion 4)", () => {
     const recipes = Array.from({ length: 7 }, (_, i) => recipe(`r${i}`, `Dish ${i}`, [ing("Onion")]));
     const out = recommendDinner(input({ recipes, pantryKeys: cardPantry }));
     expect(out).toHaveLength(7);
   });
 
-  it("ranks nothing as cookable when the pantry is empty (boundary)", () => {
+  it("TST-009 — ranks nothing as cookable when the pantry is empty (boundary)", () => {
     const out = recommendDinner(input({ recipes: [mapoTofu, ratatouille], pantryKeys: new Set() }));
     expect(out.every((e) => e.missingCount > 0)).toBe(true);
   });
 });
 
 describe("recommendDinner — freshness and isolation", () => {
-  it("recomputes from the pantry it is given, with no state kept between calls (criterion 8)", () => {
+  it("TST-005 — recomputes from the pantry it is given, with no state kept between calls (criterion 8)", () => {
     const before = recommendDinner(input({ recipes: [mapoTofu], pantryKeys: pantry("silken tofu") }));
     const after = recommendDinner(
       input({ recipes: [mapoTofu], pantryKeys: pantry("silken tofu", "spring onions", "doubanjiang", "Sichuan pepper") }),
@@ -156,14 +156,32 @@ describe("recommendDinner — freshness and isolation", () => {
     expect(after[0].missingCount).toBe(0);
   });
 
-  it("is deterministic: identical input yields identical output (criterion 9)", () => {
+  it("TST-006 — is deterministic: identical input yields identical output (criterion 9)", () => {
     const inp = input({ recipes: [ratatouille, mapoTofu], pantryKeys: cardPantry });
     expect(recommendDinner(inp)).toEqual(recommendDinner(inp));
   });
 
-  it("exposes no shopping-list input at all (criterion 7)", () => {
-    const keys = Object.keys(input({}));
-    expect(keys).not.toContain("shoppingList");
-    expect(keys).not.toContain("shoppingKeys");
+  it("TST-004 — accepts no shopping-list input at all (criterion 7)", () => {
+    // Asserted at the type level: adding a shopping-list parameter would fail
+    // compilation here, whereas the previous version only inspected a test helper.
+    expectTypeOf<keyof RecommendInput>().toEqualTypeOf<
+      "recipes" | "selected" | "pantryKeys" | "lang" | "limit"
+    >();
+  });
+
+  it("TST-001 — counts two synonyms of one ingredient once, not twice (RVW-040)", () => {
+    const r = recipe("syn", "Synonym Dish", [ing("Scallions"), ing("Spring onions")]);
+    expect(missingIngredients(r, new Set())).toHaveLength(1);
+  });
+
+  it("TST-044 — never recommends a recipe that has no ingredient lines (RVW-044)", () => {
+    const empty = recipe("empty", "Empty Recipe", []);
+    const out = recommendDinner(input({ recipes: [empty, mapoTofu], pantryKeys: new Set() }));
+    expect(out.map((e) => e.recipe.id)).not.toContain("empty");
+  });
+
+  it("TST-003 — reports missing ingredient names in the active language (RVW-041)", () => {
+    const r = recipe("it", "Dish", [ing("Sichuan pepper", "Pepe del Sichuan")]);
+    expect(missingIngredients(r, new Set(), "it")).toEqual(["Pepe del Sichuan"]);
   });
 });
