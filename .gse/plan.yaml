@@ -46,9 +46,14 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-10T12:20:00Z"
       notes: "9 REQs approved (6 functional, 3 non-functional); OQ-002 resolved (alphabetical tie-break); requirements-analyst pass applied 13 corrections, incl. splitting REQ-102's CI target and de-pinning REQ-002 criterion 2"
-  active: design
-  pending: [design, preview, tests, produce, review, deliver]
-  skipped: []
+    - activity: design
+      completed_at: "2026-12-10T14:10:00Z"
+      notes: "DES-001 filter extraction, DES-002 composed recommendDinner, DES-003 display-name tie-break; security pass raised REQ-104 (RVW-020) and hardened TASK-008"
+  active: tests
+  pending: [tests, produce, review, deliver]
+  skipped:
+    - activity: preview
+      reason: "Sprint 1 delivers no user interface — the visible « Dinner tonight » screen is TASK-003 in sprint 2. Nothing to mock up."
 
 coherence:
   last_evaluated: "2026-12-10T11:35:00Z"

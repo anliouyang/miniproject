@@ -141,14 +141,18 @@ workflow_observations:
     sprint: 0
     summarized: false
 
-last_activity: "/gse:reqs"
-last_activity_timestamp: "2026-12-10T12:20:00Z"
+last_activity: "/gse:design"
+last_activity_timestamp: "2026-12-10T14:10:00Z"
 
 activity_history:
   - activity: reqs
     completed_at: "2026-12-10T12:20:00Z"
     sprint: 1
     notes: "9 REQs approved; analyst pass applied 13 corrections; DEC-004 (mutually exclusive diet tags)"
+  - activity: design
+    completed_at: "2026-12-10T14:10:00Z"
+    sprint: 1
+    notes: "DES-001..003 accepted; REQ-104 raised from RVW-020 (silent store failure); preview skipped — no UI this sprint"
 
 sessions_without_progress: 0
 task_status_snapshot: {}

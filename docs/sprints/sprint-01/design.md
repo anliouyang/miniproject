@@ -8,7 +8,7 @@ gse:
     implements: [REQ-002, REQ-004, REQ-101, REQ-102]
     tested_by: []
     decided_by: [DEC-004]
-  status: draft
+  status: approved
   created: "2026-12-10"
   updated: "2026-12-10"
 ---
@@ -112,7 +112,7 @@ and `ingredients`; neither depends on `recommendation`.
   The fallback chain keeps it deterministic in every case.
 - **Trade-offs:** Order differs per language; two test tables (en, it) instead of one.
 - **Implements:** REQ-002 (criterion 6)
-- **Status:** proposed
+- **Status:** accepted
 
 ## Component Diagram
 
