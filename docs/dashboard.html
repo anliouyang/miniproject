@@ -57,7 +57,7 @@
     <span class="muted">GSE-One Dashboard &mdash; web &mdash; full mode &mdash; init with GSE-One v0.93.7</span>
   </div>
   <div class="header-right">
-    <div>Updated: 2026-12-10 14:28:03</div>
+    <div>Updated: 2026-12-10 14:29:42</div>
     <button class="refresh-btn" onclick="location.reload()">Refresh</button>
     <div class="muted" style="margin-top:4px">Auto-refresh every 30s</div>
   </div>
@@ -142,7 +142,7 @@
   <!-- Health Radar -->
   <div class="card">
     <div class="card-title">Project Health</div>
-    <div class="no-data">No health data yet (available after first review)</div>
+    <canvas id="healthRadar"></canvas>
     
   </div>
 
@@ -159,14 +159,45 @@
   <div class="card">
     <div class="card-title">Version Control</div>
     <div class="metric"><span class="metric-label">Active Branches</span><span class="metric-value">8</span></div>
-    <div class="metric"><span class="metric-label">Last Commit</span><span class="metric-value" style="font-size:0.8em">cbee0c9 gse(fix): apply review findings RVW-030/03</span></div>
+    <div class="metric"><span class="metric-label">Last Commit</span><span class="metric-value" style="font-size:0.8em">a9a781b gse(review): review.md, findings triaged, </span></div>
     <div class="metric"><span class="metric-label">Tags</span><span class="metric-value">none</span></div>
     <div class="metric"><span class="metric-label">Sprint History</span><span class="metric-value">1 active, 0 archived</span></div>
   </div>
 
 </div>
 
-
+<script>
+    new Chart(document.getElementById('healthRadar'), {
+      type: 'radar',
+      data: {
+        labels: ["Test Pass Rate", "Review Findings", "Git Hygiene", "Design Debt", "Complexity Budget", "Requirements Coverage", "Traceability", "Ai Integrity"],
+        datasets: [{
+          label: 'Health Score',
+          data: [10, 8, 8, 7, 5, 4, 9, 7],
+          fill: true,
+          backgroundColor: 'rgba(52, 152, 219, 0.2)',
+          borderColor: 'rgba(52, 152, 219, 1)',
+          pointBackgroundColor: 'rgba(52, 152, 219, 1)',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: 'rgba(52, 152, 219, 1)'
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          r: {
+            min: 0, max: 10,
+            ticks: { stepSize: 2, color: '#7f8c8d' },
+            grid: { color: 'rgba(127, 140, 141, 0.3)' },
+            pointLabels: { color: '#e0e0e0', font: { size: 11 } },
+            angleLines: { color: 'rgba(127, 140, 141, 0.3)' }
+          }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+    </script>
 
 <div class="muted" style="text-align:center; margin-top:20px; padding:10px">
   GSE-One Dashboard &mdash; Generated from <code>.gse/</code> state files &mdash;
