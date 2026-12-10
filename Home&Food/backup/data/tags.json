@@ -1,0 +1,100 @@
+[
+  {
+    "id": "0999d283-03b0-43ab-a0e7-826b27d5ece4",
+    "category": "meal_type",
+    "label_en": "Picnic",
+    "label_it": "Picnic",
+    "label_zh": "野餐"
+  },
+  {
+    "id": "1452e682-c2f9-40a1-8863-e699e436d927",
+    "category": "cuisine",
+    "label_en": "Pan-Asian",
+    "label_it": "Pan-asiatica",
+    "label_zh": "泛亚洲"
+  },
+  {
+    "id": "252c9a94-fe0a-42fb-98ba-74597ab39741",
+    "category": "time_investment",
+    "label_en": "Standard",
+    "label_it": "Standard",
+    "label_zh": "标准"
+  },
+  {
+    "id": "31681e71-cd0e-429f-a003-6b1d70c9b851",
+    "category": "meal_type",
+    "label_en": "Bento",
+    "label_it": "Bento",
+    "label_zh": "便当"
+  },
+  {
+    "id": "3c0e7e83-981a-43f6-a1da-9b9c0d0f82b5",
+    "category": "diet",
+    "label_en": "No restriction",
+    "label_it": "Nessuna restrizione",
+    "label_zh": "无限制"
+  },
+  {
+    "id": "3c8f53da-5fd6-487d-8f8b-0eeed265de4e",
+    "category": "cuisine",
+    "label_en": "Chinese",
+    "label_it": "Cinese",
+    "label_zh": "中餐"
+  },
+  {
+    "id": "5abfa3c8-c570-4aca-90c4-ba38492c154d",
+    "category": "meal_type",
+    "label_en": "Lunch / Dinner",
+    "label_it": "Pranzo / Cena",
+    "label_zh": "午餐 / 晚餐"
+  },
+  {
+    "id": "618d6e17-0341-410a-b492-cf2efc51554d",
+    "category": "diet",
+    "label_en": "Vegetarian",
+    "label_it": "Vegetariano",
+    "label_zh": "素食"
+  },
+  {
+    "id": "83d27de5-1b21-483f-a38a-2b30fcd934e7",
+    "category": "cuisine",
+    "label_en": "Italian",
+    "label_it": "Italiana",
+    "label_zh": "意大利菜"
+  },
+  {
+    "id": "a0a389e4-8bad-4ffe-8468-6445ba1e65d5",
+    "category": "meal_type",
+    "label_en": "Breakfast",
+    "label_it": "Colazione",
+    "label_zh": "早餐"
+  },
+  {
+    "id": "d4737896-0170-4275-92e0-6069103c3384",
+    "category": "time_investment",
+    "label_en": "Quick",
+    "label_it": "Veloce",
+    "label_zh": "快手"
+  },
+  {
+    "id": "f3040be0-5579-4a68-b105-d62b2f910dc5",
+    "category": "cuisine",
+    "label_en": "Pan-European",
+    "label_it": "Pan-europea",
+    "label_zh": "泛欧洲"
+  },
+  {
+    "id": "f77159ca-0fff-457c-8845-0b82a27292e8",
+    "category": "time_investment",
+    "label_en": "Project",
+    "label_it": "Impegnativo",
+    "label_zh": "大工程"
+  },
+  {
+    "id": "ff5d63a3-ab45-4bd3-a1ba-3843070e4327",
+    "category": "diet",
+    "label_en": "Vegan",
+    "label_it": "Vegano",
+    "label_zh": "纯素"
+  }
+]

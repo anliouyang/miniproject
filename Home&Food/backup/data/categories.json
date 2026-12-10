@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cee65ea0-4e6b-4bd5-adb3-3a1adaf71eb0",
+    "name": "Veggie & Fruit",
+    "color": "#8b9b8f",
+    "sort_order": 0,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "carrot",
+    "name_it": "Verdura e Frutta",
+    "name_zh": "蔬菜和水果"
+  },
+  {
+    "id": "3ca437ff-7869-4b65-9e34-7cfc91ba1998",
+    "name": "Bakery & Bread",
+    "color": "#cda36a",
+    "sort_order": 1,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "croissant",
+    "name_it": "Panetteria e Pane",
+    "name_zh": "烘焙和面包"
+  },
+  {
+    "id": "43d6600f-7f51-4665-b476-a108a209f48a",
+    "name": "Dairy & Refrigerated",
+    "color": "#d8c48a",
+    "sort_order": 2,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "milk",
+    "name_it": "Latticini e Refrigerati",
+    "name_zh": "乳制品和冷藏"
+  },
+  {
+    "id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name": "Shelf-Stable",
+    "color": "#b79b6e",
+    "sort_order": 3,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "package",
+    "name_it": "Dispensa",
+    "name_zh": "常温储存"
+  },
+  {
+    "id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name": "Sauces & Condiments",
+    "color": "#c98a63",
+    "sort_order": 4,
+    "created_at": "2026-07-24T12:05:22.672925+00:00",
+    "icon": "wine",
+    "name_it": "Salse e Condimenti",
+    "name_zh": "酱料和调味品"
+  },
+  {
+    "id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name": "Frozen Foods",
+    "color": "#8fa7b3",
+    "sort_order": 5,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "snowflake",
+    "name_it": "Surgelati",
+    "name_zh": "冷冻食品"
+  },
+  {
+    "id": "2a1adb68-8d30-4c7c-85ad-607ba80e9602",
+    "name": "Meat & Seafood",
+    "color": "#c17a6f",
+    "sort_order": 6,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "beef",
+    "name_it": "Carne e Pesce",
+    "name_zh": "肉类和海鲜"
+  },
+  {
+    "id": "b5803154-0d59-47c5-8c79-41740b47126c",
+    "name": "Cleaning & Household",
+    "color": "#9a94b3",
+    "sort_order": 7,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "spray-can",
+    "name_it": "Pulizia e Casa",
+    "name_zh": "清洁和家居"
+  },
+  {
+    "id": "cf78c66d-f5b4-48d4-a114-ad467489c5ff",
+    "name": "Personal Care & Hygiene",
+    "color": "#c58fa6",
+    "sort_order": 8,
+    "created_at": "2026-07-21T18:19:46.372488+00:00",
+    "icon": "sparkles",
+    "name_it": "Cura della Persona",
+    "name_zh": "个人护理"
+  },
+  {
+    "id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name": "Noodles & Grains",
+    "color": "#b79b6e",
+    "sort_order": 9,
+    "created_at": "2026-07-24T12:05:22.672925+00:00",
+    "icon": "wheat",
+    "name_it": "Riso e Cereali",
+    "name_zh": "面食和谷物"
+  },
+  {
+    "id": "0c34cfd9-9fd3-4812-a6e2-8109aba9c3b9",
+    "name": "Snacks & Beverages",
+    "color": "#c58fa6",
+    "sort_order": 10,
+    "created_at": "2026-07-24T12:05:22.672925+00:00",
+    "icon": "cookie",
+    "name_it": "Snack e Dolci",
+    "name_zh": "零食和饮料"
+  },
+  {
+    "id": "f5ef77e0-b606-412c-b2cc-a2839aa5fc43",
+    "name": "Baking & Staples",
+    "color": "#d8c48a",
+    "sort_order": 11,
+    "created_at": "2026-07-24T12:05:22.672925+00:00",
+    "icon": "egg",
+    "name_it": "Prodotti da Forno e Base",
+    "name_zh": "烘焙和基础食材"
+  }
+]

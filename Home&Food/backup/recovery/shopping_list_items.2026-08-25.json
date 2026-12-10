@@ -1,0 +1,50 @@
+[
+  {
+    "id": "23574669-5c1b-4b17-8c2d-ea2b980c6148",
+    "source": "manual",
+    "name_en": "Washing up liquid",
+    "name_it": null,
+    "name_zh": null,
+    "quantity": null,
+    "unit": null,
+    "checked": false,
+    "category_id": "b5803154-0d59-47c5-8c79-41740b47126c",
+    "created_at": "2026-08-25T06:48:57.985Z"
+  },
+  {
+    "id": "ca7d12f0-2498-4944-9f2d-53567f768b5c",
+    "source": "manual",
+    "name_en": "Liquid drain cleaner",
+    "name_it": null,
+    "name_zh": null,
+    "quantity": null,
+    "unit": null,
+    "checked": false,
+    "category_id": "b5803154-0d59-47c5-8c79-41740b47126c",
+    "created_at": "2026-08-25T06:49:51.398Z"
+  },
+  {
+    "id": "869ae616-ea53-4efd-b6e3-cea7f3184750",
+    "source": "manual",
+    "name_en": "Fire blankets",
+    "name_it": null,
+    "name_zh": null,
+    "quantity": null,
+    "unit": null,
+    "checked": false,
+    "category_id": null,
+    "created_at": "2026-08-25T06:50:37.345Z"
+  },
+  {
+    "id": "a3b04407-e1d5-4b55-a973-f33f962b685b",
+    "source": "manual",
+    "name_en": "Milk",
+    "name_it": null,
+    "name_zh": null,
+    "quantity": null,
+    "unit": null,
+    "checked": false,
+    "category_id": "43d6600f-7f51-4665-b476-a108a209f48a",
+    "created_at": "2026-08-25T06:51:01.241Z"
+  }
+]

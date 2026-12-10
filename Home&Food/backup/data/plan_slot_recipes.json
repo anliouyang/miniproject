@@ -1,0 +1,100 @@
+[
+  {
+    "id": "209f79ac-7c70-43be-914f-552264b826d6",
+    "slot_id": "0f5f1f57-a60a-4a1b-b956-2569c6a3306f",
+    "recipe_id": "fddfcc38-68fb-4968-a412-1a5a9e6c4f4b",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "2cee7529-28c9-45a3-bf79-0073a95cfb67",
+    "slot_id": "2aa0b20c-0ff6-4878-a242-78af7df575fc",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "3f1d2e48-54bc-4353-ba06-87755ad289d6",
+    "slot_id": "2f9c2e92-cf7e-4539-a18d-00c039a1cbb2",
+    "recipe_id": "a5a56f0a-622e-402c-9534-0f8459ecb316",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "471ab67c-793b-4739-8b1d-b4d556cb45b9",
+    "slot_id": "7b9bcafc-3d45-4707-95b1-a255937f2f00",
+    "recipe_id": "a4bf6877-c7e4-40f3-9bab-0af726562335",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "6c1997b6-9258-46b0-8cc3-80055c993b89",
+    "slot_id": "a83cfb66-32e1-41d7-87ce-19eb92b96973",
+    "recipe_id": "e0773218-924c-43ae-9744-6c4711d2a305",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "716866fb-8841-4856-89b8-b0f1b5779120",
+    "slot_id": "24c07c52-804b-4d8a-b560-05d273eb486d",
+    "recipe_id": "e7c9789d-a466-482c-bd1d-ab249bd90017",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "72c4692b-e965-47dd-8c42-4bbec5a0d2e4",
+    "slot_id": "d39ae4f9-4d5e-4191-a63e-31d3ab6a590d",
+    "recipe_id": "dabeccd5-3978-422b-b9aa-0b29c73c7696",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "7404cb73-06e9-4aae-ae18-91a6db53b7dc",
+    "slot_id": "6e7c61e1-65a7-42bc-9f48-f312a355a390",
+    "recipe_id": "abeed08e-0f0f-4985-8e96-1fb99e8980f6",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "7682903d-5c27-4c02-8c31-1203dc28d2af",
+    "slot_id": "967dddd1-3fd3-4a29-b15f-215a6d7f5f0f",
+    "recipe_id": "5b17b841-b55f-4e1c-8fe7-f2afd359dd5b",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "8ad0c151-c131-440b-b6bc-5a14e8b95718",
+    "slot_id": "d56def02-a419-4d81-8fef-c35f599a3bde",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "bae8bf75-68ea-4963-a208-7074c51d746a",
+    "slot_id": "d56def02-a419-4d81-8fef-c35f599a3bde",
+    "recipe_id": "3e5c3e83-6295-4632-8e3d-4794a0878f52",
+    "sort_order": 1,
+    "servings": 1
+  },
+  {
+    "id": "dd5d639f-b392-483c-b21f-917030a97ca9",
+    "slot_id": "20583bc2-a4d0-4e3e-a236-49db7aac47e3",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "e9c22ac9-7ce2-4c2e-9cbd-a2169914a335",
+    "slot_id": "8f0fd76d-c368-4ee5-a65e-4ae826fda1c0",
+    "recipe_id": "e7c9789d-a466-482c-bd1d-ab249bd90017",
+    "sort_order": 0,
+    "servings": 1
+  },
+  {
+    "id": "f6d963d0-7598-4584-a337-6804304b2501",
+    "slot_id": "6e7c61e1-65a7-42bc-9f48-f312a355a390",
+    "recipe_id": "a4bf6877-c7e4-40f3-9bab-0af726562335",
+    "sort_order": 1,
+    "servings": 1
+  }
+]

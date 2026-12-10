@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__733242dc-9795-492e-a3e9-29a92356f3fc__execute_sql"
+    ]
+  }
+}

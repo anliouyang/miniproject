@@ -1,0 +1,33 @@
+{
+  "note": "Safety dump of the sponsorship-CRM project (ref fqdbwnajwmwznszgxhhm, display name 'HomeKitchen'/'WeSTEM CRM') captured 2026-12-01 immediately before wiping it to build KitchenMate. ALL 12 public tables had 0 rows at capture time, so no row data was lost. This records the structure (tables, policies, functions, triggers) in case it is ever needed.",
+  "captured_at": "2026-12-01T16:41:26Z",
+  "project_ref": "fqdbwnajwmwznszgxhhm",
+  "row_counts": "all 12 public tables: 0 rows",
+  "public_tables": [
+    "activities", "activity_attendees", "activity_edits", "campaigns", "co_owners",
+    "deals", "pledge_labels", "pledges", "sponsor_contacts", "sponsors", "team_members", "tiers"
+  ],
+  "enum_types": ["activity_type", "deal_stage", "pledge_form", "pledge_status", "sponsor_category"],
+  "functions": [
+    "public.handle_new_user() SECURITY DEFINER -- inserts/links public.team_members on new auth user",
+    "public.record_activity_edit() SECURITY DEFINER -- append-only edit log trigger fn"
+  ],
+  "triggers": [
+    "public.activities: on_activity_updated AFTER UPDATE -> record_activity_edit()",
+    "auth.users: on_auth_user_created AFTER INSERT -> handle_new_user()"
+  ],
+  "full_table_columns": {
+    "activities": ["id uuid NN", "deal_id uuid NN", "type activity_type NN", "notes text NN", "author_id uuid", "occurred_at timestamptz NN", "created_at timestamptz NN", "location text", "archived_at timestamptz", "archived_by uuid"],
+    "activity_attendees": ["id uuid NN", "activity_id uuid NN", "contact_id uuid", "team_member_id uuid", "created_at timestamptz NN", "display_name text"],
+    "activity_edits": ["id uuid NN", "activity_id uuid NN", "field_name text NN", "old_value text", "new_value text", "edited_by uuid", "edited_at timestamptz NN"],
+    "campaigns": ["id uuid NN", "name text NN", "target_cents bigint NN", "starts_on date NN", "ends_on date NN", "created_at timestamptz NN", "location text", "notes text"],
+    "co_owners": ["id uuid NN", "team_member_id uuid NN", "sponsor_id uuid", "deal_id uuid", "contact_id uuid", "created_at timestamptz NN"],
+    "deals": ["id uuid NN", "sponsor_id uuid NN", "campaign_id uuid NN", "stage deal_stage NN", "amount_cents bigint NN", "owner_id uuid", "next_action text", "next_action_due_date date", "created_at timestamptz NN", "archived_at timestamptz", "archived_by uuid"],
+    "pledge_labels": ["id uuid NN", "name text NN", "color text", "sort_order integer NN", "derived_key text", "created_at timestamptz NN"],
+    "pledges": ["id uuid NN", "deal_id uuid NN", "amount_cents bigint NN", "form pledge_form NN", "status pledge_status NN", "due_date date NN", "series_id uuid", "invoice_reference text", "created_at timestamptz NN", "label_id uuid"],
+    "sponsor_contacts": ["id uuid NN", "sponsor_id uuid NN", "name text NN", "email text", "phone text", "role_label text", "created_at timestamptz NN", "job_title text", "introduction_date date", "owner_id uuid", "tier_id uuid", "archived_at timestamptz", "archived_by uuid"],
+    "sponsors": ["id uuid NN", "name text NN", "tier_id uuid", "owner_id uuid", "restrictions text", "created_at timestamptz NN", "category sponsor_category NN", "archived_at timestamptz", "archived_by uuid"],
+    "team_members": ["id uuid NN", "display_name text NN", "email text", "created_at timestamptz NN", "avatar_url text"],
+    "tiers": ["id uuid NN", "name text NN", "sort_order integer NN", "created_at timestamptz NN", "color text"]
+  }
+}

@@ -1,0 +1,134 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/lib/supabase";
+import { regenerateShoppingList } from "@/lib/shopping-list";
+import { formatISO, addDays } from "@/lib/date";
+import type { Tables } from "@/types/database";
+
+export type MealType = "breakfast" | "lunch" | "dinner";
+export const MAX_SLOT_RECIPES = 6;
+
+/** One cook-home recipe in a slot, with its batch multiplier. */
+export type SlotRecipe = { recipeId: string; servings: number };
+
+/** A slot with its ordered cook-home recipes. */
+export type PlanSlot = Tables<"plan_slots"> & { recipes: SlotRecipe[] };
+
+type RawSlot = Tables<"plan_slots"> & {
+  plan_slot_recipes: {
+    recipe_id: string;
+    sort_order: number;
+    servings: number;
+  }[];
+};
+
+async function fetchWeek(weekStart: Date): Promise<PlanSlot[]> {
+  const from = formatISO(weekStart);
+  const to = formatISO(addDays(weekStart, 6));
+  const { data, error } = await supabase
+    .from("plan_slots")
+    .select("*, plan_slot_recipes(recipe_id, sort_order, servings)")
+    .gte("date", from)
+    .lte("date", to);
+  if (error) throw error;
+  return (data as RawSlot[]).map((s) => ({
+    ...s,
+    recipes: [...s.plan_slot_recipes]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((r) => ({ recipeId: r.recipe_id, servings: r.servings })),
+  }));
+}
+
+export function usePlanner(weekStart: Date) {
+  return useQuery({
+    queryKey: ["plan", formatISO(weekStart)],
+    queryFn: () => fetchWeek(weekStart),
+  });
+}
+
+export type SlotInput = {
+  date: string;
+  meal_type: MealType;
+  eat_out: boolean;
+  takeaway: boolean;
+  cook_home: boolean;
+  recipes: SlotRecipe[];
+};
+
+export function usePlannerMutations() {
+  const qc = useQueryClient();
+  const after = async () => {
+    await regenerateShoppingList();
+    await qc.invalidateQueries({ queryKey: ["plan"] });
+    await qc.invalidateQueries({ queryKey: ["shopping"] });
+  };
+
+  const deleteSlot = async (date: string, meal_type: MealType) => {
+    // Cascade removes plan_slot_recipes.
+    const { error } = await supabase
+      .from("plan_slots")
+      .delete()
+      .eq("date", date)
+      .eq("meal_type", meal_type);
+    if (error) throw error;
+  };
+
+  const saveSlot = useMutation({
+    mutationFn: async (input: SlotInput) => {
+      const recipes = input.cook_home
+        ? input.recipes.slice(0, MAX_SLOT_RECIPES)
+        : [];
+      const nothing =
+        !input.eat_out && !input.takeaway && !input.cook_home;
+
+      if (nothing) {
+        await deleteSlot(input.date, input.meal_type);
+        return;
+      }
+
+      // Upsert the slot row and get its id.
+      const { data: slot, error } = await supabase
+        .from("plan_slots")
+        .upsert(
+          {
+            date: input.date,
+            meal_type: input.meal_type,
+            eat_out: input.eat_out,
+            takeaway: input.takeaway,
+            cook_home: input.cook_home,
+          },
+          { onConflict: "date,meal_type" },
+        )
+        .select("id")
+        .single();
+      if (error) throw error;
+
+      // Sync the join table to exactly `recipeIds` (ordered).
+      const { error: delErr } = await supabase
+        .from("plan_slot_recipes")
+        .delete()
+        .eq("slot_id", slot.id);
+      if (delErr) throw delErr;
+      if (recipes.length) {
+        const rows = recipes.map((r, i) => ({
+          slot_id: slot.id,
+          recipe_id: r.recipeId,
+          sort_order: i,
+          servings: Math.max(1, r.servings),
+        }));
+        const { error: insErr } = await supabase
+          .from("plan_slot_recipes")
+          .insert(rows);
+        if (insErr) throw insErr;
+      }
+    },
+    onSuccess: after,
+  });
+
+  const clearSlot = useMutation({
+    mutationFn: (args: { date: string; meal_type: MealType }) =>
+      deleteSlot(args.date, args.meal_type),
+    onSuccess: after,
+  });
+
+  return { saveSlot, clearSlot };
+}

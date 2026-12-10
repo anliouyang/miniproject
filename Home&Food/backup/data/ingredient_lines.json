@@ -1,0 +1,3532 @@
+[
+  {
+    "id": "000e970d-c15f-4e53-b335-852214095858",
+    "recipe_id": "dabeccd5-3978-422b-b9aa-0b29c73c7696",
+    "sort_order": 2,
+    "quantity": 400,
+    "unit": "g",
+    "name_en": "Crushed tomatoes",
+    "name_it": "pomodori pelati",
+    "name_zh": "番茄碎"
+  },
+  {
+    "id": "00cddddf-43e2-4d74-a9cc-a7aa1f3386b1",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Sweet bean sauce",
+    "name_it": "Salsa di fagioli dolce (tianmianjiang)",
+    "name_zh": "甜面酱"
+  },
+  {
+    "id": "01a862cb-96ec-475b-9573-26212b3db59a",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 8,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Sesame seeds, to garnish",
+    "name_it": "Semi di sesamo, per guarnire",
+    "name_zh": "芝麻，装饰用"
+  },
+  {
+    "id": "01d3cd88-9a49-4653-8124-a9a388210e14",
+    "recipe_id": "ffbf7ae2-7f0f-4988-809a-35fb687860bc",
+    "sort_order": 2,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Toppings/seasoning: five-spice powder, salt, sesame seeds, cooking oil",
+    "name_it": "Guarnizione/condimento: cinque spezie, sale, semi di sesamo, olio da cucina",
+    "name_zh": "调味：五香粉、盐、芝麻、食用油"
+  },
+  {
+    "id": "02c4efac-5442-4b70-a872-979feb4fd572",
+    "recipe_id": "dabeccd5-3978-422b-b9aa-0b29c73c7696",
+    "sort_order": 0,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Eggplant",
+    "name_it": "melanzana",
+    "name_zh": "茄子"
+  },
+  {
+    "id": "038ec083-f211-4f82-9b74-4b0a557799e8",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 3,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Black pepper",
+    "name_it": "Pepe nero",
+    "name_zh": "黑胡椒"
+  },
+  {
+    "id": "059a72f8-eb28-4a18-8977-97514bb937d7",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 7,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "063527c3-1dd1-412d-829a-fcbaca91eb22",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "066f97bc-5d69-4e59-939d-2eeff77c5b66",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Japanese mayonnaise",
+    "name_it": "Maionese giapponese",
+    "name_zh": "日式蛋黄酱"
+  },
+  {
+    "id": "06da4e96-d98c-4a80-b129-9e6380b653ac",
+    "recipe_id": "80559425-37f4-407c-8bc8-3dbe089dfbb4",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and pepper, to taste",
+    "name_it": "Sale e pepe, q.b.",
+    "name_zh": "盐和胡椒 – 适量"
+  },
+  {
+    "id": "06e27e55-5f88-4836-8da9-461767f042ea",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Tomato",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "074c1957-d0aa-451e-8302-f1a4bb9ff1e4",
+    "recipe_id": "3e5c3e83-6295-4632-8e3d-4794a0878f52",
+    "sort_order": 5,
+    "quantity": 3,
+    "unit": "tbsp",
+    "name_en": "Vegetable oil",
+    "name_it": "Olio vegetale",
+    "name_zh": "食用油"
+  },
+  {
+    "id": "07cc9f2d-842c-4067-9bd9-313dd65168a4",
+    "recipe_id": "f7bd4c0d-064a-4b1e-9665-ed22c8acf58e",
+    "sort_order": 5,
+    "quantity": 0.5,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱 – 半个，切丁"
+  },
+  {
+    "id": "07d6bf31-bf18-465c-ac21-0fc5c2ffa603",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Optional: 1 tomato, diced, and 1 tbsp Shaoxing wine",
+    "name_it": "Facoltativo: 1 pomodoro a cubetti e 1 cucchiaio di vino Shaoxing",
+    "name_zh": "可选：西红柿1个切丁，黄酒1汤匙"
+  },
+  {
+    "id": "08fde601-059e-4b96-af77-f8ada13e4c07",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 1,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱"
+  },
+  {
+    "id": "0a60af30-3b4a-494b-99ec-a7a254933adf",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "0a8dc475-9670-4c73-b1d9-c522bdc2473a",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 1,
+    "quantity": 250,
+    "unit": "g",
+    "name_en": "Pork mince",
+    "name_it": "Carne di maiale macinata",
+    "name_zh": "猪肉末"
+  },
+  {
+    "id": "0ac8bfa8-84c8-4d9c-81a2-eedc1659d9bd",
+    "recipe_id": "d0051fdc-c510-4cb6-8b48-0484f54ace7f",
+    "sort_order": 3,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Flour",
+    "name_it": "Farina",
+    "name_zh": "面粉"
+  },
+  {
+    "id": "0aff692f-8a28-4e83-9f1c-d5c4cea5604e",
+    "recipe_id": "c4a634f8-1a7f-4c88-a7ae-5257bd48ee8f",
+    "sort_order": 1,
+    "quantity": 3,
+    "unit": "large",
+    "name_en": "Onions",
+    "name_it": "Cipolle",
+    "name_zh": "洋葱"
+  },
+  {
+    "id": "0bf0521f-6bae-438e-94aa-20679470acf3",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 7,
+    "quantity": 500,
+    "unit": "ml",
+    "name_en": "Chicken broth",
+    "name_it": "Brodo di pollo",
+    "name_zh": "鸡汤"
+  },
+  {
+    "id": "0c6a217f-b72c-4dad-96db-d2a22b1f9c48",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 5,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Pork belly slices",
+    "name_it": "Fette di pancetta di maiale",
+    "name_zh": "五花肉片"
+  },
+  {
+    "id": "0c9b02df-5af3-48bf-a814-496af3caba84",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 9,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Dried seaweed and spring onion, for the soup",
+    "name_it": "Alga secca e cipollotto, per la zuppa",
+    "name_zh": "紫菜和葱花，用于汤底"
+  },
+  {
+    "id": "0d20ed0f-b28a-44b1-aae6-dcbefbff4adb",
+    "recipe_id": "a5a56f0a-622e-402c-9534-0f8459ecb316",
+    "sort_order": 1,
+    "quantity": 1,
+    "unit": "cup",
+    "name_en": "Thai basil leaves",
+    "name_it": "Foglie di basilico thai",
+    "name_zh": "泰式罗勒叶"
+  },
+  {
+    "id": "0dc1f3c8-79be-448d-bbf8-5b873619c553",
+    "recipe_id": "7be9dec5-9bd6-48ec-bf2c-a69d83925b94",
+    "sort_order": 0,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Napa cabbage",
+    "name_it": "Cavolo cinese",
+    "name_zh": "大白菜"
+  },
+  {
+    "id": "0faf122f-c081-486e-86e6-03a0bc1ae325",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 3,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Chinese black vinegar",
+    "name_it": "Aceto nero cinese",
+    "name_zh": "香醋"
+  },
+  {
+    "id": "1040be86-7d79-4d4b-afe2-415e2a3fb633",
+    "recipe_id": "f3fb1c2f-77f2-4a26-89e0-b58386f8541b",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Hot pot base paste",
+    "name_it": "Pasta base per hot pot",
+    "name_zh": "火锅底料"
+  },
+  {
+    "id": "1175f57b-ea7a-40e7-82c8-7f2cdde5e1eb",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 3,
+    "quantity": 2,
+    "unit": "clove",
+    "name_en": "Garlic",
+    "name_it": "Aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "11d4a8f2-fd32-4fbb-8e61-54175ea26fbd",
+    "recipe_id": "fb9b53d7-c01c-4001-baec-baefff0191bd",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Butter",
+    "name_it": "Burro",
+    "name_zh": "黄油"
+  },
+  {
+    "id": "1256c251-b596-4ba6-b795-c21311074704",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 1,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱"
+  },
+  {
+    "id": "129a1fec-eff2-48c3-8ee8-212886c7190e",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 7,
+    "quantity": 3,
+    "unit": "slice",
+    "name_en": "Ginger",
+    "name_it": "Zenzero",
+    "name_zh": "姜"
+  },
+  {
+    "id": "134154ac-bafc-49f0-912c-a7f9e9e710d0",
+    "recipe_id": "5014518e-4871-4313-a7cf-e689ef25c5d8",
+    "sort_order": 0,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Bread slices",
+    "name_it": "Fette di pane",
+    "name_zh": "面包片"
+  },
+  {
+    "id": "138ea29a-02c7-4978-a7a0-3ee122bd3afe",
+    "recipe_id": "b0db6fcc-db48-4ad3-8a00-0b164c5cf7ba",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Ginger",
+    "name_it": "Zenzero, a fette",
+    "name_zh": "姜片"
+  },
+  {
+    "id": "1398874a-0c47-4df5-8ecb-3a031aaea556",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Ginger",
+    "name_it": "Zenzero",
+    "name_zh": "姜末"
+  },
+  {
+    "id": "14c4497f-b95c-4e77-a6fe-eb38e2d9b2e3",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Noodles",
+    "name_it": "Noodles",
+    "name_zh": "面条"
+  },
+  {
+    "id": "19501c70-d5fd-4283-a966-3831d253ec4c",
+    "recipe_id": "5014518e-4871-4313-a7cf-e689ef25c5d8",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Cucumber",
+    "name_it": "Cetriolo, a fette sottili",
+    "name_zh": "黄瓜，切薄片"
+  },
+  {
+    "id": "19d707ee-c186-4a97-b547-a0d208806164",
+    "recipe_id": "25df804f-1f25-4a9a-8331-345102892d14",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Carrot",
+    "name_it": "Carota",
+    "name_zh": "胡萝卜"
+  },
+  {
+    "id": "1a4d885d-4da0-4181-800d-4156196b96c9",
+    "recipe_id": "5014518e-4871-4313-a7cf-e689ef25c5d8",
+    "sort_order": 2,
+    "quantity": 1.5,
+    "unit": "tbsp",
+    "name_en": "Mayonnaise",
+    "name_it": "Maionese",
+    "name_zh": "蛋黄酱"
+  },
+  {
+    "id": "1b07bbba-fc49-4b56-bf8b-21d4a07387b3",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": "clove",
+    "name_en": "Garlic",
+    "name_it": "Aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "1bd09bba-6693-4b3a-b029-3e9807dc4e3a",
+    "recipe_id": "a5a56f0a-622e-402c-9534-0f8459ecb316",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Fried egg",
+    "name_it": "Uovo fritto",
+    "name_zh": "煎蛋"
+  },
+  {
+    "id": "1cfd4900-a038-4940-a685-0160ca0ef626",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 1,
+    "quantity": 150,
+    "unit": "g",
+    "name_en": "Pickled mustard greens",
+    "name_it": "Verdura senape sottaceto",
+    "name_zh": "酸菜"
+  },
+  {
+    "id": "1d8137cc-927e-4d40-b5e4-575b05cc1818",
+    "recipe_id": "b0db6fcc-db48-4ad3-8a00-0b164c5cf7ba",
+    "sort_order": 1,
+    "quantity": 250,
+    "unit": "ml",
+    "name_en": "Coca-Cola",
+    "name_it": "Coca-Cola",
+    "name_zh": "可乐"
+  },
+  {
+    "id": "1e078b86-97f2-42c8-8b8a-9fa84c2b1d45",
+    "recipe_id": "7be9dec5-9bd6-48ec-bf2c-a69d83925b94",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Cornstarch",
+    "name_it": "Amido di mais",
+    "name_zh": "淀粉"
+  },
+  {
+    "id": "1e70e808-c943-4ed7-8a13-82c0031f7d40",
+    "recipe_id": "7be9dec5-9bd6-48ec-bf2c-a69d83925b94",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": "clove",
+    "name_en": "Garlic",
+    "name_it": "Aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "1ee3fabe-361d-40a7-aae9-c1b9cbb4e0ee",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 8,
+    "quantity": 0.25,
+    "unit": "tsp",
+    "name_en": "White pepper",
+    "name_it": "Pepe bianco",
+    "name_zh": "白胡椒"
+  },
+  {
+    "id": "1fbd61f6-3ca4-4829-91dd-29db0cf9eff3",
+    "recipe_id": "23ec6c3a-2e44-47b7-86ea-c2368017ef87",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Lettuce leaves",
+    "name_it": "Foglie di lattuga",
+    "name_zh": "生菜叶"
+  },
+  {
+    "id": "201919a8-bb01-4536-9364-3c762f7b3139",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 1,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Carrot",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "20217387-8c97-4199-b84b-7c4fcd09c3ab",
+    "recipe_id": "ffbf7ae2-7f0f-4988-809a-35fb687860bc",
+    "sort_order": 0,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Dough: 400g flour, 310g water, 5g active dry yeast, 10g sugar",
+    "name_it": "Impasto: 400g farina, 310g acqua, 5g lievito secco attivo, 10g zucchero",
+    "name_zh": "面团：面粉400g，水310g，酵母5g，糖10g"
+  },
+  {
+    "id": "20263080-c542-4465-ad5b-7c2158b80165",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 3,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Spring onion",
+    "name_it": "Cipollotto",
+    "name_zh": "葱"
+  },
+  {
+    "id": "21975845-ea3a-4f0a-9358-c3cbe652f855",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Parmesan cheese",
+    "name_it": "Parmigiano",
+    "name_zh": "帕玛森芝士"
+  },
+  {
+    "id": "22ccf37e-2325-4ade-9097-e4bdb193d652",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 1,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Potato",
+    "name_it": "Patata",
+    "name_zh": "土豆"
+  },
+  {
+    "id": "2355b420-1f56-4057-84f1-3607ea0a1eb5",
+    "recipe_id": "a401c3b7-4910-4e0f-8a93-91981ddbf17b",
+    "sort_order": 1,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Carrot",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "23cdf79e-24ac-49dc-bd92-d874157c1bcb",
+    "recipe_id": "51b28ac8-1825-4c1d-8b52-59d133482327",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and pepper, to taste",
+    "name_it": "Sale e pepe, q.b.",
+    "name_zh": "盐和胡椒 – 适量"
+  },
+  {
+    "id": "24789930-b042-44cc-8f92-5766ae0269c1",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Sesame paste",
+    "name_it": "Pasta di sesamo",
+    "name_zh": "芝麻酱"
+  },
+  {
+    "id": "24fcf2fc-c3b6-443b-99d5-b7d07aedaf02",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 1,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "White pepper powder",
+    "name_it": "Pepe bianco in polvere",
+    "name_zh": "白胡椒粉"
+  },
+  {
+    "id": "2502ba08-9840-4a39-9fdd-17d600dbbc85",
+    "recipe_id": "d0051fdc-c510-4cb6-8b48-0484f54ace7f",
+    "sort_order": 0,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Kimchi",
+    "name_it": "Kimchi",
+    "name_zh": "泡菜"
+  },
+  {
+    "id": "25388287-f7df-41f2-b24d-865c729f4746",
+    "recipe_id": "75e6d13f-ce5a-42f2-8d38-cee5ab1057ad",
+    "sort_order": 1,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Meat",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "26d162f7-1b6f-4bc4-bb95-83b67ce5e9f2",
+    "recipe_id": "80559425-37f4-407c-8bc8-3dbe089dfbb4",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Olive oil",
+    "name_it": "Olio d'oliva",
+    "name_zh": "橄榄油"
+  },
+  {
+    "id": "26ddb4e1-e6e6-4110-9c31-9ab3bc6a3939",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Tuna tin",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "26e2dc35-ce3d-4a69-961e-12310cb6c548",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Oyster sauce",
+    "name_it": "Salsa di ostriche",
+    "name_zh": "蚝油"
+  },
+  {
+    "id": "2723d828-60a5-4602-b57e-b2d83536a52b",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 6,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Eggs",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "2798b13e-fc09-4fdb-8af4-c47a24c9ea3d",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 4,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Pork or beef mince",
+    "name_it": "Carne di maiale o manzo macinata",
+    "name_zh": "猪肉或牛肉末"
+  },
+  {
+    "id": "283100a1-3abc-479d-a160-674b28ebcc84",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 1,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Pork mince",
+    "name_it": "Carne di maiale macinata",
+    "name_zh": "猪肉末"
+  },
+  {
+    "id": "28558f87-8acf-4c77-a3a2-49476b8cece6",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt – a pinch",
+    "name_it": "Sale – un pizzico",
+    "name_zh": "盐 – 少许"
+  },
+  {
+    "id": "287c24a2-a1b8-48a1-bc0d-899d48033fbe",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 1,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Flour",
+    "name_it": "Farina",
+    "name_zh": "面粉"
+  },
+  {
+    "id": "29d81583-0a15-41b2-80ba-655c5daa3781",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Egg",
+    "name_it": "uovo",
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "2aa62cdc-b611-4f68-a8bf-5d4965f586c6",
+    "recipe_id": "f3fb1c2f-77f2-4a26-89e0-b58386f8541b",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": "litre",
+    "name_en": "Water",
+    "name_it": "Acqua",
+    "name_zh": "水"
+  },
+  {
+    "id": "2b823068-922f-4744-b710-fc3dbba88f8c",
+    "recipe_id": "fb9b53d7-c01c-4001-baec-baefff0191bd",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and pepper, to taste",
+    "name_it": "Sale e pepe, q.b.",
+    "name_zh": "盐和胡椒 – 适量"
+  },
+  {
+    "id": "2b9eb9a2-ae3c-4d8e-8aea-c967c8a89d86",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Ginger",
+    "name_it": "Zenzero",
+    "name_zh": "姜"
+  },
+  {
+    "id": "2c0c23d4-28d5-4223-b49c-75b7db7f5f07",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 1,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Baking powder",
+    "name_it": "Lievito in polvere",
+    "name_zh": "泡打粉"
+  },
+  {
+    "id": "2c222271-866f-4b3e-993b-3ff02dbad015",
+    "recipe_id": "23ec6c3a-2e44-47b7-86ea-c2368017ef87",
+    "sort_order": 4,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Garlic powder",
+    "name_it": "Aglio in polvere",
+    "name_zh": "蒜粉"
+  },
+  {
+    "id": "2cda923b-c330-485a-be18-7a342939e57b",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 8,
+    "quantity": 1,
+    "unit": "litre",
+    "name_en": "Chicken or pork broth",
+    "name_it": "Brodo di pollo o maiale",
+    "name_zh": "鸡汤或猪骨汤"
+  },
+  {
+    "id": "2d17d98f-746d-4c4e-a11b-3eb0e23c49d6",
+    "recipe_id": "3e5c3e83-6295-4632-8e3d-4794a0878f52",
+    "sort_order": 4,
+    "quantity": 4,
+    "unit": null,
+    "name_en": "Spring onions",
+    "name_it": "Cipollotti",
+    "name_zh": "葱"
+  },
+  {
+    "id": "2e84f44a-9eaa-4edd-99c0-866a60b8061a",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 7,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "2ee4d6ef-5c0c-4b6f-8716-43d111409bc2",
+    "recipe_id": "f3fb1c2f-77f2-4a26-89e0-b58386f8541b",
+    "sort_order": 3,
+    "quantity": 200,
+    "unit": "ml",
+    "name_en": "Whole milk",
+    "name_it": "Latte intero",
+    "name_zh": "全脂牛奶"
+  },
+  {
+    "id": "3225f8d2-7594-4ae1-b86d-3d70fa6d9759",
+    "recipe_id": "dabeccd5-3978-422b-b9aa-0b29c73c7696",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Zucchini",
+    "name_it": "zucchine",
+    "name_zh": "西葫芦"
+  },
+  {
+    "id": "32e98e29-114c-4d31-b299-e9a026c60627",
+    "recipe_id": "ffbf7ae2-7f0f-4988-809a-35fb687860bc",
+    "sort_order": 1,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Filling: 300g minced beef, 1 tbsp light soy sauce, 1 tbsp chopped chili bean paste, 1 tsp sesame oil",
+    "name_it": "Ripieno: 300g manzo macinato, 1 cucchiaio salsa di soia chiara, 1 cucchiaio pasta di fagioli piccante tritata, 1 cucchiaino olio di sesamo",
+    "name_zh": "馅料：牛肉末300g，生抽1汤匙，红油豆瓣1汤匙，香油1茶匙"
+  },
+  {
+    "id": "345a2470-6af3-4306-a69e-089a308a0f3b",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 2,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Spinach",
+    "name_it": "Spinaci",
+    "name_zh": "菠菜"
+  },
+  {
+    "id": "34a9d1a0-dde6-4bb0-ac62-a137883265f5",
+    "recipe_id": "83034d7b-ed09-467a-9cff-07fb056be198",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "can",
+    "name_en": "Tuna",
+    "name_it": null,
+    "name_zh": "金枪鱼"
+  },
+  {
+    "id": "353d98fc-2886-4cc6-a788-1249707b491f",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 4,
+    "quantity": 0.25,
+    "unit": "tsp",
+    "name_en": "White pepper",
+    "name_it": "Pepe bianco",
+    "name_zh": "白胡椒"
+  },
+  {
+    "id": "35cd5d59-80f1-45e2-94ef-b142c5a7a779",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 0,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Fish fillet",
+    "name_it": "Filetto di pesce",
+    "name_zh": "鱼片"
+  },
+  {
+    "id": "362c70c0-e713-4953-aac2-6b8b99195cc5",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 0,
+    "quantity": 40,
+    "unit": null,
+    "name_en": "Dumpling wrappers",
+    "name_it": "Sfoglie per ravioli",
+    "name_zh": "饺子皮"
+  },
+  {
+    "id": "38f8d141-cebe-4e67-910e-9d0d19a560f2",
+    "recipe_id": "b0db6fcc-db48-4ad3-8a00-0b164c5cf7ba",
+    "sort_order": 2,
+    "quantity": 1.5,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "39d60271-34c6-4784-9509-fc067db74d97",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Mushrooms",
+    "name_it": "Funghi, a fette",
+    "name_zh": "蘑菇，切片"
+  },
+  {
+    "id": "3a6b9b51-f670-480e-ab2d-bae343544e8d",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 8,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Sesame oil",
+    "name_it": "Olio di sesamo",
+    "name_zh": "香油"
+  },
+  {
+    "id": "3a76e951-db97-4f90-881d-e43a8458e5bd",
+    "recipe_id": "fb9b53d7-c01c-4001-baec-baefff0191bd",
+    "sort_order": 0,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Bread slices",
+    "name_it": "Fette di pane",
+    "name_zh": "面包片"
+  },
+  {
+    "id": "3a8a0e3b-524c-4c2a-80ae-bbb4003ba0df",
+    "recipe_id": "f3fb1c2f-77f2-4a26-89e0-b58386f8541b",
+    "sort_order": 0,
+    "quantity": 500,
+    "unit": "g",
+    "name_en": "Pork or beef leg bones",
+    "name_it": "Ossa di gamba di maiale o manzo",
+    "name_zh": "猪/牛棒骨"
+  },
+  {
+    "id": "3abedffb-cdc0-4ced-9665-9dcd16cea055",
+    "recipe_id": "e0773218-924c-43ae-9744-6c4711d2a305",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Egg",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "3b552d13-6e2d-464b-bd48-13dac0121d68",
+    "recipe_id": "f7bd4c0d-064a-4b1e-9665-ed22c8acf58e",
+    "sort_order": 1,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Sliced mushrooms",
+    "name_it": "Funghi a fette",
+    "name_zh": "蘑菇片"
+  },
+  {
+    "id": "3ca7085a-ccc0-4b80-a4c8-1b6f393b5965",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Chili flakes or chili oil",
+    "name_it": "Peperoncino in fiocchi o olio piccante",
+    "name_zh": "辣椒碎或辣椒油"
+  },
+  {
+    "id": "3d9e0a01-2e0c-4612-89a1-551f67409a6d",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "3da7bde2-90ae-4486-8f1f-62d26ba60338",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Fried egg",
+    "name_it": "Uovo fritto",
+    "name_zh": "煎蛋"
+  },
+  {
+    "id": "3e6aab5b-f90f-4873-902f-c0a85b809e50",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 2,
+    "quantity": 5,
+    "unit": null,
+    "name_en": "Dried chilies",
+    "name_it": "Peperoncini secchi",
+    "name_zh": "干辣椒"
+  },
+  {
+    "id": "3f493382-e0bc-4355-9422-64ea3513e226",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Eggs",
+    "name_it": "Uova",
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "3fecc3e6-d923-4769-ae72-e5d936c24d1a",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 8,
+    "quantity": 400,
+    "unit": "ml",
+    "name_en": "Warm water",
+    "name_it": "Acqua tiepida",
+    "name_zh": "温水"
+  },
+  {
+    "id": "40e18f85-8967-4603-ae46-5569dde429d4",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 0,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Beef or pork mince",
+    "name_it": "Carne di manzo o maiale macinata",
+    "name_zh": "牛肉或猪肉末"
+  },
+  {
+    "id": "4151b40d-eeaf-4490-a695-765cf1c3b68e",
+    "recipe_id": "e7c9789d-a466-482c-bd1d-ab249bd90017",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Ground cumin",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "42f4d227-c6e0-4d16-b7b0-b5153ff68236",
+    "recipe_id": "dabeccd5-3978-422b-b9aa-0b29c73c7696",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "cipolla",
+    "name_zh": "洋葱"
+  },
+  {
+    "id": "435845e0-4b3f-47e2-8862-4b4183f01b3d",
+    "recipe_id": "66d3d127-0a89-468d-a7c8-7a24a797a428",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Black pepper",
+    "name_it": "Pepe nero",
+    "name_zh": "黑胡椒"
+  },
+  {
+    "id": "457d8f32-1406-4568-b231-1ef7326f6903",
+    "recipe_id": "713d28b7-eb61-49c7-ad12-b5102fdc1c0a",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Lettuce",
+    "name_it": "Lattuga",
+    "name_zh": "生菜"
+  },
+  {
+    "id": "45fd0d52-295a-4e9c-9139-b42c133540c2",
+    "recipe_id": "a5a56f0a-622e-402c-9534-0f8459ecb316",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Pork or chicken mince",
+    "name_it": "Maiale o pollo macinato",
+    "name_zh": "猪肉或鸡肉末"
+  },
+  {
+    "id": "463902d3-3199-4bd6-9ead-7e5409fbed22",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 0,
+    "quantity": 250,
+    "unit": "g",
+    "name_en": "Pasta",
+    "name_it": "Pasta",
+    "name_zh": "意面"
+  },
+  {
+    "id": "464bc33e-6008-423d-83c7-b80d5c2356e1",
+    "recipe_id": "2070432b-ef6a-49cf-8f38-0126c3f913e8",
+    "sort_order": 4,
+    "quantity": 150,
+    "unit": "ml",
+    "name_en": "Whole milk or cream",
+    "name_it": "Latte intero o panna",
+    "name_zh": "全脂牛奶或奶油"
+  },
+  {
+    "id": "4730c0ef-5eee-4aae-802b-8b9cb02cd586",
+    "recipe_id": "bcd8ce3e-ca1f-467f-953e-b8d22be8c0a2",
+    "sort_order": 1,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Thinly sliced beef or lamb",
+    "name_it": "Manzo o agnello a fette sottili",
+    "name_zh": "牛肉或羊肉薄片"
+  },
+  {
+    "id": "4972876f-9573-48a7-bf3d-8a77291a9155",
+    "recipe_id": "66d3d127-0a89-468d-a7c8-7a24a797a428",
+    "sort_order": 2,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Cucumber",
+    "name_it": "Cetriolo, a fette sottili",
+    "name_zh": "黄瓜，切薄片"
+  },
+  {
+    "id": "4adc2839-a453-4bce-805f-0303b496b929",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Ginger",
+    "name_it": "Zenzero",
+    "name_zh": "姜末"
+  },
+  {
+    "id": "4b28d220-627c-425d-8e43-5a15930219df",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "4bfe5b7f-2cf6-4c62-8fc3-121f9a68ac4d",
+    "recipe_id": "5014518e-4871-4313-a7cf-e689ef25c5d8",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Hard-boiled eggs",
+    "name_it": "Uova sode",
+    "name_zh": "水煮蛋"
+  },
+  {
+    "id": "4c3f2124-57a5-4920-a8a0-0b0ac8d4fabd",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 1,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Noodles",
+    "name_it": "Noodles",
+    "name_zh": "面条"
+  },
+  {
+    "id": "4d81508d-302c-460a-ae50-a5aeccbd15b0",
+    "recipe_id": "b0db6fcc-db48-4ad3-8a00-0b164c5cf7ba",
+    "sort_order": 0,
+    "quantity": 8,
+    "unit": null,
+    "name_en": "Chicken wings",
+    "name_it": "Ali di pollo",
+    "name_zh": "鸡翅"
+  },
+  {
+    "id": "4f4e9cc2-b50b-4352-846c-d466d25e068f",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "handful",
+    "name_en": "Coriander (cilantro)",
+    "name_it": "Coriandolo",
+    "name_zh": "香菜"
+  },
+  {
+    "id": "4fee4f37-3165-43bb-b06a-f6182b994a94",
+    "recipe_id": "0a8fde52-3547-43d1-a53c-3dbd74608b2f",
+    "sort_order": 4,
+    "quantity": 150,
+    "unit": "g",
+    "name_en": "Shredded mozzarella",
+    "name_it": "Mozzarella grattugiata",
+    "name_zh": "马苏里拉芝士碎"
+  },
+  {
+    "id": "513daad2-c940-47d9-9675-38df149d6204",
+    "recipe_id": "fb9b53d7-c01c-4001-baec-baefff0191bd",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "handful",
+    "name_en": "Spinach",
+    "name_it": "Spinaci",
+    "name_zh": "菠菜"
+  },
+  {
+    "id": "519e8557-b925-4040-8f2d-160a3db0df19",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 0,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Cabbage",
+    "name_it": "Cavolo",
+    "name_zh": "卷心菜"
+  },
+  {
+    "id": "51cdb1c2-5b7a-4f1f-affb-013994b4b059",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Green chili peppers",
+    "name_it": "Peperoncini verdi",
+    "name_zh": "青椒"
+  },
+  {
+    "id": "526ced04-8d79-4e39-b95b-9ac7f94c9cfc",
+    "recipe_id": "e7c9789d-a466-482c-bd1d-ab249bd90017",
+    "sort_order": 0,
+    "quantity": 4,
+    "unit": null,
+    "name_en": "Egg",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "52a0c27f-52be-4df2-a8ef-72d443923f06",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Cooking wine",
+    "name_it": "Vino da cucina",
+    "name_zh": "料酒"
+  },
+  {
+    "id": "53f0a2bf-aedc-468d-9385-dca44c62dd54",
+    "recipe_id": "a5a56f0a-622e-402c-9534-0f8459ecb316",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Soy sauce",
+    "name_it": "Salsa di soia",
+    "name_zh": "酱油"
+  },
+  {
+    "id": "55aa3681-8217-4eda-8183-1c6888ddef1e",
+    "recipe_id": "0a8fde52-3547-43d1-a53c-3dbd74608b2f",
+    "sort_order": 2,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Fresh spinach",
+    "name_it": "Spinaci freschi",
+    "name_zh": "新鲜菠菜"
+  },
+  {
+    "id": "55fec401-647a-4ddc-b60c-a6b7f47be6f6",
+    "recipe_id": "fddfcc38-68fb-4968-a412-1a5a9e6c4f4b",
+    "sort_order": 0,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Fish fingers",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "5631dd12-09f3-4c47-8746-21a863a61a6e",
+    "recipe_id": "abeed08e-0f0f-4985-8e96-1fb99e8980f6",
+    "sort_order": 2,
+    "quantity": 3,
+    "unit": "tbsp",
+    "name_en": "Olive oil",
+    "name_it": "olio d'oliva",
+    "name_zh": "橄榄油"
+  },
+  {
+    "id": "5655529e-de52-4479-8126-9ee42b7c4482",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": "clove",
+    "name_en": "Garlic",
+    "name_it": "Aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "567c12b4-8dc2-4a86-ad33-75528d37ca10",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": "large",
+    "name_en": "Tomatoes",
+    "name_it": "Pomodori",
+    "name_zh": "西红柿"
+  },
+  {
+    "id": "56fe0021-a71b-4011-8a51-b3ebe651d36b",
+    "recipe_id": "a4bf6877-c7e4-40f3-9bab-0af726562335",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Doubanjiang",
+    "name_it": "doubanjiang",
+    "name_zh": "豆瓣酱"
+  },
+  {
+    "id": "57640d46-b021-494a-b7a7-6e307d7043bc",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 0,
+    "quantity": 500,
+    "unit": "g",
+    "name_en": "Pork ribs",
+    "name_it": "Costine di maiale",
+    "name_zh": "排骨"
+  },
+  {
+    "id": "57b16d58-5222-4069-8ad9-970f01c7d201",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "5831d06b-e35a-4da8-8d6e-341b0488e683",
+    "recipe_id": "f3fb1c2f-77f2-4a26-89e0-b58386f8541b",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Assorted greens, mushrooms, meatballs, and noodles",
+    "name_it": "Verdure miste, funghi, polpette e noodles",
+    "name_zh": "各类蔬菜、蘑菇、丸子和面条"
+  },
+  {
+    "id": "58c51122-e41a-4cbd-aa65-ffd407dcee65",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and pepper, to taste",
+    "name_it": "Sale e pepe, q.b.",
+    "name_zh": "盐和胡椒 – 适量"
+  },
+  {
+    "id": "59465a79-937d-465b-9c32-99dee52aa8c6",
+    "recipe_id": "a401c3b7-4910-4e0f-8a93-91981ddbf17b",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Bell pepper",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "5a2029d2-9887-4ccc-a236-c4db7cb941a5",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Noodles",
+    "name_it": "Noodles",
+    "name_zh": "面条"
+  },
+  {
+    "id": "5a5a69b9-7e82-42e3-a7c9-4086e4df74ef",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 0,
+    "quantity": 30,
+    "unit": null,
+    "name_en": "Wonton wrappers",
+    "name_it": "Sfoglie per wonton",
+    "name_zh": "馄饨皮"
+  },
+  {
+    "id": "5b886296-f805-45cc-84d1-1c6e47b255bf",
+    "recipe_id": "d0051fdc-c510-4cb6-8b48-0484f54ace7f",
+    "sort_order": 2,
+    "quantity": 3,
+    "unit": "stalk",
+    "name_en": "Spring onions",
+    "name_it": "Cipollotti",
+    "name_zh": "葱"
+  },
+  {
+    "id": "5c396334-da78-4255-b71b-a51dfb87c0f5",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Oyster sauce",
+    "name_it": "Salsa di ostriche",
+    "name_zh": "蚝油"
+  },
+  {
+    "id": "5d1803c9-035a-4155-ad5e-05d113e00c01",
+    "recipe_id": "bcd8ce3e-ca1f-467f-953e-b8d22be8c0a2",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Noodles",
+    "name_it": "Noodles",
+    "name_zh": "面条"
+  },
+  {
+    "id": "5d571599-5bfd-4076-a659-a7da963f4c58",
+    "recipe_id": "83034d7b-ed09-467a-9cff-07fb056be198",
+    "sort_order": 5,
+    "quantity": 20,
+    "unit": "ml",
+    "name_en": "Mayonnaise",
+    "name_it": null,
+    "name_zh": "蛋黄酱"
+  },
+  {
+    "id": "5d7f8011-7521-4783-aabc-ddb2221608d8",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Aromatics: 1 star anise, 1 cinnamon stick, 2 bay leaves, 1 tsp fennel seeds",
+    "name_it": "Aromi: 1 anice stellato, 1 stecca di cannella, 2 foglie di alloro, 1 cucchiaino di semi di finocchio",
+    "name_zh": "香料：八角1个，桂皮1根，香叶2片，茴香籽1茶匙"
+  },
+  {
+    "id": "5def9877-a5f1-44eb-884a-a972bd8d3709",
+    "recipe_id": "e0773218-924c-43ae-9744-6c4711d2a305",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Avocado",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "5e7025b3-bbed-4a81-8a18-23e7430f23d0",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 0,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Cucumber",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "5f839154-9b98-49f5-bcd4-c11fc2062f54",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 5,
+    "quantity": 250,
+    "unit": "g",
+    "name_en": "Pasta",
+    "name_it": "Pasta",
+    "name_zh": "意面"
+  },
+  {
+    "id": "5fd3981a-9d35-45b6-9fdb-29f01ca03747",
+    "recipe_id": "23ec6c3a-2e44-47b7-86ea-c2368017ef87",
+    "sort_order": 2,
+    "quantity": 3,
+    "unit": "tbsp",
+    "name_en": "Greek yogurt",
+    "name_it": "Yogurt greco",
+    "name_zh": "希腊酸奶"
+  },
+  {
+    "id": "606f5962-263d-420a-a236-0d5a02608125",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Spring onion",
+    "name_it": "Cipollotto",
+    "name_zh": "葱"
+  },
+  {
+    "id": "611499b1-53ac-4643-8d2e-a9561b6716c9",
+    "recipe_id": "80559425-37f4-407c-8bc8-3dbe089dfbb4",
+    "sort_order": 3,
+    "quantity": 30,
+    "unit": "g",
+    "name_en": "Parmesan cheese",
+    "name_it": "Parmigiano",
+    "name_zh": "帕玛森芝士"
+  },
+  {
+    "id": "6254e58f-ed9a-4b8b-8006-0d7770c61d38",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "pinch",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐 – 一小撮"
+  },
+  {
+    "id": "62e59b4f-0e93-4e28-892c-4ddfe6e25b64",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 4,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Bean sprouts",
+    "name_it": "Germogli di soia",
+    "name_zh": "豆芽"
+  },
+  {
+    "id": "638b4ee3-044d-4de2-86eb-a76b524f4c8b",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Cooking wine",
+    "name_it": "Vino da cucina cinese",
+    "name_zh": "料酒"
+  },
+  {
+    "id": "64d1cf36-7dd9-4532-97e4-d7c2fe13b77a",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 4,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Sugar or honey",
+    "name_it": "Zucchero o miele",
+    "name_zh": "糖或蜂蜜"
+  },
+  {
+    "id": "653e43be-ff7d-48f2-8251-3ddf23173b26",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Courgettes (zucchini)",
+    "name_it": "Zucchine",
+    "name_zh": "西葫芦"
+  },
+  {
+    "id": "6545af6b-14b8-4146-bde9-394a006abc98",
+    "recipe_id": "c4a634f8-1a7f-4c88-a7ae-5257bd48ee8f",
+    "sort_order": 6,
+    "quantity": 50,
+    "unit": "ml",
+    "name_en": "White wine",
+    "name_it": "Vino bianco",
+    "name_zh": "白葡萄酒"
+  },
+  {
+    "id": "66085fca-49bf-44b9-8275-9d9cee12156d",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Dark soy sauce",
+    "name_it": "Salsa di soia scura",
+    "name_zh": "老抽"
+  },
+  {
+    "id": "66957bc7-f99e-44a0-872c-58261ac2f4d4",
+    "recipe_id": "c4a634f8-1a7f-4c88-a7ae-5257bd48ee8f",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Parmesan cheese",
+    "name_it": "Parmigiano grattugiato",
+    "name_zh": "帕玛森芝士，磨碎"
+  },
+  {
+    "id": "66aef6bc-04f0-46f7-b35f-124ca85ca4f5",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Sesame oil",
+    "name_it": "Olio di sesamo",
+    "name_zh": "香油"
+  },
+  {
+    "id": "685dc464-fb1e-4518-abcf-53acb74df876",
+    "recipe_id": "3e5c3e83-6295-4632-8e3d-4794a0878f52",
+    "sort_order": 1,
+    "quantity": 90,
+    "unit": "ml",
+    "name_en": "Hot water",
+    "name_it": "Acqua calda",
+    "name_zh": "热水"
+  },
+  {
+    "id": "69eb8d3c-470d-44d8-9e63-5da0cb9edf92",
+    "recipe_id": "f7bd4c0d-064a-4b1e-9665-ed22c8acf58e",
+    "sort_order": 3,
+    "quantity": 30,
+    "unit": "g",
+    "name_en": "Butter",
+    "name_it": "Burro",
+    "name_zh": "黄油"
+  },
+  {
+    "id": "6ac9969c-2630-4aa6-9872-84937704e96d",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 9,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Seaweed flakes",
+    "name_it": "Alga in fiocchi",
+    "name_zh": "海苔碎"
+  },
+  {
+    "id": "6c18d731-8ff7-4910-98a2-61b2b0acbc39",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 2,
+    "quantity": 3,
+    "unit": "g",
+    "name_en": "Yeast",
+    "name_it": "Lievito",
+    "name_zh": "酵母"
+  },
+  {
+    "id": "6c20e4e6-913e-4a25-b973-8f9235e3853e",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 2,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Garlic",
+    "name_it": "Aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "6c5952c5-7aab-4246-9c11-daed28d9ec9e",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Sichuan peppercorns or five-spice powder",
+    "name_it": "Pepe di Sichuan o cinque spezie",
+    "name_zh": "花椒或五香粉"
+  },
+  {
+    "id": "6ca0e1bc-9ed5-429c-81c7-505cd619b87d",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 6,
+    "quantity": 3,
+    "unit": "slice",
+    "name_en": "Ginger",
+    "name_it": "Zenzero",
+    "name_zh": "姜"
+  },
+  {
+    "id": "6d0932c5-17ea-45fe-8107-bc665eb79bfe",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 5,
+    "quantity": 0.5,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱 – 半个，切片"
+  },
+  {
+    "id": "6ddf11ff-3ede-48a9-ae9a-fd9763f86b1f",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Carrot",
+    "name_it": "Carota",
+    "name_zh": "胡萝卜"
+  },
+  {
+    "id": "6ef6efcc-1faf-4333-9ff1-f4d7e645c551",
+    "recipe_id": "e0773218-924c-43ae-9744-6c4711d2a305",
+    "sort_order": 1,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Edamame",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "6f5f2ede-77dc-4973-bf66-20a60a76a399",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Eggs",
+    "name_it": "Uova",
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "6fe35c8d-1fc1-4f7b-a5ba-9a23d3417c54",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "each",
+    "name_en": "Red chili and green bell pepper",
+    "name_it": "Peperoncino rosso e peperone verde",
+    "name_zh": "红尖椒和青椒 – 各1个，切片"
+  },
+  {
+    "id": "6feaa712-fb5d-4fc4-84b3-5fd9723caa01",
+    "recipe_id": "e7c9789d-a466-482c-bd1d-ab249bd90017",
+    "sort_order": 1,
+    "quantity": 400,
+    "unit": "g",
+    "name_en": "Crushed tomato",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "6fee43af-dd2e-426c-b5d3-1360fa968822",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Dark soy sauce",
+    "name_it": "Salsa di soia scura",
+    "name_zh": "老抽"
+  },
+  {
+    "id": "7060eb94-77a8-4f48-9db4-a7e6278a9229",
+    "recipe_id": "23ec6c3a-2e44-47b7-86ea-c2368017ef87",
+    "sort_order": 1,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Chicken breast",
+    "name_it": "Petto di pollo",
+    "name_zh": "鸡胸肉"
+  },
+  {
+    "id": "70dc49c4-ffee-44cf-9226-f34727d09ce4",
+    "recipe_id": "a401c3b7-4910-4e0f-8a93-91981ddbf17b",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Tomato",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "71b3dce8-fa6c-4c7c-a804-f4c3418e85a0",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Sugar or chicken bouillon",
+    "name_it": "Zucchero o dado di pollo",
+    "name_zh": "糖或鸡精"
+  },
+  {
+    "id": "72d1d1d0-f431-444e-8ded-1bb95cd2250e",
+    "recipe_id": "f11dbcc6-afbb-4347-94e6-abfe76a525d6",
+    "sort_order": 0,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Dough: 500g flour, 180g hot water, 180g cold water",
+    "name_it": "Impasto: 500g farina, 180g acqua calda, 180g acqua fredda",
+    "name_zh": "面团：面粉500g，热水180g，凉水180g"
+  },
+  {
+    "id": "73216326-6857-4d63-93c5-639b8b3506d3",
+    "recipe_id": "bcd8ce3e-ca1f-467f-953e-b8d22be8c0a2",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Leafy greens",
+    "name_it": "Verdure a foglia",
+    "name_zh": "绿叶蔬菜"
+  },
+  {
+    "id": "74073df0-c403-4bb4-a51f-c3c1f971ba15",
+    "recipe_id": "fb9b53d7-c01c-4001-baec-baefff0191bd",
+    "sort_order": 2,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Mushrooms",
+    "name_it": "Funghi",
+    "name_zh": "蘑菇"
+  },
+  {
+    "id": "744d7487-18e2-4317-af2d-2b48313c3e97",
+    "recipe_id": "25df804f-1f25-4a9a-8331-345102892d14",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Japanese curry roux blocks",
+    "name_it": "Blocchi di roux al curry giapponese",
+    "name_zh": "日式咖喱块"
+  },
+  {
+    "id": "74ab843b-23f6-4920-aea2-cf4c4e09793c",
+    "recipe_id": "fddfcc38-68fb-4968-a412-1a5a9e6c4f4b",
+    "sort_order": 1,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Fries",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "759772a9-5b8f-49ee-8853-32e4d79e4693",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 10,
+    "quantity": 200,
+    "unit": "ml",
+    "name_en": "Beer or stock",
+    "name_it": "Birra o brodo",
+    "name_zh": "啤酒或高汤"
+  },
+  {
+    "id": "76bca985-f24b-4edb-a461-2d0464ff5a6b",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 5,
+    "quantity": 150,
+    "unit": "ml",
+    "name_en": "Water or stock",
+    "name_it": "Acqua o brodo",
+    "name_zh": "水或高汤"
+  },
+  {
+    "id": "7763650b-b898-48a9-a731-4a9035bf8812",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Chili flakes (optional)",
+    "name_it": "Peperoncino in fiocchi (facoltativo)",
+    "name_zh": "辣椒碎"
+  },
+  {
+    "id": "78edcb61-d235-4818-b735-803f41e1dbed",
+    "recipe_id": "bcd8ce3e-ca1f-467f-953e-b8d22be8c0a2",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Dipping sauce: sesame paste, garlic, chili oil, spring onion",
+    "name_it": "Salsa da intingere: pasta di sesamo, aglio, olio piccante, cipollotto",
+    "name_zh": "蘸料：芝麻酱、蒜末、辣椒油、葱花"
+  },
+  {
+    "id": "798b211e-32a9-4e08-b775-a11f1e82be07",
+    "recipe_id": "2070432b-ef6a-49cf-8f38-0126c3f913e8",
+    "sort_order": 3,
+    "quantity": 2,
+    "unit": "block",
+    "name_en": "Curry roux",
+    "name_it": "Roux al curry",
+    "name_zh": "咖喱块"
+  },
+  {
+    "id": "7bcdd591-9f47-4bb6-ad84-43f32f08fefd",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Gochujang (Korean chili paste)",
+    "name_it": "Gochujang (pasta di peperoncino coreana)",
+    "name_zh": "韩式辣椒酱"
+  },
+  {
+    "id": "7df36cbd-ebbe-4d22-9faf-6cab85ed5245",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 1,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Pork mince",
+    "name_it": "Carne di maiale macinata",
+    "name_zh": "猪肉末"
+  },
+  {
+    "id": "7e565454-1d32-4726-8340-e7599a910598",
+    "recipe_id": "713d28b7-eb61-49c7-ad12-b5102fdc1c0a",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Tomato",
+    "name_it": "Pomodoro",
+    "name_zh": "番茄"
+  },
+  {
+    "id": "7e77c721-9dc9-4ccf-a2d9-02fe6a152ed0",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Celery stick",
+    "name_it": "Gambo di sedano",
+    "name_zh": "芹菜"
+  },
+  {
+    "id": "7fc20995-40d7-4d18-8a1e-80ff15de91d8",
+    "recipe_id": "23ec6c3a-2e44-47b7-86ea-c2368017ef87",
+    "sort_order": 0,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Tortilla wraps",
+    "name_it": "Tortillas",
+    "name_zh": "墨西哥薄饼"
+  },
+  {
+    "id": "80ce396f-679c-4005-98f2-641c05b013dc",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 4,
+    "quantity": 1.5,
+    "unit": "tbsp",
+    "name_en": "Doubanjiang",
+    "name_it": "Doubanjiang (pasta di fagioli piccante)",
+    "name_zh": "豆瓣酱"
+  },
+  {
+    "id": "80eb88e2-adb0-4512-aa0b-cf4ce2aee8f6",
+    "recipe_id": "83034d7b-ed09-467a-9cff-07fb056be198",
+    "sort_order": 0,
+    "quantity": 140,
+    "unit": "g",
+    "name_en": "Rice",
+    "name_it": null,
+    "name_zh": "米饭"
+  },
+  {
+    "id": "80eff078-2ef9-4756-a3fa-3e957eecbdfb",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 0,
+    "quantity": 500,
+    "unit": "g",
+    "name_en": "Beef chuck",
+    "name_it": "Spalla di manzo",
+    "name_zh": "牛肉"
+  },
+  {
+    "id": "825f8c4e-64fb-452b-a2ff-9f2178284bfb",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 5,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Chopped Chinese chives or cabbage",
+    "name_it": "Erba cipollina cinese o cavolo tritato",
+    "name_zh": "韭菜或白菜末"
+  },
+  {
+    "id": "8313e7f2-a9e0-400d-8bcd-31d2435ded88",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 0,
+    "quantity": 150,
+    "unit": "g",
+    "name_en": "Flour",
+    "name_it": "Farina",
+    "name_zh": "面粉"
+  },
+  {
+    "id": "8323d85c-93d3-4b5f-8220-3134c5bf7a03",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 0,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Cooked rice",
+    "name_it": "Riso cotto",
+    "name_zh": "米饭"
+  },
+  {
+    "id": "8376ef91-ee84-4ec2-b627-d2aa541b6419",
+    "recipe_id": "80559425-37f4-407c-8bc8-3dbe089dfbb4",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Bread slices, for toasting",
+    "name_it": "Fette di pane, da tostare",
+    "name_zh": "面包片，用于烤制"
+  },
+  {
+    "id": "8396446a-0539-420a-bbd1-c5f8a08d43c9",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Ginger and garlic",
+    "name_it": "Zenzero e aglio",
+    "name_zh": "姜和蒜"
+  },
+  {
+    "id": "83c824a2-4d4b-49aa-aeab-80ae24c248dc",
+    "recipe_id": "75e6d13f-ce5a-42f2-8d38-cee5ab1057ad",
+    "sort_order": 0,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Curry jar",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "84be021e-5cf1-442b-b0f5-d6040c871ea9",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 9,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "8531dedb-95fc-4cf5-8862-ad0a17187a7b",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Okonomiyaki sauce",
+    "name_it": "Salsa okonomiyaki",
+    "name_zh": "御好烧酱"
+  },
+  {
+    "id": "85694d7f-e8a5-4b0e-afa1-102fa9102ed7",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 2,
+    "quantity": 0.5,
+    "unit": null,
+    "name_en": "Cucumber",
+    "name_it": "Cetriolo",
+    "name_zh": "黄瓜 – 半根，切丝"
+  },
+  {
+    "id": "85d26f6e-48e0-45dd-a118-6362f8e5f299",
+    "recipe_id": "c4a634f8-1a7f-4c88-a7ae-5257bd48ee8f",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Olive oil",
+    "name_it": "Olio d'oliva",
+    "name_zh": "橄榄油"
+  },
+  {
+    "id": "876430aa-db4a-4ee8-ba4c-ecd29daf109d",
+    "recipe_id": "abeed08e-0f0f-4985-8e96-1fb99e8980f6",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Fresh parsley",
+    "name_it": "prezzemolo fresco",
+    "name_zh": "新鲜欧芹"
+  },
+  {
+    "id": "8815542d-54b0-4636-80ff-dafec4f1bb59",
+    "recipe_id": "51b28ac8-1825-4c1d-8b52-59d133482327",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Parmesan cheese",
+    "name_it": "Parmigiano",
+    "name_zh": "帕玛森芝士"
+  },
+  {
+    "id": "8adc620e-895b-4f2d-bb3e-404aea71d163",
+    "recipe_id": "83034d7b-ed09-467a-9cff-07fb056be198",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Egg",
+    "name_it": null,
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "8ae5b361-67a1-495e-9f89-dbe2e71e2021",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 8,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Bonito flakes",
+    "name_it": "Fiocchi di bonito",
+    "name_zh": "木鱼花"
+  },
+  {
+    "id": "8b28c72d-bc30-4745-883c-c78e168301d7",
+    "recipe_id": "e7c9789d-a466-482c-bd1d-ab249bd90017",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Red bell pepper",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "8c403c18-c3a4-4d87-9ad6-92ecc4ca191e",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Chicken breast",
+    "name_it": "Petto di pollo",
+    "name_zh": "鸡胸肉"
+  },
+  {
+    "id": "8ee3cd2f-ed75-4b82-8151-4922addf3280",
+    "recipe_id": "fb9b53d7-c01c-4001-baec-baefff0191bd",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Eggs",
+    "name_it": "Uova",
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "8f2aa814-89ad-4500-98a3-fc9e47d842ba",
+    "recipe_id": "51b28ac8-1825-4c1d-8b52-59d133482327",
+    "sort_order": 0,
+    "quantity": 400,
+    "unit": "g",
+    "name_en": "Fresh or store-bought tortellini",
+    "name_it": "Tortellini freschi o confezionati",
+    "name_zh": "意式云吞"
+  },
+  {
+    "id": "8fa6b348-2ef6-46a1-be25-fe0b8522f2d5",
+    "recipe_id": "2070432b-ef6a-49cf-8f38-0126c3f913e8",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Chicken or beef mince/cubes",
+    "name_it": "Pollo o manzo macinato/a cubetti",
+    "name_zh": "鸡肉或牛肉末/块"
+  },
+  {
+    "id": "90729f0e-7371-4740-8dfe-75c10370d5a0",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 11,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Chicken bouillon powder",
+    "name_it": "Dado di pollo in polvere",
+    "name_zh": "鸡精"
+  },
+  {
+    "id": "90838573-d74e-45d8-86fd-db36f2f3a835",
+    "recipe_id": "5b17b841-b55f-4e1c-8fe7-f2afd359dd5b",
+    "sort_order": 0,
+    "quantity": 80,
+    "unit": "g",
+    "name_en": "Pasta",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "9183e308-86d9-4362-85ed-f9197041febb",
+    "recipe_id": "0a8fde52-3547-43d1-a53c-3dbd74608b2f",
+    "sort_order": 1,
+    "quantity": 250,
+    "unit": "g",
+    "name_en": "Ricotta cheese",
+    "name_it": "Ricotta",
+    "name_zh": "里科塔芝士"
+  },
+  {
+    "id": "92737308-017d-4bf5-b2f7-fa882faca241",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Bell pepper",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "9289da39-fd30-451e-8a6c-5967db3970ab",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Dark soy sauce",
+    "name_it": "Salsa di soia scura",
+    "name_zh": "老抽"
+  },
+  {
+    "id": "92bce434-ac0e-447b-aa85-72ff0254d3b9",
+    "recipe_id": "a4bf6877-c7e4-40f3-9bab-0af726562335",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Sichuan pepper",
+    "name_it": "pepe di Sichuan",
+    "name_zh": "花椒"
+  },
+  {
+    "id": "93af88c3-cafe-4965-952f-876543227063",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 10,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Vinegar",
+    "name_it": "Aceto",
+    "name_zh": "醋"
+  },
+  {
+    "id": "94574ebc-6f0d-43fc-970f-6dc9a75835a4",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 7,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Vinegar",
+    "name_it": "Aceto",
+    "name_zh": "醋"
+  },
+  {
+    "id": "95b160c5-191d-4fc7-b0ef-4ab8ec3b2106",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "9606fb0f-f49c-4cb5-aafb-46ed03c39e98",
+    "recipe_id": "b0db6fcc-db48-4ad3-8a00-0b164c5cf7ba",
+    "sort_order": 3,
+    "quantity": 0.5,
+    "unit": "tbsp",
+    "name_en": "Dark soy sauce",
+    "name_it": "Salsa di soia scura",
+    "name_zh": "老抽"
+  },
+  {
+    "id": "968143e4-116d-4889-bc26-e6c3b398581b",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "9775d834-2aab-4857-b7e2-a6ee23dcb5db",
+    "recipe_id": "7be9dec5-9bd6-48ec-bf2c-a69d83925b94",
+    "sort_order": 3,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Vinegar",
+    "name_it": "Aceto",
+    "name_zh": "醋"
+  },
+  {
+    "id": "978bfda6-efd6-495b-912a-036337b39f6f",
+    "recipe_id": "83034d7b-ed09-467a-9cff-07fb056be198",
+    "sort_order": 6,
+    "quantity": 8,
+    "unit": "g",
+    "name_en": "Sesame oil",
+    "name_it": null,
+    "name_zh": "芝麻油"
+  },
+  {
+    "id": "98eb30ca-f78c-48d7-839e-1d3dd80ec632",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 0,
+    "quantity": 500,
+    "unit": "g",
+    "name_en": "Chicken thighs",
+    "name_it": "Cosce di pollo",
+    "name_zh": "鸡腿肉"
+  },
+  {
+    "id": "9a8d6092-0c02-4a72-aab7-6b04d6e28bd7",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 3,
+    "quantity": 100,
+    "unit": "ml",
+    "name_en": "Dashi or water",
+    "name_it": "Dashi o acqua",
+    "name_zh": "高汤或水"
+  },
+  {
+    "id": "9aa1eca7-6bc7-48c6-8b67-5ebd78fe52eb",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Green onions",
+    "name_it": "Cipollotti, tritati",
+    "name_zh": "葱花"
+  },
+  {
+    "id": "9ad3f0a0-a0ce-410e-9f15-ed6c4774fddd",
+    "recipe_id": "3e5c3e83-6295-4632-8e3d-4794a0878f52",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "9b554fb6-fbaa-4029-8daa-a64e829fea6e",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Honey",
+    "name_it": "Miele",
+    "name_zh": "蜂蜜"
+  },
+  {
+    "id": "9c01d400-37b5-4905-9855-9c9b0d63b0c2",
+    "recipe_id": "fb9b53d7-c01c-4001-baec-baefff0191bd",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Cheese, optional",
+    "name_it": "Formaggio, facoltativo",
+    "name_zh": "芝士"
+  },
+  {
+    "id": "9eaa5874-b5fe-4457-b321-d490acb45e6c",
+    "recipe_id": "25df804f-1f25-4a9a-8331-345102892d14",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱"
+  },
+  {
+    "id": "9f80669c-084d-4f86-9d35-8acd33648dcb",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 8,
+    "quantity": 3,
+    "unit": "large",
+    "name_en": "Tomatoes",
+    "name_it": "Pomodori",
+    "name_zh": "西红柿"
+  },
+  {
+    "id": "a07e0eff-b94c-4fbc-b91a-e73107c717ae",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 6,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Meat tenderiser powder",
+    "name_it": "Ammorbidente per carne in polvere",
+    "name_zh": "嫩肉粉"
+  },
+  {
+    "id": "a0ce4f9b-c8b7-4947-8f66-a02741dd3aa9",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Sesame oil",
+    "name_it": "Olio di sesamo",
+    "name_zh": "香油"
+  },
+  {
+    "id": "a2a64083-207b-47b4-88a6-d5ece6d0dee3",
+    "recipe_id": "2070432b-ef6a-49cf-8f38-0126c3f913e8",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Cooked rice",
+    "name_it": "Riso cotto",
+    "name_zh": "米饭"
+  },
+  {
+    "id": "a31079c6-9b19-4f97-8f7d-ee561ce489c2",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Dark soy sauce",
+    "name_it": "Salsa di soia scura",
+    "name_zh": "老抽"
+  },
+  {
+    "id": "a3f336b8-470a-4b84-879c-138df54a74f5",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 7,
+    "quantity": 20,
+    "unit": "g",
+    "name_en": "Melted butter",
+    "name_it": "Burro fuso",
+    "name_zh": "融化黄油"
+  },
+  {
+    "id": "a5dc2617-55e2-4f59-bafc-9e227f970c86",
+    "recipe_id": "2070432b-ef6a-49cf-8f38-0126c3f913e8",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱"
+  },
+  {
+    "id": "a7682979-4c7b-4cab-bf11-8e8f24c6a6ae",
+    "recipe_id": "e0773218-924c-43ae-9744-6c4711d2a305",
+    "sort_order": 0,
+    "quantity": 1,
+    "unit": "cup",
+    "name_en": "Sushi rice",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "a7718183-7f8e-48f3-9cc1-f67a6b573243",
+    "recipe_id": "abeed08e-0f0f-4985-8e96-1fb99e8980f6",
+    "sort_order": 1,
+    "quantity": 4,
+    "unit": "clove",
+    "name_en": "Garlic",
+    "name_it": "aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "a88b1e11-8915-484a-9698-9060d2dbe417",
+    "recipe_id": "f7bd4c0d-064a-4b1e-9665-ed22c8acf58e",
+    "sort_order": 4,
+    "quantity": 40,
+    "unit": "g",
+    "name_en": "Parmesan cheese",
+    "name_it": "Parmigiano",
+    "name_zh": "帕玛森芝士"
+  },
+  {
+    "id": "a8c251ca-457b-422c-afe1-397e1c278c4c",
+    "recipe_id": "a5a56f0a-622e-402c-9534-0f8459ecb316",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Fish sauce",
+    "name_it": "Salsa di pesce",
+    "name_zh": "鱼露"
+  },
+  {
+    "id": "aad30e42-db75-46ba-b4f7-9d0f2a559dbc",
+    "recipe_id": "7be9dec5-9bd6-48ec-bf2c-a69d83925b94",
+    "sort_order": 1,
+    "quantity": 3,
+    "unit": null,
+    "name_en": "Dried red chilies",
+    "name_it": "Peperoncini rossi secchi",
+    "name_zh": "干红辣椒"
+  },
+  {
+    "id": "ad56d537-3c13-4958-ac2b-2f80d1026f61",
+    "recipe_id": "a401c3b7-4910-4e0f-8a93-91981ddbf17b",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Salad leaves",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "ade7e8bd-2b04-4dbe-85f7-94200b07002d",
+    "recipe_id": "e0773218-924c-43ae-9744-6c4711d2a305",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Mango",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "b0b78215-1b79-46d9-acbb-30a7a733346f",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Cooking wine",
+    "name_it": "Vino da cucina",
+    "name_zh": "料酒"
+  },
+  {
+    "id": "b0ec5c4e-863f-479a-950b-d95c14e1e5fe",
+    "recipe_id": "80559425-37f4-407c-8bc8-3dbe089dfbb4",
+    "sort_order": 0,
+    "quantity": 6,
+    "unit": null,
+    "name_en": "Eggs",
+    "name_it": "Uova",
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "b2e4f3bb-e156-441d-a258-898becdc1db4",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 0,
+    "quantity": 400,
+    "unit": "g",
+    "name_en": "Pork belly",
+    "name_it": "Pancetta di maiale",
+    "name_zh": "五花肉"
+  },
+  {
+    "id": "b35c9d0c-9d72-4f28-93d3-4a5575612d7f",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 1,
+    "quantity": 160,
+    "unit": "ml",
+    "name_en": "Warm water",
+    "name_it": "Acqua tiepida",
+    "name_zh": "温水"
+  },
+  {
+    "id": "b4bcc0df-e940-4933-acf8-f8aea1ebe40e",
+    "recipe_id": "66d3d127-0a89-468d-a7c8-7a24a797a428",
+    "sort_order": 0,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Bread slices",
+    "name_it": "Fette di pane",
+    "name_zh": "面包片"
+  },
+  {
+    "id": "b56bfbcd-d707-4ba4-976b-d3b85756a9df",
+    "recipe_id": "f3fb1c2f-77f2-4a26-89e0-b58386f8541b",
+    "sort_order": 4,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Sesame paste",
+    "name_it": "Pasta di sesamo",
+    "name_zh": "麻酱"
+  },
+  {
+    "id": "b5a00bd1-1ad3-489e-bd18-da39162d6d23",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 3,
+    "quantity": 1.5,
+    "unit": "tbsp",
+    "name_en": "Curry powder",
+    "name_it": "Curry in polvere",
+    "name_zh": "咖喱粉"
+  },
+  {
+    "id": "b6a677c4-dfdd-44de-8793-7b25e8eb2435",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Vanilla extract",
+    "name_it": "Estratto di vaniglia",
+    "name_zh": "香草精"
+  },
+  {
+    "id": "b7937aca-ffaf-45d1-bac7-9b7ff76017ff",
+    "recipe_id": "f11dbcc6-afbb-4347-94e6-abfe76a525d6",
+    "sort_order": 2,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Sauce: onion & garlic, doubanjiang, soybean paste, sweet bean sauce, ketchup, water, cornstarch",
+    "name_it": "Salsa: cipolla e aglio, doubanjiang, pasta di soia gialla, salsa di fagioli dolce, ketchup, acqua, amido di mais",
+    "name_zh": "酱料：洋葱蒜末、豆瓣酱、黄豆酱、甜面酱、番茄沙司、水、淀粉"
+  },
+  {
+    "id": "b9346890-1048-41b7-8286-1f284da7b8aa",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Sichuan peppercorns",
+    "name_it": "Pepe di Sichuan",
+    "name_zh": "花椒"
+  },
+  {
+    "id": "b98b3d3d-3f74-4a7e-a71d-fda93a209b5c",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 2,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Napa cabbage",
+    "name_it": "Cavolo cinese",
+    "name_zh": "大白菜"
+  },
+  {
+    "id": "bb009320-4285-4789-b7d8-fcd8aadb55e3",
+    "recipe_id": "f7bd4c0d-064a-4b1e-9665-ed22c8acf58e",
+    "sort_order": 2,
+    "quantity": 700,
+    "unit": "ml",
+    "name_en": "Vegetable broth",
+    "name_it": "Brodo vegetale",
+    "name_zh": "蔬菜高汤"
+  },
+  {
+    "id": "bb21ce88-4adc-4f57-9f5d-d597f6428051",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 8,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and pepper, to taste",
+    "name_it": "Sale e pepe, q.b.",
+    "name_zh": "盐和胡椒 – 适量"
+  },
+  {
+    "id": "bcf95cea-0ac8-4291-8c11-685555daa8df",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 9,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Egg",
+    "name_it": "uovo",
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "be91cda8-9646-4378-8db4-164206bdca0e",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Pickled radish",
+    "name_it": "Ravanello sottaceto, a cubetti",
+    "name_zh": "榨菜/腌萝卜 – 切丁"
+  },
+  {
+    "id": "bebcb2fb-a714-4299-9406-26393030b016",
+    "recipe_id": "713d28b7-eb61-49c7-ad12-b5102fdc1c0a",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": "slice",
+    "name_en": "Sliced cheese",
+    "name_it": "Formaggio a fette",
+    "name_zh": "芝士片"
+  },
+  {
+    "id": "bfa8aec0-af38-4101-a464-70c8be1f78d1",
+    "recipe_id": "a4bf6877-c7e4-40f3-9bab-0af726562335",
+    "sort_order": 2,
+    "quantity": 3,
+    "unit": "stalk",
+    "name_en": "Scallions",
+    "name_it": "cipollotto",
+    "name_zh": "葱"
+  },
+  {
+    "id": "bfd99b02-99bf-48e5-8745-f2f7a2cf0483",
+    "recipe_id": "83034d7b-ed09-467a-9cff-07fb056be198",
+    "sort_order": 2,
+    "quantity": 0.5,
+    "unit": null,
+    "name_en": "Cucumber",
+    "name_it": null,
+    "name_zh": "黄瓜"
+  },
+  {
+    "id": "bfda5929-b947-4e09-8ddf-664854406c80",
+    "recipe_id": "25df804f-1f25-4a9a-8331-345102892d14",
+    "sort_order": 0,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Chicken or pork cutlet",
+    "name_it": "Cotoletta di pollo o maiale",
+    "name_zh": "鸡排或猪排"
+  },
+  {
+    "id": "c084e251-4b19-44b9-8540-5d04fa1b4f1d",
+    "recipe_id": "5014518e-4871-4313-a7cf-e689ef25c5d8",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and pepper, to taste",
+    "name_it": "Sale e pepe, q.b.",
+    "name_zh": "盐和胡椒 – 适量"
+  },
+  {
+    "id": "c2c643c5-54fc-4604-b941-38509e8f6fd9",
+    "recipe_id": "713d28b7-eb61-49c7-ad12-b5102fdc1c0a",
+    "sort_order": 2,
+    "quantity": 3,
+    "unit": null,
+    "name_en": "Sliced deli meat (ham or turkey)",
+    "name_it": "Affettati (prosciutto o tacchino)",
+    "name_zh": "火腿或火鸡肉片"
+  },
+  {
+    "id": "c3ce66d9-dea3-4f5e-9a27-210d0948bfee",
+    "recipe_id": "7be9dec5-9bd6-48ec-bf2c-a69d83925b94",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "c4460539-b704-4d29-bb7d-70391d8cc75a",
+    "recipe_id": "d0051fdc-c510-4cb6-8b48-0484f54ace7f",
+    "sort_order": 4,
+    "quantity": 120,
+    "unit": "ml",
+    "name_en": "Cold water",
+    "name_it": "Acqua fredda",
+    "name_zh": "凉水"
+  },
+  {
+    "id": "c52c2db3-6005-4505-9b4e-17948d26d6e1",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Carrot",
+    "name_it": "Carota",
+    "name_zh": "胡萝卜"
+  },
+  {
+    "id": "c709071a-5267-4f61-a0ea-07b9a5b52127",
+    "recipe_id": "83034d7b-ed09-467a-9cff-07fb056be198",
+    "sort_order": 3,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Spinach",
+    "name_it": null,
+    "name_zh": "菠菜"
+  },
+  {
+    "id": "c7e55cb3-a47c-42af-a19e-a582d346561c",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Chili",
+    "name_it": "Peperoncino",
+    "name_zh": "辣椒"
+  },
+  {
+    "id": "c8adafcc-65c9-4f59-b8ea-8e843b14ee4a",
+    "recipe_id": "bcd8ce3e-ca1f-467f-953e-b8d22be8c0a2",
+    "sort_order": 2,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Tofu",
+    "name_it": "Tofu",
+    "name_zh": "豆腐"
+  },
+  {
+    "id": "c9186182-79b8-4ca2-9aec-4138af6b1289",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 7,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Sesame oil",
+    "name_it": "Olio di sesamo",
+    "name_zh": "香油"
+  },
+  {
+    "id": "ca6ed810-7d5f-46aa-9394-12dfd8355026",
+    "recipe_id": "d0051fdc-c510-4cb6-8b48-0484f54ace7f",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Egg",
+    "name_it": "uovo",
+    "name_zh": "鸡蛋"
+  },
+  {
+    "id": "cb5faf5a-53fb-438c-9bf5-5aed99df6247",
+    "recipe_id": "649a849b-7f30-4fd0-b3a0-8f342d787258",
+    "sort_order": 2,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Shrimp",
+    "name_it": "Gamberi",
+    "name_zh": "虾仁"
+  },
+  {
+    "id": "cd1fa5dd-dc5e-4a3c-a72a-da08f265939b",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 6,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Sugar",
+    "name_it": "Zucchero",
+    "name_zh": "糖"
+  },
+  {
+    "id": "cd68a1a6-6240-4b68-a20c-96a6d4efc18b",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Lemon zest",
+    "name_it": "Scorza di limone",
+    "name_zh": "柠檬皮屑"
+  },
+  {
+    "id": "cf155302-3fbb-4e4d-a00e-dbc244056e45",
+    "recipe_id": "3e5c3e83-6295-4632-8e3d-4794a0878f52",
+    "sort_order": 0,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Flour",
+    "name_it": "Farina",
+    "name_zh": "面粉"
+  },
+  {
+    "id": "d121daf1-62d0-406b-9a17-eebadea05444",
+    "recipe_id": "c4a634f8-1a7f-4c88-a7ae-5257bd48ee8f",
+    "sort_order": 0,
+    "quantity": 250,
+    "unit": "g",
+    "name_en": "Pasta",
+    "name_it": "Pasta",
+    "name_zh": "意面"
+  },
+  {
+    "id": "d1f493aa-265a-4108-9a08-10b53c22724b",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Egg white",
+    "name_it": "Albume d'uovo",
+    "name_zh": "蛋清"
+  },
+  {
+    "id": "d243b46b-35d1-4ed5-b94d-2bcd99f70e92",
+    "recipe_id": "0a8fde52-3547-43d1-a53c-3dbd74608b2f",
+    "sort_order": 0,
+    "quantity": 8,
+    "unit": null,
+    "name_en": "Lasagna sheets",
+    "name_it": "Sfoglie per lasagna",
+    "name_zh": "千层面皮"
+  },
+  {
+    "id": "d2d6b796-e425-44d4-ab64-e23ed8418f94",
+    "recipe_id": "a401c3b7-4910-4e0f-8a93-91981ddbf17b",
+    "sort_order": 0,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Cucumber",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "d2f0aa05-d66b-4770-adcb-5eec417bd51c",
+    "recipe_id": "713d28b7-eb61-49c7-ad12-b5102fdc1c0a",
+    "sort_order": 0,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Bread slices",
+    "name_it": "Fette di pane",
+    "name_zh": "面包片"
+  },
+  {
+    "id": "d387908c-5c71-4782-b5cc-715520d10683",
+    "recipe_id": "d0051fdc-c510-4cb6-8b48-0484f54ace7f",
+    "sort_order": 1,
+    "quantity": 100,
+    "unit": "g",
+    "name_en": "Seafood mix",
+    "name_it": "Misto di mare",
+    "name_zh": "海鲜什锦"
+  },
+  {
+    "id": "d5572219-6448-4968-bbd1-325c0fda9474",
+    "recipe_id": "ccd830f3-bcd7-44f9-9216-698daf252e7f",
+    "sort_order": 1,
+    "quantity": 150,
+    "unit": "g",
+    "name_en": "Beef strips",
+    "name_it": "Manzo a listarelle",
+    "name_zh": "牛肉丝"
+  },
+  {
+    "id": "d587cf8f-8b67-474e-85c9-0a788fd8dff9",
+    "recipe_id": "0a8fde52-3547-43d1-a53c-3dbd74608b2f",
+    "sort_order": 3,
+    "quantity": 400,
+    "unit": "g",
+    "name_en": "Marinara sauce",
+    "name_it": "Salsa marinara",
+    "name_zh": "番茄意面酱"
+  },
+  {
+    "id": "d58bd27a-f405-4bfb-b77c-eceb972c724c",
+    "recipe_id": "50cd1469-2bff-4126-ae2b-f542cb2bc9d1",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Cornstarch",
+    "name_it": "Amido di mais",
+    "name_zh": "淀粉"
+  },
+  {
+    "id": "d60ca9cc-ae39-4386-81f9-9125c095562a",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 9,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Spring onion",
+    "name_it": "Cipollotto",
+    "name_zh": "葱"
+  },
+  {
+    "id": "d68da716-a4e1-4045-9a8a-60ef5656e70a",
+    "recipe_id": "bcd8ce3e-ca1f-467f-953e-b8d22be8c0a2",
+    "sort_order": 3,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Mushrooms",
+    "name_it": "Funghi",
+    "name_zh": "蘑菇"
+  },
+  {
+    "id": "d7052b64-b97c-4ab8-995c-2a71245c42e3",
+    "recipe_id": "23ec6c3a-2e44-47b7-86ea-c2368017ef87",
+    "sort_order": 3,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Lemon juice",
+    "name_it": "Succo di limone",
+    "name_zh": "柠檬汁"
+  },
+  {
+    "id": "d7479316-518f-4773-b558-0b9bcff7ec72",
+    "recipe_id": "3e5c3e83-6295-4632-8e3d-4794a0878f52",
+    "sort_order": 2,
+    "quantity": 90,
+    "unit": "ml",
+    "name_en": "Cold water",
+    "name_it": "Acqua fredda",
+    "name_zh": "凉水"
+  },
+  {
+    "id": "d79c755d-bcf0-4ceb-8e5a-703e14c33a21",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 9,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Spice cubes",
+    "name_it": "cubetti di spezie",
+    "name_zh": "2块香料块"
+  },
+  {
+    "id": "d7bc0217-7e38-4620-bce2-7d0cb77f2da0",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 7,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Dark soy sauce",
+    "name_it": "Salsa di soia scura",
+    "name_zh": "老抽"
+  },
+  {
+    "id": "d9d263da-424c-4ec9-ba98-b6a6ee762dda",
+    "recipe_id": "f3fb1c2f-77f2-4a26-89e0-b58386f8541b",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and chicken bouillon – to taste",
+    "name_it": "Sale e dado di pollo – q.b.",
+    "name_zh": "盐和鸡精 – 适量"
+  },
+  {
+    "id": "da533cbe-35d1-48f7-a592-b3ad0e9dd060",
+    "recipe_id": "7be9dec5-9bd6-48ec-bf2c-a69d83925b94",
+    "sort_order": 5,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Sugar",
+    "name_it": "Zucchero",
+    "name_zh": "糖"
+  },
+  {
+    "id": "da917029-9a19-42a1-b619-24760c582096",
+    "recipe_id": "afc9e9f8-7f34-4279-824d-72c4de3dd3ae",
+    "sort_order": 7,
+    "quantity": 200,
+    "unit": "ml",
+    "name_en": "Water",
+    "name_it": "Acqua",
+    "name_zh": "水"
+  },
+  {
+    "id": "db57947f-3354-44ca-b050-8423f318ade8",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 6,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Olive oil",
+    "name_it": "Olio extravergine d'oliva",
+    "name_zh": "橄榄油"
+  },
+  {
+    "id": "dba1cab2-f89e-4c4e-8911-7608388e8cd9",
+    "recipe_id": "f7bd4c0d-064a-4b1e-9665-ed22c8acf58e",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Arborio rice",
+    "name_it": "Riso Arborio",
+    "name_zh": "阿博里奥米"
+  },
+  {
+    "id": "dbb8e678-9070-4c6a-bca4-620712944cab",
+    "recipe_id": "25df804f-1f25-4a9a-8331-345102892d14",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Potato",
+    "name_it": "Patata",
+    "name_zh": "土豆"
+  },
+  {
+    "id": "dbd19ca9-a693-4161-b0ea-a41e6a4fbfb0",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and black pepper, to taste",
+    "name_it": "Sale e pepe nero, q.b.",
+    "name_zh": "盐和黑胡椒 – 适量"
+  },
+  {
+    "id": "dc303059-08cd-49ea-8785-8fb5dce71b8c",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Black vinegar",
+    "name_it": "Aceto nero cinese",
+    "name_zh": "黑醋"
+  },
+  {
+    "id": "dc4edf34-83d1-4c2a-899d-f42bb6e4472e",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 4,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Sweet corn",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "dc5e9f0e-6662-4802-af63-ac294b08c6f0",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 5,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "dc60b8e5-0c66-47dd-adff-811cd8042a9f",
+    "recipe_id": "abeed08e-0f0f-4985-8e96-1fb99e8980f6",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Linguine",
+    "name_it": "linguine",
+    "name_zh": "扁面"
+  },
+  {
+    "id": "dcaf47d9-c328-49d9-9e55-84f2ef1c89e0",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 8,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Vinegar",
+    "name_it": "Aceto",
+    "name_zh": "醋"
+  },
+  {
+    "id": "dcc14761-b7e4-4bac-b0b9-2957d9197a66",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 7,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Vegetable oil",
+    "name_it": "Olio vegetale",
+    "name_zh": "食用油"
+  },
+  {
+    "id": "de565f08-922c-4441-911f-f4bb9525f8d2",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 7,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Sesame paste",
+    "name_it": "Pasta di sesamo",
+    "name_zh": "芝麻酱"
+  },
+  {
+    "id": "e0ed5ead-3c6b-4ebf-b7b2-d47853694013",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 4,
+    "quantity": 150,
+    "unit": "ml",
+    "name_en": "Whole milk",
+    "name_it": "Latte intero",
+    "name_zh": "全脂牛奶"
+  },
+  {
+    "id": "e102f6bc-1981-4ed0-8a16-e09d65bb05b9",
+    "recipe_id": "51b28ac8-1825-4c1d-8b52-59d133482327",
+    "sort_order": 2,
+    "quantity": 6,
+    "unit": null,
+    "name_en": "Sage leaves",
+    "name_it": "Foglie di salvia",
+    "name_zh": "鼠尾草叶"
+  },
+  {
+    "id": "e15094c7-2a8e-4f49-9f3d-1f326497548a",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Spring onion, for garnish",
+    "name_it": "Cipollotto, per guarnire",
+    "name_zh": "葱花，装饰用"
+  },
+  {
+    "id": "e1aef1a3-d37a-4a0b-b525-f7764529758e",
+    "recipe_id": "bcd8ce3e-ca1f-467f-953e-b8d22be8c0a2",
+    "sort_order": 0,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Hot pot broth base (spicy or clear)",
+    "name_it": "Base di brodo per hot pot (piccante o in bianco)",
+    "name_zh": "火锅锅底"
+  },
+  {
+    "id": "e1c1562c-6cdd-4464-928a-74151c41e36d",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 2,
+    "quantity": 2,
+    "unit": "clove",
+    "name_en": "Garlic",
+    "name_it": "Aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "e2765a97-ae72-4d3f-bde5-f4dfdc15a581",
+    "recipe_id": "2cd87c6d-a521-4edf-8b5d-a49937b1a486",
+    "sort_order": 8,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Sugar",
+    "name_it": "Zucchero",
+    "name_zh": "糖"
+  },
+  {
+    "id": "e3bd7318-3ba6-4ac5-b341-55c450eb7546",
+    "recipe_id": "f11dbcc6-afbb-4347-94e6-abfe76a525d6",
+    "sort_order": 1,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Roux: five-spice powder, cumin powder, hot oil, flour",
+    "name_it": "Roux: cinque spezie, cumino in polvere, olio caldo, farina",
+    "name_zh": "油酥：五香粉、孜然粉、热油、面粉"
+  },
+  {
+    "id": "e3dfa050-79d3-42fa-8566-50b52811220c",
+    "recipe_id": "80559425-37f4-407c-8bc8-3dbe089dfbb4",
+    "sort_order": 1,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Mixed vegetables (bell pepper, spinach, zucchini)",
+    "name_it": "Verdure miste (peperone, spinaci, zucchine)",
+    "name_zh": "混合蔬菜"
+  },
+  {
+    "id": "e4469058-c2b0-4b5a-b608-6eff97b5164c",
+    "recipe_id": "362dfadc-d169-4e97-ac18-bc1d4b56f829",
+    "sort_order": 0,
+    "quantity": 200,
+    "unit": "g",
+    "name_en": "Noodles",
+    "name_it": "Noodles",
+    "name_zh": "面条"
+  },
+  {
+    "id": "e4b2148b-a95a-44d3-abb6-2acb0f22d4c4",
+    "recipe_id": "891ff05c-cde3-46cd-93d0-39fb1f33e6d7",
+    "sort_order": 0,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Dry mix: 219g flour, 6g baking soda, 4.8g baking powder, 2.84g salt",
+    "name_it": "Ingredienti secchi: 219g farina, 6g bicarbonato, 4,8g lievito in polvere, 2,84g sale",
+    "name_zh": "干性材料：面粉219g，小苏打6g，泡打粉4.8g，盐2.84g"
+  },
+  {
+    "id": "e4ca4312-3c89-47fd-8105-801961121bb7",
+    "recipe_id": "25df804f-1f25-4a9a-8331-345102892d14",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Cooked rice",
+    "name_it": "Riso cotto",
+    "name_zh": "米饭"
+  },
+  {
+    "id": "e556cb13-7db4-4060-86dd-7d0c154e4f0c",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 3,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Soy sauce",
+    "name_it": "Salsa di soia",
+    "name_zh": "酱油"
+  },
+  {
+    "id": "e5d8e227-aff9-44e1-8cf1-6fe48fb90ab6",
+    "recipe_id": "c4cba2ab-0745-49be-8d33-1a40e8f12733",
+    "sort_order": 6,
+    "quantity": 0.5,
+    "unit": "tsp",
+    "name_en": "Five-spice powder",
+    "name_it": "Cinque spezie in polvere",
+    "name_zh": "五香粉"
+  },
+  {
+    "id": "e78fed01-d56d-43e3-b5b7-903a244641c5",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 0,
+    "quantity": 300,
+    "unit": "g",
+    "name_en": "Flour",
+    "name_it": "Farina",
+    "name_zh": "面粉"
+  },
+  {
+    "id": "e837fd6e-3f7c-40c3-81bd-12a4d5f58a37",
+    "recipe_id": "713d28b7-eb61-49c7-ad12-b5102fdc1c0a",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Mustard or mayonnaise",
+    "name_it": "Senape o maionese",
+    "name_zh": "芥末或蛋黄酱"
+  },
+  {
+    "id": "e8992848-3243-4c9c-9e69-db19e4899001",
+    "recipe_id": "d26b302e-7d65-4ff3-a460-226d43e38e38",
+    "sort_order": 7,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Mozzarella",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "e9e8f21e-8316-4673-93f4-16db830c43c4",
+    "recipe_id": "10a4ac78-9fbd-44be-b090-fea864147004",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Spring onion",
+    "name_it": "Cipollotto, tritato",
+    "name_zh": "葱花"
+  },
+  {
+    "id": "ea6f22ba-0fd2-41d7-8baf-392a43954fc7",
+    "recipe_id": "8d4f8b79-51a8-4444-a292-419bdfe4ee52",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Chili oil",
+    "name_it": "Olio piccante",
+    "name_zh": "辣椒油"
+  },
+  {
+    "id": "ec0f6438-54c4-46b8-8635-e782cefb30a9",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 0,
+    "quantity": 250,
+    "unit": "g",
+    "name_en": "Pork loin",
+    "name_it": "Lonza di maiale",
+    "name_zh": "猪里脊"
+  },
+  {
+    "id": "ecffa12d-5815-4d34-93c2-abd2989d5108",
+    "recipe_id": "f1718b64-015b-4014-b817-d9b7afa700cd",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Sugar",
+    "name_it": "Zucchero",
+    "name_zh": "糖"
+  },
+  {
+    "id": "f1577f72-7155-4b3e-aeba-e4f3a7c6090f",
+    "recipe_id": "66d3d127-0a89-468d-a7c8-7a24a797a428",
+    "sort_order": 4,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Mayonnaise",
+    "name_it": null,
+    "name_zh": "蛋黄酱"
+  },
+  {
+    "id": "f1d59abb-7f50-41e9-98c4-32d37cb92201",
+    "recipe_id": "c4a634f8-1a7f-4c88-a7ae-5257bd48ee8f",
+    "sort_order": 2,
+    "quantity": 30,
+    "unit": "g",
+    "name_en": "Butter",
+    "name_it": "Burro",
+    "name_zh": "黄油"
+  },
+  {
+    "id": "f21586a2-7e69-4bad-8330-8a7be7c70ca2",
+    "recipe_id": "66d3d127-0a89-468d-a7c8-7a24a797a428",
+    "sort_order": 1,
+    "quantity": 60,
+    "unit": "g",
+    "name_en": "Smoked salmon",
+    "name_it": "Salmone affumicato",
+    "name_zh": "金枪鱼"
+  },
+  {
+    "id": "f3a3e787-d427-41a7-8458-47db0d34973d",
+    "recipe_id": "c4a634f8-1a7f-4c88-a7ae-5257bd48ee8f",
+    "sort_order": 5,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Salt and pepper, to taste",
+    "name_it": "Sale e pepe, q.b.",
+    "name_zh": "盐和胡椒 – 适量"
+  },
+  {
+    "id": "f46b3878-2733-450a-9aa5-fbe03be4ec2f",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 0,
+    "quantity": 250,
+    "unit": "g",
+    "name_en": "Beef mince",
+    "name_it": "Manzo macinato",
+    "name_zh": "牛肉末"
+  },
+  {
+    "id": "f4903bba-fa1d-48fd-90c1-856d09d1338f",
+    "recipe_id": "80559425-37f4-407c-8bc8-3dbe089dfbb4",
+    "sort_order": 2,
+    "quantity": 0.5,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱 – 半个，切丁"
+  },
+  {
+    "id": "f5b4a9d8-3aca-444b-9eb6-21f5bb2f8d1f",
+    "recipe_id": "a4bf6877-c7e4-40f3-9bab-0af726562335",
+    "sort_order": 0,
+    "quantity": 400,
+    "unit": "g",
+    "name_en": "Silken tofu",
+    "name_it": "tofu vellutato",
+    "name_zh": "嫩豆腐"
+  },
+  {
+    "id": "f6a44e3a-7ea4-457b-98b9-7f4e76602aeb",
+    "recipe_id": "36e9f24c-e9af-4b1d-91d4-23f2ddf65b26",
+    "sort_order": 4,
+    "quantity": 400,
+    "unit": "g",
+    "name_en": "Canned crushed tomatoes",
+    "name_it": "Pomodori pelati/passata",
+    "name_zh": "番茄罐头"
+  },
+  {
+    "id": "f772e778-35fd-48b9-8f13-76e1a4223768",
+    "recipe_id": "a5a56f0a-622e-402c-9534-0f8459ecb316",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Minced garlic and chili",
+    "name_it": "Aglio e peperoncino tritati",
+    "name_zh": "蒜末和辣椒末"
+  },
+  {
+    "id": "f905b65b-033d-4d44-b716-2158269dcf37",
+    "recipe_id": "8583796f-02cb-4279-bb46-8de8ad08f24f",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "f9bda559-10ce-4ee6-822c-a90b581f33fd",
+    "recipe_id": "d2b65202-4448-42f8-a753-971848907ee7",
+    "sort_order": 7,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Cooked rice, to serve",
+    "name_it": "Riso cotto, per servire",
+    "name_zh": "米饭"
+  },
+  {
+    "id": "fa247687-f333-46c0-95c8-2c82807c22b9",
+    "recipe_id": "3c267030-67ce-43e5-9281-9db7efe42c47",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "fb361a06-45c1-4326-a5a2-84e9a3d81ed8",
+    "recipe_id": "f580aaf8-d659-4fe2-9f33-134c8bcc936c",
+    "sort_order": 6,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "fbd0c039-8772-4eec-9a27-dd9674128aab",
+    "recipe_id": "51b28ac8-1825-4c1d-8b52-59d133482327",
+    "sort_order": 1,
+    "quantity": 30,
+    "unit": "g",
+    "name_en": "Butter",
+    "name_it": "Burro",
+    "name_zh": "黄油"
+  },
+  {
+    "id": "fbe6497e-f82f-4ad3-b0ac-7b85dae15e45",
+    "recipe_id": "8aab987f-e74f-4257-b444-88840cfc08e7",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "fd604294-744e-4717-9d81-c87584dead93",
+    "recipe_id": "2070432b-ef6a-49cf-8f38-0126c3f913e8",
+    "sort_order": 1,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Tomatoes",
+    "name_it": "Pomodori",
+    "name_zh": "西红柿"
+  },
+  {
+    "id": "fe5307da-868c-47a5-91f9-b9bd50f43b28",
+    "recipe_id": "0ee0dfd9-5018-4a6e-b072-b27ac82fc5e4",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Light soy sauce",
+    "name_it": "Salsa di soia chiara",
+    "name_zh": "生抽"
+  },
+  {
+    "id": "ff6eaef4-9db9-46c5-a020-aa73024cc6dc",
+    "recipe_id": "a0558b17-47a0-442d-973e-a199cd4d5a53",
+    "sort_order": 6,
+    "quantity": 2,
+    "unit": null,
+    "name_en": "Spice cubes",
+    "name_it": "cubetti di spezie",
+    "name_zh": "2块香料块"
+  },
+  {
+    "id": "ff873768-04f6-4d69-9d86-91da289576e4",
+    "recipe_id": "73ffd515-6f58-400d-9f93-cc85d5e95e09",
+    "sort_order": 3,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Olive oil",
+    "name_it": "Olio d'oliva",
+    "name_zh": "橄榄油"
+  },
+  {
+    "id": "fffc21bd-1325-4198-b801-d1350a0f00e2",
+    "recipe_id": "891ff05c-cde3-46cd-93d0-39fb1f33e6d7",
+    "sort_order": 1,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Wet mix: 85g butter (softened), 30g sugar, 2 eggs, 2 tbsp lemon juice/vinegar, 1 cup mashed banana, 1 tbsp vanilla",
+    "name_it": "Ingredienti umidi: 85g burro ammorbidito, 30g zucchero, 2 uova, 2 cucchiai succo di limone/aceto, 1 tazza banana schiacciata, 1 cucchiaio vaniglia",
+    "name_zh": "湿性材料：软化黄油85g，糖30g，鸡蛋2个，柠檬汁/醋2汤匙，香蕉泥1杯，香草精1汤匙"
+  },
+  {
+    "id": "2356105b-6be5-4afc-81cd-684cb51a70d1",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 0,
+    "quantity": 500,
+    "unit": "g",
+    "name_en": "Beef mince",
+    "name_it": "Manzo macinato",
+    "name_zh": "牛肉末"
+  },
+  {
+    "id": "80ba3ecc-2fe0-4bdb-9aab-9c434eeeb6e5",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 1,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Salt",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "5b601af8-2947-4a83-b894-e957e5c71ca9",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 2,
+    "quantity": 1,
+    "unit": "tsp",
+    "name_en": "Black pepper",
+    "name_it": "Pepe nero",
+    "name_zh": "黑胡椒"
+  },
+  {
+    "id": "16d364d6-e135-404e-a0d8-974f4886b302",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 3,
+    "quantity": 4,
+    "unit": null,
+    "name_en": "Burger buns",
+    "name_it": "Panini per hamburger",
+    "name_zh": "汉堡包"
+  },
+  {
+    "id": "bd1799f6-3794-43e8-b699-e74f044a7206",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 4,
+    "quantity": 4,
+    "unit": null,
+    "name_en": "Cheese slices",
+    "name_it": "Formaggio a fette",
+    "name_zh": "芝士片"
+  },
+  {
+    "id": "e3768f35-493f-4368-9fba-192f26a183c6",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 5,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Butter",
+    "name_it": "Burro",
+    "name_zh": "黄油"
+  },
+  {
+    "id": "34a92de3-f6c0-4a06-b00d-f55834b730a9",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 6,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Lettuce leaves",
+    "name_it": "Foglie di lattuga",
+    "name_zh": "生菜叶"
+  },
+  {
+    "id": "83996f09-a751-459e-8dc1-395a57ffcf82",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 7,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Tomato",
+    "name_it": "Pomodoro",
+    "name_zh": "西红柿"
+  },
+  {
+    "id": "f7d302d6-bfe1-4b87-b2d9-01b8a4ab90b0",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 8,
+    "quantity": 1,
+    "unit": null,
+    "name_en": "Onion",
+    "name_it": "Cipolla",
+    "name_zh": "洋葱"
+  },
+  {
+    "id": "2084ac96-dd8c-4834-b255-d7e494ed1b40",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 9,
+    "quantity": null,
+    "unit": null,
+    "name_en": "Pickles / cornichons",
+    "name_it": "Cetriolini sottaceto",
+    "name_zh": "酸黄瓜"
+  },
+  {
+    "id": "91bfdba4-26f8-4c85-a1b7-0fe1e76499d7",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 10,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Ketchup",
+    "name_it": "Ketchup",
+    "name_zh": "番茄酱"
+  },
+  {
+    "id": "982824b2-b32e-4ecc-9882-028e5ae1a161",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 11,
+    "quantity": 1,
+    "unit": "tbsp",
+    "name_en": "Mustard",
+    "name_it": "Senape",
+    "name_zh": "芥末"
+  },
+  {
+    "id": "697b3bb3-fd39-415b-a0fc-10054cb574bd",
+    "recipe_id": "f4b93af1-46ca-45d4-a1d1-ce961d45f7bc",
+    "sort_order": 12,
+    "quantity": 2,
+    "unit": "tbsp",
+    "name_en": "Mayonnaise",
+    "name_it": "Maionese",
+    "name_zh": "蛋黄酱"
+  }
+]

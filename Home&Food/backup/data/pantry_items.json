@@ -1,0 +1,738 @@
+[
+  {
+    "id": "058763ec-6f81-4271-9bd8-bfa9ec1f1b2a",
+    "name_en": "Fusilli",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Fusilli",
+    "name_zh": "螺旋形意面"
+  },
+  {
+    "id": "080722f5-d683-4a44-9da9-1f2abe9adecf",
+    "name_en": "Cheese slice",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Formaggio a fette",
+    "name_zh": "芝士片"
+  },
+  {
+    "id": "092a744d-fb48-49d3-bca6-0705e59d7673",
+    "name_en": "Soy sauce",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Salsa di soia",
+    "name_zh": "酱油"
+  },
+  {
+    "id": "0ee76676-7bb9-43fb-a9aa-2b875eba9ee2",
+    "name_en": "Black pepper",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Pepe nero",
+    "name_zh": "黑胡椒"
+  },
+  {
+    "id": "0f970402-d745-4f7a-9c80-9881cb512853",
+    "name_en": "White pepper",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Pepe bianco",
+    "name_zh": "白胡椒"
+  },
+  {
+    "id": "0fbbd57c-e768-4d58-ac68-42d71ea5f564",
+    "name_en": "Baozi",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Baozi (panini al vapore)",
+    "name_zh": "包子"
+  },
+  {
+    "id": "10f81975-e8be-464a-b487-9e32ad7389cc",
+    "name_en": "Hard candies",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "0c34cfd9-9fd3-4812-a6e2-8109aba9c3b9",
+    "name_it": "Caramelle dure",
+    "name_zh": "硬糖"
+  },
+  {
+    "id": "119cceb1-642a-461b-9e03-551f67b51ef1",
+    "name_en": "White wine vinegar",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Aceto di vino bianco",
+    "name_zh": "白葡萄醋"
+  },
+  {
+    "id": "13236240-607c-470f-9356-79c6aba49d49",
+    "name_en": "Paprika",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Paprika",
+    "name_zh": "红椒粉"
+  },
+  {
+    "id": "133a4c1e-3ed9-4a04-ae29-7f4ef5998055",
+    "name_en": "Chilli flakes",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Peperoncino in fiocchi",
+    "name_zh": "辣椒片"
+  },
+  {
+    "id": "141b3424-1870-40d8-843e-8424c9004e03",
+    "name_en": "Garlic chili sauce",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Salsa di peperoncino all'aglio",
+    "name_zh": "蒜蓉辣椒酱"
+  },
+  {
+    "id": "1806b129-7578-4bd1-8dae-ff12f83ec8fe",
+    "name_en": "Rice cake slices",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Fette di torta di riso",
+    "name_zh": "年糕片"
+  },
+  {
+    "id": "1cdb4221-6000-47f2-9da0-17ae306c1916",
+    "name_en": "Sweet corn",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Mais dolce",
+    "name_zh": "甜玉米"
+  },
+  {
+    "id": "1f230d33-f3b5-46b9-b59f-ae946cc9ac26",
+    "name_en": "White rice",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Riso bianco",
+    "name_zh": "白米"
+  },
+  {
+    "id": "23501785-e662-4b0c-b95a-20639b76c3f8",
+    "name_en": "Vietnamese fried spring rolls",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Involtini primavera vietnamiti fritti",
+    "name_zh": "越南炸春卷"
+  },
+  {
+    "id": "24182e9d-8ecf-46c4-ad51-7f7056261933",
+    "name_en": "Sweet bean sauce",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Salsa di soia dolce",
+    "name_zh": "甜面酱"
+  },
+  {
+    "id": "29ebc412-27f4-4fe9-a756-3af6983d8f59",
+    "name_en": "Rosemary",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Rosmarino",
+    "name_zh": "迷迭香"
+  },
+  {
+    "id": "2ae3afee-d550-4e43-8986-e6db767e6abb",
+    "name_en": "Baking powder",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "f5ef77e0-b606-412c-b2cc-a2839aa5fc43",
+    "name_it": "Lievito in polvere",
+    "name_zh": "泡打粉"
+  },
+  {
+    "id": "2bbe0290-694d-48ee-9398-75e1253f90f0",
+    "name_en": "Tomato passata",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Passata di pomodoro",
+    "name_zh": "番茄泥"
+  },
+  {
+    "id": "3d24ac24-7b5f-4b92-982d-a77d5bbf390c",
+    "name_en": "Sesame paste",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Pasta di sesamo",
+    "name_zh": "芝麻酱"
+  },
+  {
+    "id": "3f1fe77f-9428-41eb-bb08-84967b4c549e",
+    "name_en": "Barilla ground coffee",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "0c34cfd9-9fd3-4812-a6e2-8109aba9c3b9",
+    "name_it": "Caffè macinato Barilla",
+    "name_zh": "百味来研磨咖啡"
+  },
+  {
+    "id": "403c0f29-ee7a-430c-84d8-6bb216cb12a2",
+    "name_en": "Spaghetti",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Spaghetti",
+    "name_zh": "意大利细面"
+  },
+  {
+    "id": "447d69a4-e367-4c3a-871e-40b1f612485f",
+    "name_en": "Chilli rings",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Anelli di peperoncino",
+    "name_zh": "辣椒圈"
+  },
+  {
+    "id": "4a225a8b-028f-48c6-949c-38a333e1578b",
+    "name_en": "Lavazza coffee",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "0c34cfd9-9fd3-4812-a6e2-8109aba9c3b9",
+    "name_it": "Caffè Lavazza",
+    "name_zh": "拉瓦萨咖啡"
+  },
+  {
+    "id": "4f46eb55-c1a3-46ac-92d0-f81aeeae47e1",
+    "name_en": "Olive oil",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Olio d'oliva",
+    "name_zh": "橄榄油"
+  },
+  {
+    "id": "576b2ede-09a1-44a9-b353-3ae4bedc25f9",
+    "name_en": "Curry cubes",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Cubetti di curry",
+    "name_zh": "咖喱块"
+  },
+  {
+    "id": "5779ffd2-ccfe-4812-a0e1-43fde762aa19",
+    "name_en": "Rough flour",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "f5ef77e0-b606-412c-b2cc-a2839aa5fc43",
+    "name_it": "Farina grezza",
+    "name_zh": "粗磨面粉"
+  },
+  {
+    "id": "581bdf07-7f85-45ff-9ecc-52f91f78a84d",
+    "name_en": "Fig jam",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Marmellata di fichi",
+    "name_zh": "无花果酱"
+  },
+  {
+    "id": "58587c7d-2e70-416e-b170-e7aae5c637a2",
+    "name_en": "Couscous",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Couscous",
+    "name_zh": "古斯米"
+  },
+  {
+    "id": "59c03f62-c77e-449d-a820-7b298fbab7da",
+    "name_en": "Salmon",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Salmone",
+    "name_zh": "三文鱼"
+  },
+  {
+    "id": "5b5c9392-4a01-4164-8997-44662621e4f4",
+    "name_en": "Cookies / biscuits",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "0c34cfd9-9fd3-4812-a6e2-8109aba9c3b9",
+    "name_it": "Biscotti",
+    "name_zh": "饼干"
+  },
+  {
+    "id": "5b5fd0cc-ee28-497f-ac91-d176d62a8e5f",
+    "name_en": "Peanuts",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Arachidi",
+    "name_zh": "花生"
+  },
+  {
+    "id": "5d42afb6-76c2-4ea2-a680-2e3b38a30875",
+    "name_en": "Paglia e Fieno (egg pasta)",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Paglia e Fieno (pasta all'uovo)",
+    "name_zh": "蛋黄宽细面"
+  },
+  {
+    "id": "60ad85d1-0008-47cb-9e9b-43f127799bf9",
+    "name_en": "Hot dog buns",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Panini per hot dog",
+    "name_zh": "热狗面包"
+  },
+  {
+    "id": "62550e88-5236-4f63-9efb-e59740d21c76",
+    "name_en": "Peas",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Piselli",
+    "name_zh": "豌豆"
+  },
+  {
+    "id": "63e77fc0-d1ac-433f-91ba-0edd4124e367",
+    "name_en": "Qingtuan (green rice cake)",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Qingtuan (torta di riso verde)",
+    "name_zh": "青团"
+  },
+  {
+    "id": "6563c61c-0a55-4c6a-a924-d233a2ee694d",
+    "name_en": "Ketchup",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Ketchup",
+    "name_zh": "番茄酱"
+  },
+  {
+    "id": "688e42bb-d1d6-468c-8362-b4cd9a4be24b",
+    "name_en": "Cumin",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Cumino",
+    "name_zh": "孜然"
+  },
+  {
+    "id": "6fa999f3-0dba-41a3-bd2e-1886ade45227",
+    "name_en": "Fresh mozzarella",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "43d6600f-7f51-4665-b476-a108a209f48a",
+    "name_it": "Mozzarella fresca",
+    "name_zh": "新鲜马苏里拉芝士"
+  },
+  {
+    "id": "75048930-f350-4a82-8a67-d7e5cb9f4c18",
+    "name_en": "Rice noodles",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Noodles di riso",
+    "name_zh": "米粉"
+  },
+  {
+    "id": "7910cdcd-9d36-453b-883e-100fc2f0ee3c",
+    "name_en": "Bell pepper",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "cee65ea0-4e6b-4bd5-adb3-3a1adaf71eb0",
+    "name_it": "Peperone",
+    "name_zh": "甜椒"
+  },
+  {
+    "id": "7af6c76f-d72a-4488-a6e4-70fddf7310f3",
+    "name_en": "Sunflower oil",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Olio di girasole",
+    "name_zh": "葵花籽油"
+  },
+  {
+    "id": "81fdc2e9-ff2d-4eca-ad26-0e1f9cec3303",
+    "name_en": "Tuna",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Tonno",
+    "name_zh": "金枪鱼"
+  },
+  {
+    "id": "85fb9920-7235-4b99-bba5-3181a7bd1198",
+    "name_en": "Linguine",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Linguine",
+    "name_zh": "意大利扁面"
+  },
+  {
+    "id": "87289ba7-66ab-43bb-ab6d-29509c229a85",
+    "name_en": "Silk tofu",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Tofu di seta",
+    "name_zh": "绢豆腐"
+  },
+  {
+    "id": "8774d74a-6c82-4d67-96c2-b940b39baf27",
+    "name_en": "Five-spice powder",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Cinque spezie",
+    "name_zh": "五香粉"
+  },
+  {
+    "id": "88715a6e-8e3c-416f-a866-47c7dc382378",
+    "name_en": "Chili crisp",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Olio di peperoncino croccante",
+    "name_zh": "辣椒脆油"
+  },
+  {
+    "id": "896ca29f-2b41-4c70-bb0d-afd61aa20ae7",
+    "name_en": "Salt",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "f5ef77e0-b606-412c-b2cc-a2839aa5fc43",
+    "name_it": "Sale",
+    "name_zh": "盐"
+  },
+  {
+    "id": "8b8d3499-acef-4e6f-9e75-f84b781ca151",
+    "name_en": "Burger Patties",
+    "created_at": "2026-07-27T07:31:52.896822+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "8ec7a139-d5dc-4108-861e-3e3cb5d0ab4b",
+    "name_en": "Mustard",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Senape",
+    "name_zh": "芥末"
+  },
+  {
+    "id": "90855e3e-f577-4ab9-bfa1-b646f939a3b7",
+    "name_en": "Black vinegar",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Aceto nero",
+    "name_zh": "黑醋"
+  },
+  {
+    "id": "911ceec1-5cd6-44ea-a658-c2dfba011d56",
+    "name_en": "Ground onion",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Cipolla macinata",
+    "name_zh": "洋葱末"
+  },
+  {
+    "id": "93cd4ab0-6440-4156-b899-8883bf145d05",
+    "name_en": "Spice cubes",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Cubetti di spezie",
+    "name_zh": "香料块"
+  },
+  {
+    "id": "95f57c83-f976-4273-b1b9-1ffb7810f7a4",
+    "name_en": "Low-protein flour",
+    "created_at": "2026-07-27T07:33:46.486295+00:00",
+    "category_id": "f5ef77e0-b606-412c-b2cc-a2839aa5fc43",
+    "name_it": null,
+    "name_zh": "低筋面粉"
+  },
+  {
+    "id": "96596feb-515f-4f54-8d2b-d8e0047d5145",
+    "name_en": "Lime juice",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Succo di lime",
+    "name_zh": "青柠汁"
+  },
+  {
+    "id": "9b00477e-99f3-420d-bf1a-ddc509c1eb55",
+    "name_en": "Frozen croissant",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Croissant surgelato",
+    "name_zh": "冷冻牛角包"
+  },
+  {
+    "id": "9cf2123a-3182-4ab3-aa42-dd96ff8a5c2f",
+    "name_en": "Cheese",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "43d6600f-7f51-4665-b476-a108a209f48a",
+    "name_it": "Formaggio",
+    "name_zh": "芝士"
+  },
+  {
+    "id": "a506bf9e-e650-41c5-bd9d-a077d1ddf5a1",
+    "name_en": "Chips",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Patatine fritte",
+    "name_zh": "薯条 / 薯片"
+  },
+  {
+    "id": "a8dbbcef-5437-4834-8f68-09fbf8e4f18a",
+    "name_en": "Tigullio Radicchio & Speck sauce",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Sugo Tigullio radicchio e speck",
+    "name_zh": "蒂古利奥菊苣熏火腿酱"
+  },
+  {
+    "id": "ac96c000-0ae5-4463-b079-e06e26ad7986",
+    "name_en": "Basil",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Orzo",
+    "name_zh": "大麦"
+  },
+  {
+    "id": "aee44707-2244-460b-9402-db8d236ac002",
+    "name_en": "Amatriciana sauce",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Sugo all'Amatriciana",
+    "name_zh": "阿马特里恰纳酱"
+  },
+  {
+    "id": "b101375e-d1bb-43c3-9e95-a39231fc9162",
+    "name_en": "Butter",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "43d6600f-7f51-4665-b476-a108a209f48a",
+    "name_it": "Burro",
+    "name_zh": "黄油"
+  },
+  {
+    "id": "b47d770c-27d9-4b3d-8a8f-632ec144614b",
+    "name_en": "Cavatappi",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Cavatappi",
+    "name_zh": "螺旋管形意面"
+  },
+  {
+    "id": "b92e9f2a-f525-49f7-8ab0-c87e2aa6de05",
+    "name_en": "UHT milk",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "43d6600f-7f51-4665-b476-a108a209f48a",
+    "name_it": "Latte UHT",
+    "name_zh": "常温奶 (UHT)"
+  },
+  {
+    "id": "bb5f0669-1a1f-44b4-b411-d8818a1f2146",
+    "name_en": "Confit de canard",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Confit d'anatra",
+    "name_zh": "油封鸭"
+  },
+  {
+    "id": "be132d19-3d08-4ce1-90d6-1e421043e32d",
+    "name_en": "ground cumin",
+    "created_at": "2026-07-27T07:47:27.832323+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "c231e8cc-ad64-47df-ac6c-3f09332c3a90",
+    "name_en": "Green curry paste",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Pasta di curry verde",
+    "name_zh": "绿咖喱酱"
+  },
+  {
+    "id": "c87f413d-139d-4f59-aa28-a405a536ea2b",
+    "name_en": "Pumpkin seeds",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Semi di zucca",
+    "name_zh": "南瓜籽"
+  },
+  {
+    "id": "c886a603-70d9-4c07-8fbb-22132cc7775e",
+    "name_en": "Oyster sauce",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Salsa di ostriche",
+    "name_zh": "蚝油"
+  },
+  {
+    "id": "c8b9a158-fca1-4d49-9b23-60e7e915743b",
+    "name_en": "Oregano",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Origano",
+    "name_zh": "牛至"
+  },
+  {
+    "id": "c93d21f0-4a2d-418f-9794-e6759cd6823a",
+    "name_en": "Sliced pork belly",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Pancetta di maiale a fette",
+    "name_zh": "五花肉片"
+  },
+  {
+    "id": "c986df4e-e982-495b-9cd9-ecd3627ab669",
+    "name_en": "Chinese cooking wine",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Vino di riso cinese",
+    "name_zh": "黄酒"
+  },
+  {
+    "id": "c9a481a5-d598-4fc4-8f29-49ab89cb3a72",
+    "name_en": "Fried pumpkin flower",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Fiori di zucca fritti",
+    "name_zh": "炸南瓜花"
+  },
+  {
+    "id": "cabd2fe7-d784-4932-9bfd-a28275bddcfa",
+    "name_en": "Burger buns",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Panini per hamburger",
+    "name_zh": "汉堡包"
+  },
+  {
+    "id": "ce65ac12-ca81-4be1-b7f2-f4e42b0e9f63",
+    "name_en": "Garlic",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Aglio",
+    "name_zh": "大蒜"
+  },
+  {
+    "id": "d1529f78-2943-4e4e-890a-6dbc9a3ec491",
+    "name_en": "Mayonnaise",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "43d6600f-7f51-4665-b476-a108a209f48a",
+    "name_it": "Maionese",
+    "name_zh": "蛋黄酱"
+  },
+  {
+    "id": "d2f1f7c2-8a89-4bcc-97e3-af8f292ae7ad",
+    "name_en": "Soybean paste",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Pasta di soia gialla",
+    "name_zh": "黄豆酱"
+  },
+  {
+    "id": "d5e179cb-490f-471a-9f62-15ccc5edf651",
+    "name_en": "Sesame oil",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "af496699-c124-4c1a-b69d-cc699f8165c7",
+    "name_it": "Olio di sesamo",
+    "name_zh": "芝麻油"
+  },
+  {
+    "id": "d91aad14-3790-44fa-b5eb-599292a94993",
+    "name_en": "Baking soda",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "f5ef77e0-b606-412c-b2cc-a2839aa5fc43",
+    "name_it": "Bicarbonato di sodio",
+    "name_zh": "小苏打"
+  },
+  {
+    "id": "d9f3485f-aa78-4e0f-be02-130eb17e3a6b",
+    "name_en": "Fish nuggets",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Bocconcini di pesce",
+    "name_zh": "鱼块"
+  },
+  {
+    "id": "db5b03c2-6f3c-41c2-a89b-926e2b653b48",
+    "name_en": "Flaxseed",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Semi di lino",
+    "name_zh": "亚麻籽"
+  },
+  {
+    "id": "dd2effb7-a2bc-4557-845e-d11bece97ae6",
+    "name_en": "silken tofu",
+    "created_at": "2026-07-27T07:47:58.040745+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": null,
+    "name_zh": null
+  },
+  {
+    "id": "e4e29de6-c74f-45af-922b-62ef2f819df9",
+    "name_en": "Pickles / cornichons",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Cetriolini sottaceto",
+    "name_zh": "酸黄瓜"
+  },
+  {
+    "id": "ea7bc805-22eb-4d4d-926d-54d365a73f18",
+    "name_en": "Breadcrumbs",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Pangrattato",
+    "name_zh": "面包糠"
+  },
+  {
+    "id": "f51a6419-b042-487d-90bc-26e5944486b5",
+    "name_en": "Thirteen-spice powder",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Miscela di tredici spezie",
+    "name_zh": "十三香"
+  },
+  {
+    "id": "f549e643-c311-46c4-8b8c-570f63e3edbf",
+    "name_en": "Diced chicken",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Pollo a cubetti",
+    "name_zh": "鸡肉丁"
+  },
+  {
+    "id": "f5a78e7d-7fb0-4b92-ad66-120d9541e228",
+    "name_en": "Granola",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Granola",
+    "name_zh": "燕麦脆片"
+  },
+  {
+    "id": "f8f330c7-1187-445f-bb89-1713718c9cfb",
+    "name_en": "Risotto rice",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Riso per risotto",
+    "name_zh": "意式烩饭米"
+  },
+  {
+    "id": "fb8f6eb7-5421-4920-b943-aab6935e83f1",
+    "name_en": "Flat noodles",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "449ca4d4-0c2b-458a-81c6-10f8dbd5b2f3",
+    "name_it": "Tagliatelle piatte",
+    "name_zh": "宽面"
+  },
+  {
+    "id": "fbdd987d-8bb1-4343-99dc-c519e8c98dd5",
+    "name_en": "Beef flatbread",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "32878f5e-2f3f-401c-895d-76c882cb0758",
+    "name_it": "Piadina di manzo",
+    "name_zh": "牛肉泡泡饼"
+  },
+  {
+    "id": "fc32121b-d8c6-4bd1-8541-e422f904eb91",
+    "name_en": "Chocolate truffles",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "0c34cfd9-9fd3-4812-a6e2-8109aba9c3b9",
+    "name_it": "Tartufini al cioccolato",
+    "name_zh": "巧克力松露"
+  },
+  {
+    "id": "fd853f6e-7977-4517-8236-e65a5f59743c",
+    "name_en": "Thyme",
+    "created_at": "2026-07-24T12:05:48.677485+00:00",
+    "category_id": "2f69ad7e-d198-4c83-adbf-8b32a827660a",
+    "name_it": "Timo",
+    "name_zh": "百里香"
+  }
+]

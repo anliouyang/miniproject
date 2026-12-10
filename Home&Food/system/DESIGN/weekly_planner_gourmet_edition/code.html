@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#d6e7d9",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#763017",
+                    "on-tertiary-fixed": "#111e16",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdbd0",
+                    "primary-container": "#2d302e",
+                    "tertiary-container": "#25332a",
+                    "tertiary-fixed-dim": "#bacbbe",
+                    "secondary-container": "#fd9979",
+                    "primary-fixed": "#e1e3e0",
+                    "on-secondary-fixed-variant": "#783119",
+                    "on-background": "#1b1c19",
+                    "surface-container-high": "#eae8e3",
+                    "on-primary-fixed-variant": "#444745",
+                    "outline": "#747875",
+                    "inverse-on-surface": "#f2f1ec",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#fbf9f4",
+                    "on-primary-container": "#959895",
+                    "inverse-surface": "#30312e",
+                    "surface-tint": "#5c5f5d",
+                    "tertiary": "#101e16",
+                    "background": "#fbf9f4",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#c4c7c4",
+                    "surface-container": "#f0eee9",
+                    "on-surface-variant": "#444845",
+                    "on-tertiary-fixed-variant": "#3b4a40",
+                    "surface-dim": "#dbdad5",
+                    "on-surface": "#1b1c19",
+                    "surface": "#fbf9f4",
+                    "inverse-primary": "#c5c7c4",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#c5c7c4",
+                    "on-primary-fixed": "#191c1a",
+                    "surface-container-highest": "#e4e2dd",
+                    "secondary": "#96482e",
+                    "surface-variant": "#e4e2dd",
+                    "primary": "#181b19",
+                    "secondary-fixed-dim": "#ffb59e",
+                    "surface-container-low": "#f5f3ee",
+                    "on-secondary-fixed": "#390b00",
+                    "on-tertiary-container": "#8b9b8f",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "128px",
+                    "glass-padding": "40px",
+                    "container-padding": "64px",
+                    "unit": "8px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["EB Garamond"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["EB Garamond"],
+                    "headline-md": ["EB Garamond"],
+                    "label-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["EB Garamond"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-md": ["28px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .ethereal-bg {
+            background: radial-gradient(circle at top right, rgba(214, 231, 217, 0.3), transparent),
+                        radial-gradient(circle at bottom left, rgba(253, 153, 121, 0.1), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background ethereal-bg text-on-surface font-body-md antialiased min-h-screen pb-32">
+<!-- TopAppBar from COMPONENTS_7 -->
+<header class="bg-surface/40 dark:bg-surface-container-low/40 backdrop-blur-xl dock-full-width top-0 sticky z-50 border-b border-white/10 flex justify-between items-center w-full px-glass-padding py-4 max-w-full">
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary font-bold">restaurant_menu</span>
+<h1 class="font-display-lg text-headline-md tracking-tight text-primary">KitchenMate</h1>
+</div>
+<button class="bg-surface-variant/30 hover:opacity-80 px-4 py-1.5 rounded-full transition-opacity active:scale-95">
+<span class="font-body-md text-label-lg text-on-surface-variant uppercase">EN / IT / 中文</span>
+</button>
+</header>
+<main class="px-6 pt-8 space-y-10">
+<!-- Title Section -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-display-lg text-5xl text-on-surface leading-none">Weekly Planner</h2>
+<p class="font-body-md text-on-surface-variant mt-2 tracking-wide">Curation for your nutrition</p>
+</div>
+<div class="bg-secondary-container/10 text-secondary p-3 rounded-full border border-secondary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+</div>
+</div>
+<!-- Weekly Timeline Container -->
+<div class="space-y-12">
+<!-- Monday Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="font-display-lg text-2xl text-tertiary-fixed-variant italic">Monday</span>
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Monday Breakfast: Empty State -->
+<div class="space-y-2">
+<span class="font-label-lg text-xs uppercase tracking-widest text-on-surface-variant/70 ml-1">Breakfast</span>
+<div class="border-[1px] border-dashed border-outline-variant/50 bg-white/20 rounded-2xl p-8 flex flex-col items-center justify-center gap-3 group cursor-pointer transition-all hover:bg-white/30 active:scale-[0.99]">
+<div class="w-10 h-10 rounded-full border border-tertiary-fixed-variant/30 flex items-center justify-center group-hover:bg-tertiary-fixed transition-colors">
+<span class="material-symbols-outlined text-tertiary text-xl font-light group-hover:text-on-tertiary-fixed">add</span>
+</div>
+<span class="font-display-lg text-lg italic text-tertiary-fixed-variant">Add a recipe</span>
+</div>
+</div>
+<!-- Monday Lunch/Dinner: Filled State -->
+<div class="space-y-2">
+<span class="font-label-lg text-xs uppercase tracking-widest text-on-surface-variant/70 ml-1">Lunch/Dinner</span>
+<div class="glass-card shadow-lg shadow-black/5 rounded-2xl overflow-hidden flex h-28 group relative">
+<div class="w-28 h-full shrink-0 relative">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOroaxxBGeMiFzMnus6HLkqT1t4VU46CNvnjG6rHTGiy4Dnxzy5DwZA_X6ELgBDGCNG7Ut-uCr3pIThzaB9upLjNVX0HWHN5HseoWzmWap3TfaLoBCSRJtJpfZsIThSI-BeTkHtBZ5Nz760KoXHrNSAHuCu32sbsNoAUG2j6P2_aYbhVW256bPFREPDln2A7acFUrU2tXnztfymHDfBezYxGlm2Cz12-pWZeAUZIWRpuYMpB3gPieFSjuEQU1eKToHf-wE--ODcsLd"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/10"></div>
+</div>
+<div class="flex flex-col justify-center px-6 py-4 flex-grow">
+<h3 class="font-display-lg text-xl text-on-surface leading-tight">Pesto Pasta with Pine Nuts</h3>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1.5 text-on-surface-variant/80">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-md text-xs">15 min</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+<span class="font-body-md text-xs">450 kcal</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-center px-4 gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-error/5 text-outline-variant hover:text-error transition-colors rounded-full">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+<button class="p-2 hover:bg-tertiary-fixed/30 text-outline-variant hover:text-tertiary transition-colors rounded-full">
+<span class="material-symbols-outlined text-lg">swap_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tuesday Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="font-display-lg text-2xl text-tertiary-fixed-variant italic opacity-60">Tuesday</span>
+<div class="h-[1px] flex-grow bg-outline-variant/20"></div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="glass-card shadow-sm rounded-2xl overflow-hidden flex h-24 opacity-80 group">
+<div class="w-24 h-full shrink-0">
+<img class="w-full h-full object-cover grayscale-[0.2]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByJFhaVT2eNYWafQ9yFQMIgyXK0vRru7dRSuXUbREodHUS3B9IRGYrJ7dVF6RDyX5on-kAaM13aGVr4hNFp2Hln4iX3au5EdyBfWh1PUmW_Wfr2x5CTvPoaEdLcms6855CNOgxrbL7Gv6GRZYsRJcByzwlZRnua3bIbPLYDS_by9ahaI5oQlNyeT8cBuznbLuH-C8UgpH4-1EOdAEdgZYmKYaatWKbfVeRp7dqhU-U6feVpw8UnBdD6p8rHUIyg8SdWV7eBpQUQAOK"/>
+</div>
+<div class="flex items-center px-6 flex-grow">
+<h3 class="font-display-lg text-xl text-on-surface">Mediterranean Salad</h3>
+</div>
+<div class="flex items-center px-4">
+<span class="material-symbols-outlined text-outline-variant">drag_indicator</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Wednesday Section -->
+<section class="space-y-4 opacity-60">
+<div class="flex items-center gap-3">
+<span class="font-display-lg text-2xl text-tertiary-fixed-variant italic">Wednesday</span>
+<div class="h-[1px] flex-grow bg-outline-variant/20"></div>
+</div>
+<div class="border-[1px] border-dashed border-outline-variant/30 rounded-2xl p-6 flex items-center justify-center">
+<span class="font-body-md text-sm text-on-surface-variant tracking-wider">Plan your Wednesday</span>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar from COMPONENTS_7 -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-container-padding py-4 bg-surface/60 dark:bg-surface-container-highest/60 backdrop-blur-2xl border-t border-white/20 shadow-[0_-10px_40px_rgba(0,0,0,0.05)] rounded-t-2xl">
+<!-- Recipes -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-colors cursor-pointer active:translate-y-[-2px]">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span class="font-body-md text-label-sm">Recipes</span>
+</div>
+<!-- Planner (Active State) -->
+<div class="flex flex-col items-center justify-center text-secondary bg-tertiary-fixed/30 rounded-full px-6 py-2 transition-all cursor-pointer active:translate-y-[-2px]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="font-body-md text-label-sm font-bold">Planner</span>
+</div>
+<!-- Favorites -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-colors cursor-pointer active:translate-y-[-2px]">
+<span class="material-symbols-outlined mb-1">favorite</span>
+<span class="font-body-md text-label-sm">Favorites</span>
+</div>
+</nav>
+<!-- FAB with Ethereal Styling -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-secondary-container/90 text-on-secondary-container rounded-full shadow-xl shadow-secondary/20 flex items-center justify-center active:scale-90 transition-all hover:shadow-secondary/40 backdrop-blur-md border border-white/20">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</button>
+<script>
+    // Micro-interactions
+    document.querySelectorAll('.border-dashed').forEach(slot => {
+        slot.addEventListener('mousedown', () => slot.style.transform = 'scale(0.98)');
+        slot.addEventListener('mouseup', () => slot.style.transform = 'scale(1)');
+    });
+</script>
+</body></html>

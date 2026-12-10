@@ -1,0 +1,110 @@
+[
+  {
+    "id": "8f0fd76d-c368-4ee5-a65e-4ae826fda1c0",
+    "date": "2026-07-20",
+    "meal_type": "breakfast",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "7b9bcafc-3d45-4707-95b1-a255937f2f00",
+    "date": "2026-07-21",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "24c07c52-804b-4d8a-b560-05d273eb486d",
+    "date": "2026-07-22",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "a83cfb66-32e1-41d7-87ce-19eb92b96973",
+    "date": "2026-07-23",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "6e7c61e1-65a7-42bc-9f48-f312a355a390",
+    "date": "2026-07-23",
+    "meal_type": "lunch",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "d39ae4f9-4d5e-4191-a63e-31d3ab6a590d",
+    "date": "2026-07-23",
+    "meal_type": "breakfast",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "2f9c2e92-cf7e-4539-a18d-00c039a1cbb2",
+    "date": "2026-08-01",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "20583bc2-a4d0-4e3e-a236-49db7aac47e3",
+    "date": "2026-08-02",
+    "meal_type": "lunch",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "967dddd1-3fd3-4a29-b15f-215a6d7f5f0f",
+    "date": "2026-08-03",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "d56def02-a419-4d81-8fef-c35f599a3bde",
+    "date": "2026-08-04",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "2aa0b20c-0ff6-4878-a242-78af7df575fc",
+    "date": "2026-08-05",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  },
+  {
+    "id": "0f5f1f57-a60a-4a1b-b956-2569c6a3306f",
+    "date": "2026-08-06",
+    "meal_type": "dinner",
+    "eat_out": false,
+    "takeaway": false,
+    "cook_home": true,
+    "cooked_at": null
+  }
+]

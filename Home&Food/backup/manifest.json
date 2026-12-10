@@ -1,0 +1,65 @@
+{
+  "exported_at": "2026-08-12T13:22:41.431Z",
+  "source": "https://fqdbwnajwmwznszgxhhm.supabase.co",
+  "tables": [
+    {
+      "table": "categories",
+      "rows": 12
+    },
+    {
+      "table": "tags",
+      "rows": 14
+    },
+    {
+      "table": "recipes",
+      "rows": 52
+    },
+    {
+      "table": "ingredient_lines",
+      "rows": 340
+    },
+    {
+      "table": "recipe_photos",
+      "rows": 52
+    },
+    {
+      "table": "recipe_tags",
+      "rows": 87
+    },
+    {
+      "table": "plan_slots",
+      "rows": 12
+    },
+    {
+      "table": "plan_slot_recipes",
+      "rows": 14
+    },
+    {
+      "table": "pantry_items",
+      "rows": 92
+    },
+    {
+      "table": "shopping_list_items",
+      "rows": 0
+    },
+    {
+      "table": "restaurants",
+      "rows": 1
+    },
+    {
+      "table": "restaurant_visits",
+      "rows": 1
+    },
+    {
+      "table": "ingredient_lines_backup_2026_08_12",
+      "rows": 340
+    }
+  ],
+  "storage": {
+    "bucket": "recipe-photos",
+    "files": 48,
+    "downloaded": 0,
+    "skipped": 48,
+    "bytes": 10318109
+  }
+}

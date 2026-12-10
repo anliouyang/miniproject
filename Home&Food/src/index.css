@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ------------------------------------------------------------------ */
+/*  Gourmet Ethereal — DESIGN.md tokens mapped to Shadcn CSS variables */
+/*  (SPEC "Design Token Mapping" table). Hex values kept verbatim.     */
+/* ------------------------------------------------------------------ */
+:root {
+  --background: #fbf9f4;
+  --foreground: #1b1c19;
+  --card: #ffffff;
+  --card-foreground: #1b1c19;
+  --popover: #ffffff;
+  --popover-foreground: #1b1c19;
+  --primary: #181b19; /* charcoal */
+  --primary-foreground: #ffffff;
+  --secondary: #fd9979; /* light terracotta — chip/tag bubbles */
+  --secondary-foreground: #763017;
+  --muted: #f0eee9;
+  --muted-foreground: #444845;
+  --accent: #8b9b8f; /* sage — see SPEC note (on-tertiary-container) */
+  --accent-foreground: #ffffff;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --border: #c4c7c4;
+  --input: #c4c7c4;
+  --ring: #96482e; /* terracotta focus */
+  --radius: 1rem;
+
+  /* Extra design tones used directly by components */
+  --sage-fixed: #d6e7d9; /* light sage background tone (tertiary-fixed) */
+  --sage-on-fixed: #3b4a40; /* on-tertiary-fixed-variant */
+  --terracotta: #96482e; /* secondary (dark) */
+  --surface-container-low: #f5f3ee;
+  --outline: #747875;
+
+  /* The Latin faces are self-hosted (see fonts.css). Chinese falls through
+     to the system CJK font — vendoring Noto SC would cost tens of MB. */
+  --font-headline: "EB Garamond", "Songti SC", "Noto Serif CJK SC",
+    "Source Han Serif SC", "SimSun", serif;
+  --font-body: "Hanken Grotesk", "PingFang SC", "Noto Sans CJK SC",
+    "Microsoft YaHei", "Heiti SC", sans-serif;
+}
+
+/* Map the raw variables into Tailwind v4's theme (CSS-first, no config). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sage-fixed: var(--sage-fixed);
+  --color-sage-on-fixed: var(--sage-on-fixed);
+  --color-terracotta: var(--terracotta);
+  --color-outline: var(--outline);
+
+  --font-headline: var(--font-headline);
+  --font-body: var(--font-body);
+
+  --radius-sm: 0.5rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    /* Gourmet Ethereal atmosphere: soft radial gradient glows behind glass.
+       Every glass surface needs something behind it (SPEC Glassmorphism note). */
+    background-image:
+      radial-gradient(at 0% 0%, rgba(214, 231, 217, 0.45) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(255, 219, 208, 0.35) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(214, 231, 217, 0.25) 0px, transparent 55%),
+      radial-gradient(at 0% 100%, rgba(255, 219, 208, 0.25) 0px, transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-headline);
+  }
+}
+
+@layer components {
+  /* Glass surface: translucent fill + backdrop blur + thin light border.
+     DESIGN.md Elevation section. */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+  }
+  .glass-bar {
+    background-color: rgba(251, 249, 244, 0.55);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
