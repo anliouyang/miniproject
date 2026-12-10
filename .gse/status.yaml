@@ -141,8 +141,8 @@ workflow_observations:
     sprint: 0
     summarized: false
 
-last_activity: "/gse:design"
-last_activity_timestamp: "2026-12-10T14:10:00Z"
+last_activity: "/gse:tests --strategy"
+last_activity_timestamp: "2026-12-10T14:18:00Z"
 
 activity_history:
   - activity: reqs
@@ -153,6 +153,10 @@ activity_history:
     completed_at: "2026-12-10T14:10:00Z"
     sprint: 1
     notes: "DES-001..003 accepted; REQ-104 raised from RVW-020 (silent store failure); preview skipped — no UI this sprint"
+  - activity: tests --strategy
+    completed_at: "2026-12-10T14:18:00Z"
+    sprint: 1
+    notes: "14 TSTs defined; unit-heavy pyramid justified by sprint scope; CI deliberately deferred to sprint 2"
 
 sessions_without_progress: 0
 task_status_snapshot: {}
