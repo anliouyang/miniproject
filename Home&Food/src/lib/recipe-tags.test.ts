@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { filterRecipes } from "./recipe-filter";
+import { recommendDinner } from "./recommendation";
+import type { Recipe } from "@/types/recipe";
+import ingredientLines from "../../backup/data/ingredient_lines.json";
 import recipes from "../../backup/data/recipes.json";
 import tags from "../../backup/data/tags.json";
 import recipeTags from "../../backup/data/recipe_tags.json";
@@ -51,14 +55,14 @@ describe("recipe tag data", () => {
     expect(dupes).toEqual([]);
   });
 
-  it("TST-036 — no recipe carries two diet tags (DEC-004 mutual exclusion)", () => {
+  it("TST-018 — no recipe carries two diet tags (DEC-004 mutual exclusion)", () => {
     const offenders = (recipes as { id: string; title_en: string }[]).filter(
       (r) => tagsOf(r.id).filter((t) => t.category === "diet").length > 1,
     );
     expect(offenders.map((r) => r.title_en)).toEqual([]);
   });
 
-  it("TST-036 — Vegetarian + Quick resolves to the card's two named recipes", () => {
+  it("TST-018 — Vegetarian + Quick resolves to the card's two named recipes", () => {
     const vegetarian = (tags as SeedTag[]).find((t) => t.label_en === "Vegetarian");
     const quick = (tags as SeedTag[]).find((t) => t.label_en === "Quick");
     const chinese = (tags as SeedTag[]).find((t) => t.label_en === "Chinese");
@@ -81,5 +85,51 @@ describe("recipe tag data", () => {
       links.some((l) => l.recipe_id === rid && l.tag_id === chinese!.id),
     );
     expect(withChinese).toEqual([]);
+  });
+
+  it("TST-018 — the real library filters and ranks through the product code (RVW-073)", () => {
+    const rows = recipes as { id: string; title_en: string }[];
+    const lines = ingredientLines as { recipe_id: string }[];
+    const real = rows.map(
+      (r) =>
+        ({
+          ...r,
+          title_it: null,
+          title_zh: null,
+          steps_en: "",
+          steps_it: null,
+          steps_zh: null,
+          created_at: "",
+          updated_at: "",
+          household_id: "h1",
+          tags: tagsOf(r.id),
+          photos: [],
+          ingredient_lines: lines.filter((l) => l.recipe_id === r.id),
+        }) as unknown as Recipe,
+    );
+    const vegetarian = (tags as SeedTag[]).find((t) => t.label_en === "Vegetarian")!;
+    const quick = (tags as SeedTag[]).find((t) => t.label_en === "Quick")!;
+    const chinese = (tags as SeedTag[]).find((t) => t.label_en === "Chinese")!;
+
+    const filtered = filterRecipes(real, new Set([vegetarian.id, quick.id]));
+    // Every returned recipe carries BOTH selected tags…
+    for (const r of filtered) {
+      const ids = r.tags.map((t) => t.id);
+      expect(ids).toContain(vegetarian.id);
+      expect(ids).toContain(quick.id);
+    }
+    // …and nothing carrying both was omitted.
+    const expected = real.filter((r) => {
+      const ids = r.tags.map((t) => t.id);
+      return ids.includes(vegetarian.id) && ids.includes(quick.id);
+    });
+    expect(filtered.map((r) => r.id).sort()).toEqual(expected.map((r) => r.id).sort());
+    // Adding a third category that none of them carries must empty the filter.
+    expect(filterRecipes(real, new Set([vegetarian.id, quick.id, chinese.id]))).toEqual([]);
+
+    // The recommendation honours the same selection on the same data.
+    const ranked = recommendDinner({ recipes: real, selected: new Set([quick.id]), pantryKeys: new Set(), lang: "en" });
+    expect(ranked.length).toBeGreaterThan(0);
+    for (const e of ranked) expect(e.recipe.tags.map((t) => t.id)).toContain(quick.id);
   });
 });

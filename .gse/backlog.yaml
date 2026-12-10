@@ -559,3 +559,72 @@ items:
       summary: null
     created: "2026-12-10T16:00:00Z"
     updated: "2026-12-10T16:00:00Z"
+  - id: TASK-017
+    title: "Upgrade the toolchain: vitest/tinypool critical, vite high, i18next moderate"
+    description: "npm audit reports 2 critical and 4 high advisories across the test and build toolchain (tinypool prototype-pollution gadget, @vitest/mocker code injection, vite dev-server file read), plus 1 moderate in i18next which is a SHIPPED dependency. None of it reaches the bundle today, but the moment CI runs an audit gate the build goes red."
+    artefact_type: config
+    sprint: null
+    priority: should
+    complexity: 3
+    traces:
+      implements: [REQ-102]
+      derives_from: [RVW-080, RVW-081, RVW-084]
+    acceptance_criteria: "npm audit --omit=dev --audit-level=moderate reports 0 for shipped dependencies; npm audit --audit-level=high reports 0; the four checks still pass after the bumps; vitest stays on a supported major."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-080"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T16:25:00Z"
+    updated: "2026-12-10T16:25:00Z"
+
+  - id: TASK-018
+    title: "Make the coverage gate real and its scope honest"
+    description: "coverage.include names only the two new modules, so '98.64% overall' measures two files while ingredients.ts (432 lines) and pick-lang.ts have no tests. npm test does not pass --coverage, so the 80% threshold never runs in the four checks."
+    artefact_type: config
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-101, REQ-102]
+      derives_from: [RVW-076]
+    acceptance_criteria: "npm run test:coverage runs the threshold and is part of the delivered checks; coverage.include covers src/lib/**/*.ts with explicit excludes; ingredients.ts has tests for canonicalUnit, toBaseMeasure, formatMeasure and guessCategoryId."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-076"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T16:25:00Z"
+    updated: "2026-12-10T16:25:00Z"

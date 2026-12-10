@@ -19,7 +19,9 @@ export default tseslint.config(
     rules: {
       // The project card forbids new `any` (REQ-102).
       "@typescript-eslint/no-explicit-any": "error",
-      // Existing code logs deliberately; not a defect.
+      // Existing code logs deliberately. Console USE is allowed; console-only FAILURE
+      // REPORTING is banned by REQ-104 — the scoped override below enforces that where
+      // it applies (RVW-083).
       "no-console": "off",
       // Unused symbols are surfaced but do not block delivery this sprint.
       "@typescript-eslint/no-unused-vars": "warn",

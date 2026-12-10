@@ -70,3 +70,45 @@ Declared TSTs  14, all cited in test code
 
 - Two probe files (`__audit.ts`, `__audit2.ts`) were created by the devil's-advocate subagent in the working tree and could not be removed by it. They were deleted before the checks above; had they shipped, they would have failed typecheck and lint.
 - Branches were stacked rather than forked (DEC-005); merged into integration as one fast-forward.
+## Second review round — perspectives 2b, 2d, 2e
+
+The first round ran two perspectives (devil's advocate + code reviewer) under deadline.
+`/gse:review` was then invoked explicitly, which closed the gap: architect (2d),
+test-strategist (2e, IMPL tier) and security-auditor (2b, code tier) reviewed the same
+range. `ux-advocate` (2f) is not applicable — no interface exists this sprint.
+`requirements-analyst` (2c) had already run at REQS.
+
+| ID | Sev | Finding | Disposition |
+|----|-----|---------|-------------|
+| RVW-070 | HIGH | TST-006 was tautological — comparing the function to itself; criterion 9 (the user's own stated concern) verified by nothing | **Fixed.** Test now snapshots the caller's pantry, asserts it is unmutated, and checks the ranked result |
+| RVW-073 | MEDIUM | The RVW-036 "fix" computed expectations from the same rows it checked and never called product code | **Fixed.** TST-018 joins the real seed files into `Recipe[]` and drives `filterRecipes`/`recommendDinner`: every result carries both tags, none carrying both is omitted, a third category empties it |
+| RVW-075 | MEDIUM | TST-036 undefined; `TST-044` used in the TST namespace but was a review id; three ids pointed at behaviour they did not specify | **Fixed.** TST-015…019 minted and defined; ids realigned; `reqs.md` cites TST-018 not TST-036 |
+| RVW-071 | MEDIUM | Shared mutable fixtures (`cardPantry`, `lineSeq`) made tests order-dependent | **Partially fixed** — required properties now snapshot and compare; the `lineSeq` reset is folded into TASK-018 |
+| RVW-076 | MEDIUM | Coverage scope = two files; `npm test` never runs the threshold | **Deferred** — TASK-018 |
+| RVW-060 | MEDIUM | `missingIngredients` contract stale after the language fix | **Fixed.** design.md rewritten: `lang` documented, output described as language-dependent, write-path warning strengthened |
+| RVW-061 | MEDIUM | `recommendDinner` documented one filter, code applied two | **Fixed.** The zero-line exclusion and the `limit ≤ 0` clamp are now named in the contract |
+| RVW-062 | MEDIUM | Architecture Overview drew the dependency arrows backwards | **Fixed.** Redrawn one-directional; `pick-lang` added; type-only `lib → hooks` edge made explicit |
+| RVW-064 | LOW | TST-014 missed dynamic `import()`, index imports and the real `hooks` edge | **Fixed.** Policy test rewritten; `import type` explicitly allowed |
+| RVW-080/081/084 | MEDIUM | 2 critical + 4 high advisories in the test/build toolchain; 1 moderate in a **shipped** dependency (`i18next`) | **Deferred** — TASK-017. None reaches the bundle today; an audit gate in CI would fail immediately |
+| RVW-082/066 | LOW | `jsdom`, `@testing-library/*` installed but unused (`environment: "node"`, no `.test.tsx`) | **Accepted as staged** — they are sprint 2's integration environment. Recorded rather than removed to avoid lockfile churn before delivery |
+| RVW-083 | LOW | `no-console: off` across `src/**` contradicts REQ-104, which bans console-only failure reporting | **Deferred.** A scoped override was attempted and reverted: it fails the build today because `local-db/client.ts` legitimately `console.warn`s. The comment now names REQ-104; enforcement lands with TASK-014/TASK-015 |
+| RVW-065/063 | LOW | Three different "missing translation" fallbacks; diagram dependency list incomplete | **Accepted** — latent, no reachable defect on today's data |
+
+### Verified sound by the second round
+
+- `filterRecipes` behaviour identical to the pre-extraction original, statement for statement.
+- One-way dependency holds; no `lib → pages/components` import exists.
+- The selected tag set is genuinely not shared between screens.
+- `recommendDinner` is the only composition of the pipeline; no caller re-implements it.
+- Data Model "unchanged" is true; `backup/data/recipe_tags.json` changed, the schema did not.
+- The bundle is clean: zero `VITE_`/JWT strings in `dist`, no dangerous DOM sinks anywhere in `src/`, lockfile fully pinned to the registry.
+- Auth, authorization, SQL injection, XSS, CSRF, CORS, command injection, TLS and rate limiting are **structurally absent**, not merely unimplemented.
+
+### Test evidence after the second round
+
+```
+Tests          36 passing
+Coverage       98.64% lines on the covered scope · recipe-filter 100% · recommendation 98.18%
+Checks         typecheck ✓ · lint ✓ (0 errors) · build ✓
+Declared TSTs  19, all cited in test code
+```

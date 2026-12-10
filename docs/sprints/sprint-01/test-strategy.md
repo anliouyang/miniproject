@@ -28,7 +28,7 @@ gse:
 ## Test Data
 
 - **Recipes, tags, pantry:** read from `Home&Food/backup/data/*.json` (53 recipes, 14 tags, 216 tag links) — the same data the app seeds from, so a test cannot pass on data the app does not have.
-- **The card's pantry fixture:** silken tofu, spring onions, doubanjiang, white rice, onion — defined once in a shared fixture, used by TST-004 and TST-008.
+- **The card's pantry fixture:** silken tofu, spring onions, doubanjiang, white rice, onion — built per test via the `pantry()` factory, never a shared mutable `Set` (RVW-071).
 - **Synthetic fixtures** where the real data is inconvenient (e.g. a deliberately untagged recipe for TST-007) are built inline and clearly named as synthetic.
 - **No network, no clock, no random values** in any test — every case is deterministic.
 - **The data tests read the real seed files** (`recipe-tags.test.ts`) rather than fixtures, so a claim about the library cannot pass on data the app does not ship. Added after RVW-030: REQ-004 had been marked verified while no test read the data.
@@ -94,8 +94,9 @@ gse:
 ### TST-010 — With the card's pantry, Mapo tofu (1 missing) ranks ahead of ratatouille (3 missing)
 
 - **Validates:** REQ-002 (criterion 1), REQ-004
-- **Component:** `lib/recommendation` → `recommendDinner` against real seed data
+- **Component:** `lib/recommendation` → `recommendDinner` on a **synthetic fixture that encodes the card's numbers**
 - **Level:** unit
+- **Note:** the Mapo tofu fixture matches the real seed row; the ratatouille fixture is synthetic. TST-018 is the test that reads the real files (RVW-074).
 
 ### TST-011 — Every recipe carries a tag in all four categories
 
@@ -108,6 +109,37 @@ gse:
 - **Validates:** REQ-004 (criterion 4)
 - **Component:** `backup/data/tags.json` + `recipe_tags.json`
 - **Level:** unit (data integrity)
+
+### TST-015 — Missing ingredient names are reported in the active language
+
+- **Validates:** REQ-002 (display), DES-003
+- **Component:** `lib/recommendation` → `missingIngredients`
+- **Level:** unit
+
+### TST-016 — A recipe with no ingredient lines is never recommended
+
+- **Validates:** REQ-002 (ranking boundary)
+- **Component:** `lib/recommendation` → `recommendDinner`
+- **Level:** unit
+
+### TST-017 — Two synonyms of one ingredient count once
+
+- **Validates:** REQ-002 (criterion 5)
+- **Component:** `lib/recommendation` → `missingIngredients`
+- **Level:** unit
+
+### TST-018 — The real library filters and ranks through the product code
+
+- **Validates:** REQ-004 (criteria 2, 3)
+- **Component:** `recipe-tags.test.ts` — joins the real seed files into `Recipe[]` and calls `filterRecipes` / `recommendDinner`
+- **Level:** unit (data + product code)
+- **Note:** every returned recipe carries both selected tags, nothing carrying both is omitted, and adding a third category empties the result. Replaces the earlier data-only check that could not detect an omission (RVW-073).
+
+### TST-019 — `pantryKey` canonical identity
+
+- **Validates:** REQ-002 (criterion 5) — the matcher every missing count rests on
+- **Component:** `lib/ingredients` → `pantryKey`
+- **Level:** unit
 
 ### TST-013 — The extracted filter matches the original behaviour
 

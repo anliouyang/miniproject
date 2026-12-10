@@ -156,9 +156,16 @@ describe("recommendDinner — freshness and isolation", () => {
     expect(after[0].missingCount).toBe(0);
   });
 
-  it("TST-006 — is deterministic: identical input yields identical output (criterion 9)", () => {
-    const inp = input({ recipes: [ratatouille, mapoTofu], pantryKeys: cardPantry });
-    expect(recommendDinner(inp)).toEqual(recommendDinner(inp));
+  it("TST-006 — leaves the caller's pantry untouched (criterion 9)", () => {
+    // RVW-070: calling the function twice and comparing was tautological — a cache
+    // would pass it. The real property is that the INPUT is not mutated and the
+    // result depends only on it.
+    const pantrySet = pantry("silken tofu", "spring onions", "doubanjiang", "white rice", "onion");
+    const before = [...pantrySet].sort();
+    const out = recommendDinner(input({ recipes: [ratatouille, mapoTofu], pantryKeys: pantrySet }));
+    expect([...pantrySet].sort()).toEqual(before);
+    expect(out.map((e) => e.recipe.id)).toEqual(["mapo", "rat"]);
+    expect(out[0].missingCount).toBe(1);
   });
 
   it("TST-004 — accepts no shopping-list input at all (criterion 7)", () => {
@@ -169,18 +176,18 @@ describe("recommendDinner — freshness and isolation", () => {
     >();
   });
 
-  it("TST-001 — counts two synonyms of one ingredient once, not twice (RVW-040)", () => {
+  it("TST-017 — counts two synonyms of one ingredient once, not twice (RVW-040)", () => {
     const r = recipe("syn", "Synonym Dish", [ing("Scallions"), ing("Spring onions")]);
     expect(missingIngredients(r, new Set())).toHaveLength(1);
   });
 
-  it("TST-044 — never recommends a recipe that has no ingredient lines (RVW-044)", () => {
+  it("TST-016 — never recommends a recipe that has no ingredient lines (RVW-044)", () => {
     const empty = recipe("empty", "Empty Recipe", []);
     const out = recommendDinner(input({ recipes: [empty, mapoTofu], pantryKeys: new Set() }));
     expect(out.map((e) => e.recipe.id)).not.toContain("empty");
   });
 
-  it("TST-003 — reports missing ingredient names in the active language (RVW-041)", () => {
+  it("TST-015 — reports missing ingredient names in the active language (RVW-041)", () => {
     const r = recipe("it", "Dish", [ing("Sichuan pepper", "Pepe del Sichuan")]);
     expect(missingIngredients(r, new Set(), "it")).toEqual(["Pepe del Sichuan"]);
   });

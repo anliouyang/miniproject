@@ -96,7 +96,7 @@ gse:
 - **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
-- **Verified in:** sprint 1 (TASK-009 data), asserted against the real seed files by TST-011, TST-012 and TST-036 in `recipe-tags.test.ts`
+- **Verified in:** sprint 1 (TASK-009 data), asserted against the real seed files by TST-011 and TST-012 (data integrity) and TST-018 (criteria 2–3, through `filterRecipes`/`recommendDinner`) in `recipe-tags.test.ts`
 - **Type:** functional
 - **Actor:** the household cook
 - **Capability:** filter the whole library, not just a prepared subset, because every recipe carries a tag in every category
