@@ -173,7 +173,8 @@ export async function regenerateShoppingList(): Promise<void> {
   for (const e of existing ?? []) {
     const k = ingredientKey(e.name_en, e.unit);
     const group = existingByKey.get(k);
-    group ? group.push(e) : existingByKey.set(k, [e]);
+    if (group) group.push(e);
+    else existingByKey.set(k, [e]);
   }
 
   // 4. Diff → insert new, refresh changed totals, drop what's no longer needed.

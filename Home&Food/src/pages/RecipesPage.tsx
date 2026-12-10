@@ -98,7 +98,8 @@ export function RecipesPage() {
   const toggle = (tagId: string) =>
     setSelected((prev) => {
       const next = new Set(prev);
-      next.has(tagId) ? next.delete(tagId) : next.add(tagId);
+      if (next.has(tagId)) next.delete(tagId);
+      else next.add(tagId);
       return next;
     });
 

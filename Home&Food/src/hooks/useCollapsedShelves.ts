@@ -25,7 +25,8 @@ export function useCollapsedShelves(storageKey: string) {
     (id: string) => {
       setCollapsed((prev) => {
         const next = new Set(prev);
-        next.has(id) ? next.delete(id) : next.add(id);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
         if (typeof localStorage !== "undefined") {
           localStorage.setItem(key, JSON.stringify([...next]));
         }

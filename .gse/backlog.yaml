@@ -150,7 +150,7 @@ items:
       implements: [REQ-101, REQ-102]
       derives_from: [INT-001, GAP-05]
     acceptance_criteria: "npm test runs vitest; npm run lint runs ESLint; both exit 0 on a clean tree; typecheck and build still pass; no new 'any' introduced by the config change."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -158,19 +158,19 @@ items:
     origin_ref: "GAP-05"
     git:
       branch: gse/sprint-01/chore/test-lint-baseline
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     test_evidence:
-      status: absent
+      status: pass
       campaign_ref: null
-      timestamp: null
-      pass_rate: null
+      timestamp: "2026-12-10T15:02:00Z"
+      pass_rate: 100
       code_coverage: null
-      summary: null
+      summary: "typecheck, test (4 passed), lint (0 errors), build — all green locally"
     created: "2026-12-10T11:09:17Z"
     updated: "2026-12-10T11:09:17Z"
 

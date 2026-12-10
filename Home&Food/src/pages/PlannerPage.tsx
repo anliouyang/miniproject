@@ -56,7 +56,8 @@ export function PlannerPage() {
   const togglePast = (dateISO: string) =>
     setExpandedPast((prev) => {
       const next = new Set(prev);
-      next.has(dateISO) ? next.delete(dateISO) : next.add(dateISO);
+      if (next.has(dateISO)) next.delete(dateISO);
+      else next.add(dateISO);
       return next;
     });
 

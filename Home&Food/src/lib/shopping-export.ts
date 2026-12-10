@@ -48,7 +48,8 @@ export async function buildShoppingListText({
   const byCategory = new Map<string | null, ShoppingItem[]>();
   for (const item of items) {
     const group = byCategory.get(item.category_id);
-    group ? group.push(item) : byCategory.set(item.category_id, [item]);
+    if (group) group.push(item);
+    else byCategory.set(item.category_id, [item]);
   }
 
   // Shelves in the order they appear on the page, Unfiled last.
