@@ -174,3 +174,30 @@
   - impacts: [TASK-003, TASK-004, TASK-006, TASK-008, TASK-014, TASK-019, TASK-007]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-009 — The shopping list is keyed by the ingredient's canonical name
+
+- **Sprint:** 2
+- **Type:** data-model
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** `shopping_list_items` gains a unique key on `pantryKey(name_en)`; adding a recipe's missing ingredients upserts one row per ingredient globally, mirroring the pantry's `idx_pantry_items_name_lower`.
+- **Context:** REQ-003 requires "adding the same recipe again does not duplicate rows". The table had no uniqueness index, so the guarantee could not rest on a constraint. `decisions.always_gate` includes `data-model`.
+- **Options considered:** (A) one row per ingredient, globally (unique canonical key); (B) one row per recipe + ingredient; (C) check-before-insert with no index.
+- **Chosen:** Option A.
+- **Excluded alternative:** Option B would list the same ingredient once per recipe that needs it — no buying benefit, and rows multiply as recipes accumulate. Option C leaves the guarantee to application discipline, so a rapid double-press can still duplicate.
+- **Rationale:** the shopping list is a buy-list — an ingredient is bought once. Global canonical-key identity mirrors the pantry, keeps one dedupe semantics, and makes idempotence a property of the write rather than of a read-then-write check.
+- **Consequence horizon:**
+  - **Now:** TASK-004 upserts on the canonical key; the idempotence tests become constraint-backed.
+  - **3 months:** later recipes needing an already-listed ingredient add nothing; the list stays a true buy-list.
+  - **1 year:** the schema carries the invariant; no per-call policing.
+- **Reversibility:** Medium cost — a key change touches the store's migration, but the write path is small.
+- **Review trigger:** if the list ever needs per-recipe provenance (which recipe asked for an ingredient), revisit.
+- **Traces:**
+  - derives_from: [REQ-003]
+  - impacts: [DES-005, TASK-004]
+- **Refined by:** RVW-085 (design security pass) — the identity is stored as `shopping_list_items.item_key` with a unique index and a backfill migration; the auto-regeneration path is moved onto the same key.
+- **Status:** accepted
+- **Decided by:** user

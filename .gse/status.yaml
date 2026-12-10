@@ -284,8 +284,15 @@ workflow_observations:
   closed_at: "2026-12-10T14:17:37Z"
   timestamp: "2026-12-10T14:17:37Z"
   note: Produce closure (TASK-019) — coach axes folded; the sprint_promotion advice already flagged the app-directory gap this task closes.
-last_activity: "/gse:produce"
-last_activity_timestamp: "2026-12-10T14:17:37Z"
+- axis: workflow_health
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:design
+  closed_at: "2026-12-10T14:34:40Z"
+  timestamp: "2026-12-10T14:34:40Z"
+  note: Design closure — coach axes folded; the design security pass already produced the actionable findings (RVW-085 MEDIUM resolved, LOW recorded).
+last_activity: "/gse:design"
+last_activity_timestamp: "2026-12-10T14:34:40Z"
 
 activity_history:
   - activity: tests --strategy
@@ -300,6 +307,10 @@ activity_history:
     completed_at: "2026-12-10T14:17:37Z"
     sprint: 2
     notes: "TASK-019 produced → review: the four checks now run from Home&Food/ (quoted for the & in the path); project.app_dir recorded; TCP-001 (36 tests pass). Cycle-2 progress 1/6."
+  - activity: design
+    completed_at: "2026-12-10T14:34:40Z"
+    sprint: 2
+    notes: "DES-004/005/006; DEC-009 (shopping-list canonical key). Security pass: RVW-085 (MEDIUM) resolved with a stored item_key + unique index + backfill migration; RVW-086..088 LOW recorded. Design approved."
 
 sessions_without_progress: 1
 task_status_snapshot:

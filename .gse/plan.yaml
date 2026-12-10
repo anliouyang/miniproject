@@ -57,9 +57,12 @@ workflow:
       notes: "Carried requirements confirmed for sprint 2; REQ-006/102/103 verification notes updated for the DEC-006/007/008 scope changes; no new REQs; approved."
     - activity: tests
       completed_at: "2026-12-10T14:11:04Z"
-      notes: "Strategy updated: 16 new TSTs (TST-020..035) at integration/E2E/policy. Ran ahead of reqs/design/preview at the user's request."
+      notes: "Strategy updated: 16 new TSTs (TST-045..060) at integration/E2E/policy. Ran ahead of reqs/design/preview at the user's request."
+    - activity: design
+      completed_at: "2026-12-10T14:34:40Z"
+      notes: "DES-004/005/006; DEC-009 (shopping-list canonical key, Gate); the security pass resolved RVW-085 (MEDIUM) with a stored item_key + unique index + backfill migration; RVW-086..088 recorded LOW."
   active: produce
-  pending: [design, review, deliver]
+  pending: [review, deliver]
   skipped:
     - activity: preview
       reason: "User chose to proceed without a preview at the first TASK of sprint 2 (TASK-019 is a config fix with no UI). DESIGN is still owed before TASK-004."
