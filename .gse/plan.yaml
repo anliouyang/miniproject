@@ -1,0 +1,69 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+
+version: 1
+id: PLN-001
+sprint: 1
+mode: full
+status: active
+goal: "Prove the engine before the screen: complete the tag data, stand up a test and lint baseline, lift the tag filter out of the page it is trapped in with tests before and after, and verify the ranking logic against the card's own examples."
+
+tasks:
+  - id: TASK-009
+    order: 1
+    complexity: 3
+    branch: gse/sprint-01/chore/tag-recipe-library
+  - id: TASK-005
+    order: 2
+    complexity: 2
+    branch: gse/sprint-01/chore/test-lint-baseline
+  - id: TASK-001
+    order: 3
+    complexity: 2
+    branch: gse/sprint-01/feat/extract-filter-recipes
+  - id: TASK-002
+    order: 4
+    complexity: 3
+    branch: gse/sprint-01/feat/ranking-pure-functions
+
+budget:
+  total: 10
+  consumed: 0
+  remaining: 10
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-10T11:05:00Z"
+      notes: "Internal inventory — 261 files, no tests/lint/CI/Dockerfile, dead Supabase module, duplicated photo set, predecessor docs in Home&Food/system/"
+    - activity: assess
+      completed_at: "2026-12-10T11:12:00Z"
+      notes: "G1 covered, G2 uncovered, G3 and G4 partial; 10 pool tasks, 22 points"
+    - activity: plan
+      completed_at: "2026-12-10T11:35:00Z"
+      notes: "Strategic planning — sprint 1 at 10/10 points; OQ-001 resolved (bulk tagging, DEC-003); main fast-forwarded to include the app before branching"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-10T11:35:00Z"
+  scope_changes:
+    - timestamp: "2026-12-10T11:30:00Z"
+      trigger: plan-open-question
+      description: "OQ-001 resolved in favour of bulk tagging all 53 recipes (125 tag assignments), overriding the frozen card's demo-only rule. TASK-009 raised 1 → 3 points; CI and Docker deferred to sprint 2."
+      budget_impact: "+2 pts"
+  alerts:
+    - budget_pressure
+
+risks:
+  - description: "Sprint 2 inherits 12 points of work against a 10-point budget (recommendation UI, shopping-list action, regression test, CI, Docker, nav cleanup). It is over budget before it starts."
+    likelihood: high
+    mitigation: "Cut at /gse:plan --strategic for sprint 2: prioritise the « Dinner tonight » UI and CI; defer the nav cleanup and fold the regression test into the refactor if needed."
+  - description: "Sprint 1 delivers no visible screen. The demo depends on sprint 2 landing the recommendation UI on top of today's logic."
+    likelihood: medium
+    mitigation: "Keep TASK-002's acceptance criteria anchored to the card's own examples so sprint 2 has a verified engine to render."
+
+created: "2026-12-10T11:35:00Z"
+updated: "2026-12-10T11:35:00Z"

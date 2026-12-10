@@ -2,7 +2,7 @@
 # Auto-maintained by the GSE-One agent. Do not edit manually.
 
 gse_version: "0.93.7"
-current_sprint: 0
+current_sprint: 1
 current_phase: LC01
 
 session_paused: false
@@ -77,6 +77,15 @@ workflow_observations:
     timestamp: "2026-12-10T11:12:00Z"
     sprint: 0
     summarized: false
+  - axis: workflow_health
+    moment: activity_close:/gse:plan
+    decision: skip
+    severity: none
+    observation: "Sprint 1 planned at exactly 10/10 points. The sprint-2 over-budget risk (12/10 before it starts) is already carried in plan.yaml.risks and was surfaced to the user during planning, so no duplicate advice is emitted."
+    evidence: "plan.yaml budget 10/10; plan.yaml risks[0]; backlog sprint-2 pool = 12 points"
+    timestamp: "2026-12-10T11:35:00Z"
+    sprint: 1
+    summarized: false
   - axis: profile_calibration
     moment: recovery_check_end
     decision: skip
@@ -123,22 +132,10 @@ workflow_observations:
     sprint: 0
     summarized: false
 
-last_activity: "/gse:assess"
-last_activity_timestamp: "2026-12-10T11:12:00Z"
+last_activity: "/gse:plan --strategic"
+last_activity_timestamp: "2026-12-10T11:35:00Z"
 
-activity_history:
-  - activity: "go (adopt)"
-    completed_at: "2026-12-10T10:53:17Z"
-    sprint: 0
-    notes: "Adopted KitchenMate: app committed as sprint 0 baseline (252dc68), project card v8 registered as INT-001, Full mode confirmed, branch-only git strategy"
-  - activity: "collect"
-    completed_at: "2026-12-10T11:05:00Z"
-    sprint: 0
-    notes: "Internal inventory: 261 files, 74 source files / 9,558 lines, 11 direct deps (16 outdated, 7 advisories), no tests/lint/CI/Dockerfile; found dead supabase module, stray .save copy, duplicated photo set, predecessor docs in Home&Food/system/"
-  - activity: "assess"
-    completed_at: "2026-12-10T11:12:00Z"
-    sprint: 0
-    notes: "Gap analysis against the card's four requirements: G1 covered, G2 uncovered, G3 partial, G4 partial; 10 candidate tasks created in the pool totalling 20 points"
+activity_history: []
 
 sessions_without_progress: 0
 task_status_snapshot: {}
