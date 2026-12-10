@@ -30,14 +30,18 @@ storage directly.
 Sprint 1 adds two pure modules under `src/lib` and changes nothing else:
 
 ```
-  pages/RecipesPage ─┐
-                     ├─→ lib/recipe-filter      (extracted, unchanged behaviour)
-  pages/PlannerPage ─┘         │
-                               ▼
-                     lib/recommendation        (new: missing count + ranking)
-                               │
-                               ▼
-                     lib/ingredients           (existing: pantryKey / canonicalName)
+  pages/RecipesPage ──────────────→ lib/recipe-filter ─→ types (type-only)
+                                          ▲
+                                          │
+  pages/PlannerPage (sprint 2) ──→ lib/recommendation ──┬→ lib/recipe-filter
+                                          │             ├→ lib/ingredients
+                                          │             └→ lib/pick-lang
+                                          ▼
+                                   lib/ingredients ─→ @/hooks (TYPE-ONLY)
+
+  Arrows point from consumer to dependency. Nothing under lib/ imports a page
+  or a component; the only upward edges are `import type` declarations, which
+  are erased at build time (RVW-063).
 ```
 
 Direction of dependency is one-way and downward: pages depend on `lib`, `lib`
@@ -155,7 +159,12 @@ No cycles. `lib/recipe-filter` imports only types. `lib/recommendation` imports
   - `RecommendInput = { recipes: Recipe[]; selected: Set<string>; pantryKeys: Set<string>; lang: Lang; limit?: number }`
   - `Recommendation = { recipe: Recipe; missing: string[]; missingCount: number }`
   - Output: filtered, ranked, capped. `limit` defaults to 10 and applies **only
-    when more than `limit` entries match** (REQ-002 criterion 4).
+    when more than `limit` entries match** (REQ-002 criterion 4). A `limit` ≤ 0
+    falls back to the default rather than returning a silently truncated list (RVW-047).
+  - **Second exclusion, beyond the tag filter:** recipes with **no ingredient lines**
+    are dropped. A recipe with nothing to cook is not a 0-missing winner, and ranking
+    it first would recommend the uncookable (RVW-044). This is an exclusion, so it is
+    named here rather than left implicit (RVW-061).
   - Ordering: `missingCount` ascending → displayed name ascending → `name_en` → id.
   - Errors: none — total function, no throws; malformed ingredient lines are skipped
   - Side effects: none. **Never reads the shopping list** (REQ-002 criterion 7).
@@ -165,13 +174,17 @@ No cycles. `lib/recipe-filter` imports only types. `lib/recommendation` imports
 - **Provider:** `lib/recommendation`
 - **Consumer:** `recommendDinner`, focused unit tests
 - **Contract:**
-  - `missingIngredients(recipe: Recipe, pantryKeys: Set<string>): string[]`
-  - Output: the display names of ingredients whose `pantryKey` is absent from `pantryKeys`
+  - `missingIngredients(recipe: Recipe, pantryKeys: Set<string>, lang?: Lang): string[]`
+  - Output: the display names **in `lang`** of ingredients whose `pantryKey` is absent
+    from `pantryKeys`. Omitting `lang` yields English — `recommendDinner` always passes
+    it, so the default exists only for focused unit tests (RVW-041, RVW-060).
   - Matching: `pantryKey` on both sides, so plurals and synonyms fold (REQ-002 criterion 5)
-  - **`missing` carries DISPLAY text, never keys.** It exists to be rendered. Any write
-    path (sprint 2, REQ-003) must re-derive its own `pantryKey` from the ingredient
-    line rather than persisting these strings — otherwise the shopping list's dedupe
-    compares display text and re-opens the plural/synonym drift `pantryKey` closes.
+  - **`missing` carries DISPLAY text, never keys — and that text is language-dependent.**
+    It exists to be rendered. Any write path (sprint 2, REQ-003) must persist
+    `pantryKey(name_en)`, never these strings: persisting them would make a shopping
+    row's visible text depend on the language the user happened to be viewing, and the
+    list's dedupe would compare display text, re-opening the plural/synonym drift
+    `pantryKey` closes (RVW-060).
   - Errors: none; an empty or missing ingredient name contributes nothing
 
 ## Data Model
