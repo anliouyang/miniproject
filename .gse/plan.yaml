@@ -5,7 +5,7 @@ version: 1
 id: PLN-001
 sprint: 1
 mode: full
-status: active
+status: completed
 goal: "Prove the engine before the screen: complete the tag data, stand up a test and lint baseline, lift the tag filter out of the page it is trapped in with tests before and after, and verify the ranking logic against the card's own examples."
 
 tasks:
@@ -46,6 +46,9 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-10T12:20:00Z"
       notes: "9 REQs approved (6 functional, 3 non-functional); OQ-002 resolved (alphabetical tie-break); requirements-analyst pass applied 13 corrections, incl. splitting REQ-102's CI target and de-pinning REQ-002 criterion 2"
+    - activity: deliver
+      completed_at: "2026-12-10T16:40:00Z"
+      notes: "Merged to main, tagged v0.1.0, branches cleaned"
     - activity: fix
       completed_at: "2026-12-10T16:00:00Z"
       notes: "Review findings applied: canonical-key dedupe, data-integrity test, policy test, lang threading, locale-free tie-break. Deferred RVW-042/043 to TASK-015/016."
@@ -61,8 +64,8 @@ workflow:
     - activity: design
       completed_at: "2026-12-10T14:10:00Z"
       notes: "DES-001 filter extraction, DES-002 composed recommendDinner, DES-003 display-name tie-break; security pass raised REQ-104 (RVW-020) and hardened TASK-008"
-  active: deliver
-  pending: [deliver]
+  active: null
+  pending: []
   skipped:
     - activity: preview
       reason: "Sprint 1 delivers no user interface — the visible « Dinner tonight » screen is TASK-003 in sprint 2. Nothing to mock up."
