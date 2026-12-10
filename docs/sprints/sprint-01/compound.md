@@ -65,7 +65,9 @@ gse:
 
 ## Axe 2: Methodology Capitalization
 
-**8 observations, 6 themes.** Routes and dispositions are the Gate below.
+**8 observations, 6 themes. Route chosen: local export only** — written to
+`docs/sprints/sprint-01/methodology-feedback.md`. No tickets proposed, nothing
+submitted upstream. The user declined public submission.
 
 | # | Severity | Theme | Observation |
 |---|---|---|---|
