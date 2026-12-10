@@ -226,5 +226,12 @@
     "choose": "Ripristina da un file…",
     "replace": "Sostituisci tutto",
     "replaceWarning": "Questo sostituisce tutto ciò che è in questo browser con il contenuto del file. Quello che c'è ora non viene conservato — salva prima una copia se ti serve."
+  },
+  "dinner": {
+    "title": "Cena stasera",
+    "subtitle": "Dalla tua dispensa",
+    "empty": "Nessuna ricetta corrisponde a questi filtri — togli un filtro per vedere i suggerimenti.",
+    "canCookNow": "Puoi cucinarlo ora",
+    "missing": "{{n}} mancanti: {{items}}"
   }
 }

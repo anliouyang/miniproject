@@ -226,5 +226,12 @@
     "choose": "Restore from a file…",
     "replace": "Replace everything",
     "replaceWarning": "This replaces everything in this browser with the contents of the file. What is here now is not kept — save a copy first if you want one."
+  },
+  "dinner": {
+    "title": "Dinner tonight",
+    "subtitle": "From your pantry",
+    "empty": "No recipe matches these filters — remove one to see suggestions.",
+    "canCookNow": "Can cook now",
+    "missing": "{{n}} missing: {{items}}"
   }
 }

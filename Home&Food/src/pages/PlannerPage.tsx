@@ -17,6 +17,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { cn } from "@/lib/utils";
 import { SlotEditor } from "@/components/planner/SlotEditor";
 import { CookedDialog } from "@/components/planner/CookedDialog";
+import { DinnerTonight } from "@/components/planner/DinnerTonight";
 import {
   usePlanner,
   usePlannerMutations,
@@ -262,6 +263,8 @@ export function PlannerPage() {
           </Button>
         </div>
       </header>
+
+      <DinnerTonight />
 
       <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         {orderedDays.map((day) => {
