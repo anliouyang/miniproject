@@ -10,7 +10,7 @@ items:
       implements: [REQ-002]
       derives_from: [INT-001, GAP-01]
     acceptance_criteria: "filterRecipes is exported from src/lib; RecipesPage imports it instead of defining it; identical behaviour on the card's filter examples (Vegetarian + Quick → 2 recipes; + Chinese → 0); a test existed and passed before the move and still passes after, with the same assertions unedited."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -18,19 +18,19 @@ items:
     origin_ref: "GAP-01"
     git:
       branch: gse/sprint-01/feat/extract-filter-recipes
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     test_evidence:
-      status: absent
+      status: pass
       campaign_ref: null
       timestamp: null
       pass_rate: null
       code_coverage: null
-      summary: null
+      summary: "TST-013 written before extraction (failed: module not found), green after; 11 tests pass; typecheck, lint, build green"
     created: "2026-12-10T11:09:17Z"
     updated: "2026-12-10T11:09:17Z"
 

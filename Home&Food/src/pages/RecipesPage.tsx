@@ -13,28 +13,9 @@ import { useRecipes } from "@/hooks/useRecipes";
 import { useCurrentLang } from "@/hooks/useAutoTranslate";
 import { useNav } from "@/lib/nav";
 import { recipeMatchesSearch } from "@/lib/recipe-search";
+import { filterRecipes } from "@/lib/recipe-filter";
 import { pickField, type Lang } from "@/lib/pick-lang";
-import type { Recipe, TagCategory } from "@/types/recipe";
-
-function filterRecipes(recipes: Recipe[], selected: Set<string>): Recipe[] {
-  if (selected.size === 0) return recipes;
-  const selectedByCat = new Map<TagCategory, Set<string>>();
-  for (const r of recipes) {
-    for (const tag of r.tags) {
-      if (!selected.has(tag.id)) continue;
-      const cat = tag.category as TagCategory;
-      if (!selectedByCat.has(cat)) selectedByCat.set(cat, new Set());
-      selectedByCat.get(cat)!.add(tag.id);
-    }
-  }
-  return recipes.filter((r) => {
-    const ids = new Set(r.tags.map((t) => t.id));
-    for (const catIds of selectedByCat.values()) {
-      if (![...catIds].some((id) => ids.has(id))) return false;
-    }
-    return true;
-  });
-}
+import type { Recipe } from "@/types/recipe";
 
 /** `oldest` is the order the library has always used, so it stays the default. */
 type Sort = "oldest" | "newest" | "name";
