@@ -3,7 +3,7 @@
 
 gse_version: "0.93.7"
 current_sprint: 3
-current_phase: LC02
+current_phase: LC03
 
 session_paused: false
 pause_checkpoint: ""
@@ -406,9 +406,25 @@ workflow_observations:
   closed_at: "2026-12-11T13:32:00Z"
   timestamp: "2026-12-11T13:32:00Z"
   note: "The fix-scope Gate was answered by choosing a scoped option (CRITICAL/HIGH + cheap MEDIUMs) — an informed narrowing rather than a blanket acceptance. No pushback to record."
+- axis: sprint_velocity
+  sprint: 3
+  decision: advise
+  severity: medium
+  moment: activity_closure:/gse:deliver
+  closed_at: "2026-12-11T13:50:00Z"
+  timestamp: "2026-12-11T13:50:00Z"
+  note: "11/11 points delivered — the third consecutive cycle ending at exactly 100% of its budget. DEC-011 planned ~10 with a reserve; the reserve was not needed, but the 'scope fills the cap' pattern recurred. The rework (a 30-finding fix pass) was again unplanned and un-budgeted, exactly as the sprint-promotion advisor predicted. Decide the reserve convention explicitly at the next planning Gate."
+- axis: sustainability
+  sprint: 3
+  decision: advise
+  severity: medium
+  moment: activity_closure:/gse:deliver
+  closed_at: "2026-12-11T13:50:00Z"
+  timestamp: "2026-12-11T13:50:00Z"
+  note: "Cycle 3 ran in a single very long sitting, and — as the sprint-promotion advisor warned — build and check/fix were back-to-back, with the two CRITICAL findings surfacing only in the review tail. The recommendation to split build from review/fix was NOT followed. Make it a Gate at the next sprint's PLAN, not an advisory."
 
-last_activity: "/gse:fix"
-last_activity_timestamp: "2026-12-11T13:32:00Z"
+last_activity: "/gse:deliver"
+last_activity_timestamp: "2026-12-11T13:50:00Z"
 
 activity_history: []   # sprint-3 history starts fresh; sprint-2 history archived in plan-summary.md
 
