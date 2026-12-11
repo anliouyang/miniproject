@@ -248,6 +248,7 @@ items:
   traces:
     implements:
     - REQ-002
+    - REQ-005
     derives_from:
     - RVW-043
     - RVW-048

@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 import { createElement, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import "@/lib/i18n";
 import { NavProvider } from "@/lib/nav";
@@ -48,5 +48,27 @@ describe("recipes screen — no filter (TASK-006; REQ-005 criterion 3)", () => {
 
     // A named recipe is present too, not merely the right count.
     expect(screen.getAllByText("Mapo Tofu").length).toBeGreaterThan(0);
+  });
+
+  it("TST-056 — a filter that matches nothing lists none, with the explicit empty state (REQ-005 criterion 3, extended in sprint 3; RVW-200)", async () => {
+    const { container } = renderRecipes();
+    await waitFor(() =>
+      expect(
+        screen.getAllByRole("button", { name: "View recipe" }),
+      ).toHaveLength(seedRecipes.length),
+    );
+
+    // Nothing matches this — the screen must list none, not the whole library.
+    fireEvent.change(screen.getAllByRole("textbox")[0], {
+      target: { value: "zzzz no such recipe zzzz" },
+    });
+
+    await waitFor(() =>
+      // `queryAllByRole`, not `getAllByRole`: the latter throws on zero, which is
+      // exactly the result this asserts.
+      expect(screen.queryAllByRole("button", { name: "View recipe" })).toHaveLength(0),
+    );
+    // …and the empty state is a live region, so a screen reader is told (RVW-136/186).
+    expect(container.querySelector('[role="status"]')).not.toBeNull();
   });
 });

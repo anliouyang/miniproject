@@ -130,7 +130,7 @@ gse:
   1. Given the planner holds a week of slots, when the recommendation code lands, then the same slots and the same recipes are shown.
   2. Given the shopping list holds rows, some checked, when the recommendation code lands, then the same rows and check states remain.
   3. Given the recipes screen with no filter selected, when it renders, then it lists every recipe in the library; given a filter that no recipe matches, then it lists none (amended in sprint 3 — the filter correction changes the filtered view, TASK-016).
-- **Traces:** derives_from (TASK-006) | tested_by (TST-054, TST-055, TST-056) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006, TASK-016) | tested_by (TST-054, TST-055, TST-056) | supersedes (—) | superseded_by (—)
 
 ### REQ-006 — Restaurants is not reachable from navigation
 
