@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
-import { guessCategoryId, pantryKey } from "@/lib/ingredients";
-import { missingIngredients } from "@/lib/recommendation";
+import { guessCategoryId } from "@/lib/ingredients";
+import { missingIngredientKeys } from "@/lib/recommendation";
 import type { Lang } from "@/lib/pick-lang";
 import type { Recipe } from "@/types/recipe";
 import type { TablesInsert } from "@/types/database";
@@ -17,6 +17,12 @@ import type { TablesInsert } from "@/types/database";
  * the payload. The visible text stays derived from `name_en` + the active
  * language; a display string is never persisted as identity.
  *
+ * The keys come straight from `missingIngredientKeys`, never re-derived by
+ * matching display text back to a line (RVW-091): two ingredients that render
+ * identically in the active language are still two distinct keys and two rows.
+ * `lang` remains part of the contract for the row's rendered text but is not an
+ * input to identity.
+ *
  * The rows are `manual`: the list the user is shopping from is not the plan, so
  * the auto-regeneration must not later sweep them away. Nothing here touches the
  * pantry or the ranking (REQ-002 criterion 9).
@@ -27,26 +33,16 @@ export type AddResult = {
   keys: string[];
 };
 
-/** The name a cook reads for a line, per language — mirrors `missingIngredients`. */
-function displayName(
-  line: { name_en: string; name_it: string | null; name_zh: string | null },
-  lang: Lang,
-): string {
-  if (lang === "it") return line.name_it || line.name_en;
-  if (lang === "zh") return line.name_zh || line.name_en;
-  return line.name_en;
-}
-
 export async function addMissingToShoppingList(input: {
   recipe: Recipe;
   pantryKeys: Set<string>;
   lang: Lang;
 }): Promise<AddResult> {
-  const { recipe, pantryKeys, lang } = input;
+  const { recipe, pantryKeys } = input;
 
-  // Display text in the active language — used only to find the line, never
-  // persisted. The key below is the identity.
-  const missing = missingIngredients(recipe, pantryKeys, lang);
+  // One canonical key per missing ingredient, computed by the engine — the
+  // upsert is built from these keys directly (RVW-091).
+  const missing = missingIngredientKeys(recipe, pantryKeys);
   if (!missing.length) return { keys: [] };
 
   const { data: categories, error: catErr } = await db
@@ -56,22 +52,14 @@ export async function addMissingToShoppingList(input: {
   if (catErr) throw catErr;
 
   const byKey = new Map<string, TablesInsert<"shopping_list_items">>();
-  for (const shown of missing) {
-    const line = recipe.ingredient_lines.find(
-      (l) => displayName(l, lang) === shown,
-    );
-    if (!line) continue;
-    const name_en = (line.name_en ?? "").trim();
-    if (!name_en) continue;
-    const key = pantryKey(name_en);
-    if (byKey.has(key)) continue;
-    byKey.set(key, {
+  for (const entry of missing) {
+    byKey.set(entry.key, {
       source: "manual",
-      item_key: key,
-      name_en,
-      name_it: line.name_it,
-      name_zh: line.name_zh,
-      category_id: guessCategoryId(name_en, categories ?? []),
+      item_key: entry.key,
+      name_en: entry.name_en,
+      name_it: entry.name_it,
+      name_zh: entry.name_zh,
+      category_id: guessCategoryId(entry.name_en, categories ?? []),
     });
   }
 

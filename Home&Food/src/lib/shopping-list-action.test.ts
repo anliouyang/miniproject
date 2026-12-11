@@ -56,6 +56,36 @@ function mapoTofu(): Recipe {
   } as unknown as Recipe;
 }
 
+/** A minimal synthetic recipe carrying the given ingredient lines. */
+function recipeWith(
+  lines: { name_en: string; name_it?: string | null; name_zh?: string | null }[],
+): Recipe {
+  return {
+    id: "r-synth",
+    title_en: "Synthetic",
+    title_it: null,
+    title_zh: null,
+    steps_en: "",
+    steps_it: null,
+    steps_zh: null,
+    created_at: "",
+    updated_at: "",
+    household_id: "h1",
+    tags: [],
+    photos: [],
+    ingredient_lines: lines.map((l, i) => ({
+      id: `l-${i}`,
+      recipe_id: "r-synth",
+      sort_order: i,
+      quantity: null,
+      unit: null,
+      name_en: l.name_en,
+      name_it: l.name_it ?? null,
+      name_zh: l.name_zh ?? null,
+    })),
+  } as unknown as Recipe;
+}
+
 function pantryKeys(names: string[]): Set<string> {
   return new Set(names.map(pantryKey));
 }
@@ -135,6 +165,26 @@ describe("addMissingToShoppingList — REQ-003", () => {
       .rows("shopping_list_items")
       .find((r) => r.item_key === SICHUAN);
     expect(persisted?.checked).toBe(true);
+  });
+
+  it("RVW-091 — two lines that render identically are two rows (identity is the key, not the text)", async () => {
+    // "Cilantro" folds to the canonical key `coriander`; "Parsley" stays
+    // `parsley`. In Italian both display as "Coriandolo", so mapping display
+    // text back to a line would silently drop the second ingredient.
+    const result = await addMissingToShoppingList({
+      recipe: recipeWith([
+        { name_en: "Cilantro", name_it: "Coriandolo" },
+        { name_en: "Parsley", name_it: "Coriandolo" },
+      ]),
+      pantryKeys: new Set(),
+      lang: "it",
+    });
+
+    expect(new Set(result.keys)).toEqual(
+      new Set([pantryKey("Cilantro"), pantryKey("Parsley")]),
+    );
+    const rows = await shoppingRows();
+    expect(rows).toHaveLength(2);
   });
 
   it("never touches the pantry or the ranking (REQ-002 criterion 9)", async () => {
