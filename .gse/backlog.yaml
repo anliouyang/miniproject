@@ -482,3 +482,41 @@ items:
     summary: null
   created: '2026-12-11T14:05:00Z'
   updated: '2026-12-11T14:05:00Z'
+- id: TASK-029
+  title: 'Add the project README'
+  description: 'Quick-path task (sprint 3 frozen, untouched): a root README.md with Run it / Live / Known limits / Ethics and compliance, written from verified facts rather than assumptions — confirmed that Restaurants is still in the navigation (AppNav.tsx), that the Supabase module is dead scaffolding, that no LICENSE file exists, and that nothing is deployed. Branch gse/quick/readme, merged to main.'
+  artefact_type: doc
+  sprint: null
+  priority: could
+  complexity: 1
+  traces:
+    implements:
+    - REQ-002
+    - REQ-007
+    - REQ-103
+    derives_from:
+    - INT-001
+  acceptance_criteria: 'A README.md exists at the repository root with the four requested sections; its claims match the code (verified against AppNav, the Dockerfile and package.json); the four checks stay green.'
+  status: delivered
+  requires_review: false
+  delivered_at: '2026-12-11T14:40:00Z'
+  completed_at: '2026-12-11T14:40:00Z'
+  origin: ad-hoc
+  origin_ref: quick
+  git:
+    branch: gse/quick/readme
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: '0364ae0'
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: null
+    timestamp: '2026-12-11T14:40:00Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 'Four checks green after the change (135 tests, typecheck, lint, build). No test added — a documentation change does not require one.'
+  created: '2026-12-11T14:40:00Z'
+  updated: '2026-12-11T14:40:00Z'
