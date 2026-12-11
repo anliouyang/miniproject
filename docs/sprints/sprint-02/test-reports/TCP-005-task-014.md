@@ -35,3 +35,10 @@ gse:
 
 - `91fa532` — acceptance tests (TST-057/058), committed failing first (ATDD).
 - `d75b338` — the error store, hook, banner, and the `persist` / `rescue` changes.
+
+## Inform-tier Decisions (accepted as-is)
+
+1. Split the surface: a framework-free error store in `lib` (keeps `lib` a leaf — passes the architecture scan) with a React binding in `hooks`, rather than a context.
+2. The store records a `kind`; the banner maps it to i18n keys, so user-facing text lives in the locale files, not in `lib`.
+3. The banner is not dismissible; it clears on a later successful `persist()` or on reload — the strict reading of "persistent, never silent".
+4. `console.warn` retained *in addition* to the visible state (REQ-104 forbids console-only, not console).
