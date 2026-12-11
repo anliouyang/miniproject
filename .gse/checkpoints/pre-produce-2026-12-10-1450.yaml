@@ -1,0 +1,26 @@
+timestamp: "2026-12-10T14:50:22Z"
+activity: pre-produce
+sprint: 2
+task: TASK-004
+note: "Mini-checkpoint before producing TASK-004 (add-missing → shopping list, DEC-009). Integration branch carries TASK-019, design, TASK-006, TASK-003; the TASK-004 branch forked from integration (non-stacked)."
+status_snapshot:
+  current_sprint: 2
+  current_phase: LC01
+  last_activity: /gse:produce
+  health_score: 7.25
+backlog_sprint_snapshot:
+  - id: TASK-019
+    status: review
+  - id: TASK-006
+    status: review
+  - id: TASK-003
+    status: review
+  - id: TASK-004
+    status: planned
+    complexity: 2
+  - id: TASK-014
+    status: planned
+    complexity: 2
+  - id: TASK-008
+    status: planned
+    complexity: 2

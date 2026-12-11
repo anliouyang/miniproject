@@ -58,7 +58,7 @@ items:
     - GAP-04
   acceptance_criteria: Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row;
     checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code.
-  status: planned
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -66,21 +66,21 @@ items:
   origin_ref: GAP-04
   git:
     branch: gse/sprint-02/feat/shopping-list-action
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: 7045003
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-004
+    timestamp: "2026-12-11T08:13:01Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "52 tests pass; idempotent add-missing (REQ-003 criteria 1-3), criterion 9, the item_key migration, and the auto-path alignment onto item_key."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-11T08:13:01Z'
 - id: TASK-006
   title: Regression test for existing planner and shopping-list behaviour
   description: 'The recommendation work touches shared filter and storage code. A small regression test pins the

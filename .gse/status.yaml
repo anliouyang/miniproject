@@ -306,8 +306,15 @@ workflow_observations:
   closed_at: "2026-12-10T14:50:22Z"
   timestamp: "2026-12-10T14:50:22Z"
   note: TASK-003's acceptance tests exposed a sprint-1 ranking-engine defect (RVW-046 comparator regression) that the sprint-1 suite could not detect — 1-2 element arrays passed by luck. Fixed + multi-element regression test added. Confirms the tests-as-evidence learning gap; strengthens review.custom_checks[0].
+- axis: quality_trends
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:produce
+  closed_at: "2026-12-11T08:13:01Z"
+  timestamp: "2026-12-11T08:13:01Z"
+  note: Produce closure (TASK-004) — coach axes folded; the design security pass already produced RVW-085, now resolved in code with a stored key, unique index, migration, and a single governing identity.
 last_activity: "/gse:produce"
-last_activity_timestamp: "2026-12-10T14:50:22Z"
+last_activity_timestamp: "2026-12-11T08:13:01Z"
 
 activity_history:
   - activity: tests --strategy
@@ -334,6 +341,10 @@ activity_history:
     completed_at: "2026-12-10T14:50:22Z"
     sprint: 2
     notes: "TASK-003 produced → review: « Dinner tonight » section (TST-045..048); 44 tests pass. Fixed a sprint-1 ranking-engine defect (RVW-046 comparator regression) found by the acceptance tests. Cycle-2 progress 3/6; budget 6/12."
+  - activity: produce
+    completed_at: "2026-12-11T08:13:01Z"
+    sprint: 2
+    notes: "TASK-004 produced → review: idempotent add-missing; stored item_key + unique index + migration; the auto-regeneration path moved onto the same key (RVW-085 resolved). 52 tests pass. Cycle-2 progress 4/6; budget 8/12."
 
 sessions_without_progress: 1
 task_status_snapshot:
