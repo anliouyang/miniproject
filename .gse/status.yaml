@@ -366,6 +366,13 @@ workflow_observations:
   count_raw_entries: 1
   severity_trend: degrading
   summary_text: "Cycle 3 ran as one very long sitting with build and check/fix back to back — the split advised at sprint start was not applied, and both CRITICAL findings surfaced only in the review tail. 11 points is on guidance; the cadence is the issue."
+- axis: workflow_health
+  sprint: 3
+  summarized: true
+  timestamp: "2026-12-11T14:05:00Z"
+  count_raw_entries: 1
+  severity_trend: degrading
+  summary_text: "Session-close observation (coach, /gse:pause): TASK-018 — the sprint's central deliverable, the coverage gate — was produced AFTER the review ran, so it never entered the six-perspective + devil's-advocate pass; FIX only closes findings on reviewed code, so it carried none. The one artefact most in need of an adversary is the one that never saw it. Tracked as pool TASK-028 (re-check TASK-018's artefacts through a short review scope)."
 last_activity: "/gse:integrate"
 last_activity_timestamp: "2026-12-11T14:00:00Z"
 

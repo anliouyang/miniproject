@@ -44,6 +44,11 @@ gse:
 - **The test strategy declared more than the code delivered.** TST-067…071 were named in
   the strategy and the traceability matrix while no file contained them.
 - **Rework was again unplanned.** A 30-finding fix pass consumed the sprint's tail.
+- **The sprint's central deliverable was never reviewed.** TASK-018 (the coverage gate) was
+  produced *after* REVIEW ran, so it entered no perspective and no devil's advocate, and
+  FIX only closes findings on reviewed code — it carried none. The one artefact most in
+  need of an adversary is the one that never saw it (coach, session close). Tracked as
+  **TASK-028**.
 
 ### Patterns Discovered
 
