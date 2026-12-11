@@ -32,7 +32,7 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-010
-    timestamp: '2026-12-11T12:53:00Z'
+    timestamp: '2026-12-11T13:45:00Z'
     pass_rate: 100
     code_coverage: null
     summary: '87 tests pass (4 new policy assertions: TST-072 x4); four checks green. CI workflow runs the four checks from Home&Food/, both audit levels, SHA-pinned actions, read-only token.'
@@ -190,7 +190,7 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-008
-    timestamp: '2026-12-11T12:46:00Z'
+    timestamp: '2026-12-11T13:45:00Z'
     pass_rate: 100
     code_coverage: null
     summary: '79 tests pass (4 new: TST-062 x2, TST-063, TST-064); four checks green. A type-invalid restore payload is refused with a plain message; the store is unchanged.'
@@ -274,7 +274,7 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-009
-    timestamp: '2026-12-11T12:51:00Z'
+    timestamp: '2026-12-11T13:45:00Z'
     pass_rate: 100
     code_coverage: null
     summary: '83 tests pass (4 new: TST-065 x2, TST-066); four checks green. The filter narrows from the tag catalogue; a tag no candidate carries returns empty, never a wider list.'
@@ -316,7 +316,7 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-007
-    timestamp: '2026-12-11T11:52:00Z'
+    timestamp: '2026-12-11T13:45:00Z'
     pass_rate: 100
     code_coverage: null
     summary: '75 tests pass; four checks green on vitest 5.1.2 / i18next 27.2.12 / vite 6.4.6; npm audit 0 advisories (shipped and toolchain).'
@@ -357,7 +357,7 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-011
-    timestamp: '2026-12-11T13:12:00Z'
+    timestamp: '2026-12-11T13:45:00Z'
     pass_rate: 100
     code_coverage: 82.75
     summary: '130 tests pass (43 new: TST-067..070 table-driven, TST-071 x4); four checks green; coverage 82.75% lines over src/lib/**/*.ts (threshold 80).'
