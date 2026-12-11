@@ -3,7 +3,7 @@
 
 version: 1
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 
 user:
   name: "Anli"
@@ -41,17 +41,17 @@ expertise_domains: {}
 competency_map:
   topics:
     tests-as-evidence:
-      level: mentioned
-      last_session: "2026-12-10"
+      level: practiced
+      last_session: "2026-12-11"
       mode: contextual
-      note: "Two tautological tests reached a green delivery (RVW-045, RVW-070) — the gap to address next"
+      note: "Demonstrated in practice in sprint 2 — acceptance tests written from the card's numbers found a latent sprint-1 ranking defect (RVW-046). Residual gap: three false 'verified'/'one identity' labels passed the six perspectives (RVW-089/090/093); label auditing is now DEC-010."
     recommendation-pipeline:
-      level: explained
-      last_session: "2026-12-10"
+      level: practiced
+      last_session: "2026-12-11"
       mode: contextual
-      note: "filter → missing count → rank → cap; source-of-truth freshness"
+      note: "filter → missing count → rank → cap. Now rendered on the Planner (TASK-003); the comparator regression (RVW-046) and its fix were walked through."
     deployment:
-      level: not-seen
-      last_session: "2026-12-10"
+      level: seen
+      last_session: "2026-12-11"
       mode: contextual
-      note: "Learning goal with zero contact in sprint 1"
+      note: "First contact in sprint 2 — the ARM64 nginx image shipped (TASK-008, REQ-103); the build + run + GET / = 200 loop was exercised. No server deploy yet."
