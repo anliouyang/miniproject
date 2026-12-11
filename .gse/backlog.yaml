@@ -377,7 +377,7 @@ items:
     - RVW-020
   acceptance_criteria: A forced write failure sets a visible error state; the message renders in the app shell;
     the edit is not silently discarded; the app stays usable after the failure.
-  status: planned
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -385,21 +385,21 @@ items:
   origin_ref: RVW-020
   git:
     branch: gse/sprint-02/feat/visible-save-failure
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: d75b338
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-005
+    timestamp: "2026-12-11T08:26:54Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "55 tests pass; a forced write failure sets a visible state and renders in the app shell (REQ-104 / DES-006)."
   created: '2026-12-10T14:25:00Z'
-  updated: '2026-12-10T14:25:00Z'
+  updated: '2026-12-11T08:26:54Z'
 - id: TASK-015
   title: Tighten lint so warnings can fail the build
   description: npm run lint runs `eslint .` with no --max-warnings, so rules set to `warn` are inert. no-console
