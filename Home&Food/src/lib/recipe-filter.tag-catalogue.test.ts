@@ -16,10 +16,10 @@ import type { Recipe, Tag } from "@/types/recipe";
  */
 
 const CATALOGUE: Tag[] = [
-  { id: "vegan", category: "diet", label_en: "Vegan", label_it: "Vegano", label_zh: "纯素" },
-  { id: "vegetarian", category: "diet", label_en: "Vegetarian", label_it: "Vegetariano", label_zh: "素食" },
-  { id: "chinese", category: "cuisine", label_en: "Chinese", label_it: "Cinese", label_zh: "中餐" },
-  { id: "quick", category: "time_investment", label_en: "Quick", label_it: "Veloce", label_zh: "快手" },
+  { id: "vegan", category: "diet", household_id: "h1", label_en: "Vegan", label_it: "Vegano", label_zh: "纯素" },
+  { id: "vegetarian", category: "diet", household_id: "h1", label_en: "Vegetarian", label_it: "Vegetariano", label_zh: "素食" },
+  { id: "chinese", category: "cuisine", household_id: "h1", label_en: "Chinese", label_it: "Cinese", label_zh: "中餐" },
+  { id: "quick", category: "time_investment", household_id: "h1", label_en: "Quick", label_it: "Veloce", label_zh: "快手" },
 ];
 
 const byId = (id: string): Tag =>

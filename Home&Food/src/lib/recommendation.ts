@@ -1,7 +1,7 @@
 import { pickField, type Lang } from "@/lib/pick-lang";
 import { pantryKey } from "@/lib/ingredients";
-import { filterRecipes } from "@/lib/recipe-filter";
-import type { Recipe } from "@/types/recipe";
+import { filterRecipes, tagCategoryIndex } from "@/lib/recipe-filter";
+import type { Recipe, Tag } from "@/types/recipe";
 
 /**
  * The recommendation engine (DES-002).
@@ -28,6 +28,8 @@ export type RecommendInput = {
   selected: Set<string>;
   pantryKeys: Set<string>;
   lang: Lang;
+  /** The tag catalogue — a selected tag's category is read from here (DES-007). */
+  tags: readonly Tag[];
   /** Applied only when more entries match than `limit` (REQ-002 criterion 4). */
   limit?: number;
 };
@@ -114,9 +116,9 @@ export function missingIngredients(
  * always total and stable (DES-003).
  */
 export function recommendDinner(input: RecommendInput): Recommendation[] {
-  const { recipes, selected, pantryKeys, lang, limit = DEFAULT_LIMIT } = input;
+  const { recipes, selected, pantryKeys, lang, tags, limit = DEFAULT_LIMIT } = input;
 
-  const entries: Recommendation[] = filterRecipes(recipes, selected)
+  const entries: Recommendation[] = filterRecipes(recipes, selected, tagCategoryIndex(tags))
     // A recipe with no ingredient lines cannot be cooked. Counting it as
     // "0 missing" would rank it first and call it ready (RVW-044).
     .filter((recipe) => recipe.ingredient_lines.length > 0)

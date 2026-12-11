@@ -10,10 +10,11 @@ import { RecipeForm } from "@/components/recipes/RecipeForm";
 import { DeleteRecipeDialog } from "@/components/recipes/DeleteRecipeDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRecipes } from "@/hooks/useRecipes";
+import { useTags } from "@/hooks/useTags";
 import { useCurrentLang } from "@/hooks/useAutoTranslate";
 import { useNav } from "@/lib/nav";
 import { recipeMatchesSearch } from "@/lib/recipe-search";
-import { filterRecipes } from "@/lib/recipe-filter";
+import { filterRecipes, tagCategoryIndex } from "@/lib/recipe-filter";
 import { pickField, type Lang } from "@/lib/pick-lang";
 import type { Recipe } from "@/types/recipe";
 
@@ -48,6 +49,7 @@ type View =
 export function RecipesPage() {
   const { t } = useTranslation();
   const { data: recipes, isLoading, isError } = useRecipes();
+  const { data: tags = [] } = useTags();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("oldest");
@@ -64,16 +66,18 @@ export function RecipesPage() {
     }
   }, [pendingRecipeId, clearPendingRecipe]);
 
+  const tagIndex = useMemo(() => tagCategoryIndex(tags), [tags]);
+
   const filtered = useMemo(
     () =>
       sortRecipes(
-        filterRecipes(recipes ?? [], selected).filter((r) =>
+        filterRecipes(recipes ?? [], selected, tagIndex).filter((r) =>
           recipeMatchesSearch(r, query),
         ),
         sort,
         lang,
       ),
-    [recipes, selected, query, sort, lang],
+    [recipes, selected, tagIndex, query, sort, lang],
   );
 
   const toggle = (tagId: string) =>
@@ -169,7 +173,7 @@ export function RecipesPage() {
             </div>
           </div>
           <FilterBar
-            recipes={recipes}
+            tags={tags}
             selected={selected}
             onToggle={toggle}
             onClear={() => setSelected(new Set())}
@@ -196,7 +200,10 @@ export function RecipesPage() {
       )}
 
       {!isLoading && !isError && filtered.length === 0 && (
-        <p className="py-16 text-center text-lg text-muted-foreground">
+        <p
+          role="status"
+          className="py-16 text-center text-lg text-muted-foreground"
+        >
           {t("recipes.empty")}
         </p>
       )}
