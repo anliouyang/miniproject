@@ -180,7 +180,7 @@ items:
   acceptance_criteria: docker build --platform linux/arm64 ./Home&Food succeeds; the running container answers GET /
     with HTTP 200; a positive assertion over the image contents finds no secret value in the built output;
     .dockerignore excludes node_modules, dist, .git, docs, env files and *.local.
-  status: planned
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -188,21 +188,21 @@ items:
   origin_ref: GAP-08
   git:
     branch: gse/sprint-02/chore/dockerfile-arm64
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: 0a78c29
     uncommitted_changes: 0
   github_issue: 3
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-006
+    timestamp: "2026-12-11T09:15:46Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "58 tests pass; the ARM64 image builds, the container answers GET / with 200, and the no-secret assertion over the image contents passes (REQ-103)."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-11T09:15:46Z'
 - id: TASK-010
   title: Remove Restaurants from the deployed navigation
   description: 'The card keeps the Restaurants code but takes the screen out of navigation. Also covers the two

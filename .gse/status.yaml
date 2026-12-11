@@ -320,8 +320,15 @@ workflow_observations:
   closed_at: "2026-12-11T08:26:54Z"
   timestamp: "2026-12-11T08:26:54Z"
   note: Produce closure (TASK-014) — coach axes folded; REQ-104 (a design-security-driven Must) is now implemented with a unit + integration test.
+- axis: quality_trends
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:produce
+  closed_at: "2026-12-11T09:15:46Z"
+  timestamp: "2026-12-11T09:15:46Z"
+  note: Produce closure (TASK-008, final task) — coach axes folded; all six cycle-2 tasks are in review; the budget is fully consumed (12/12). Next is REVIEW.
 last_activity: "/gse:produce"
-last_activity_timestamp: "2026-12-11T08:26:54Z"
+last_activity_timestamp: "2026-12-11T09:15:46Z"
 
 activity_history:
   - activity: tests --strategy
@@ -356,6 +363,10 @@ activity_history:
     completed_at: "2026-12-11T08:26:54Z"
     sprint: 2
     notes: "TASK-014 produced → review: a failed save now shows a persistent app-shell banner (TST-057/058); 55 tests pass. Cycle-2 progress 5/6; budget 10/12."
+  - activity: produce
+    completed_at: "2026-12-11T09:15:46Z"
+    sprint: 2
+    notes: "TASK-008 produced → review: ARM64 nginx image + .dockerignore + TST-060; the container answered GET / = 200 and the no-secret assertion passed; 58 tests. All 6 cycle-2 tasks produced; budget 12/12."
 
 sessions_without_progress: 1
 task_status_snapshot:
