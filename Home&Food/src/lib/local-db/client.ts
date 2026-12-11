@@ -18,6 +18,7 @@ import {
   normalize,
   rowIdentity,
   validateRow,
+  DamagedBackupError,
   type Row,
 } from "./schema";
 import { SEED_COUNTS, seedTables } from "./seed";
@@ -107,8 +108,18 @@ function readBackup(text: string): { tables: Tables; delivered: string[] } {
       continue;
     }
     if (!Array.isArray(rows)) throw new Error(PLAIN.damaged);
-    // Validate every row before normalising any of them.
-    for (const r of rows) validateRow(t, r);
+    // Validate every row before normalising any of them. A row-level rejection
+    // carries its own plain sentence (schema.ts); surface it through the one
+    // message family this module owns (RVW-158), so the class is load-bearing
+    // rather than decorative (RVW-225).
+    for (const r of rows) {
+      try {
+        validateRow(t, r);
+      } catch (e) {
+        if (e instanceof DamagedBackupError) throw new Error(PLAIN.damaged);
+        throw e;
+      }
+    }
     tables[t] = rows.map((r) => normalize(t, r as Row));
   }
   return {

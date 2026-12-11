@@ -29,13 +29,12 @@ function content(c: Client) {
   return snap as unknown;
 }
 
-/** A real backup, with the first row of a non-empty table overwritten. */
+/** A real backup, with the first recipe row overwritten. */
 function tampered(c: Client, patch: Record<string, unknown>): string {
   const snap = JSON.parse(c.local.snapshot());
-  const table = Object.keys(snap.tables).find(
-    (t) => (snap.tables[t] ?? []).length > 0,
-  ) as string;
-  snap.tables[table][0] = { ...snap.tables[table][0], ...patch };
+  // Target `recipes` explicitly: the defect is a text column delivered as an
+  // object, and the row must exercise a real column list (RVW-206).
+  snap.tables.recipes[0] = { ...snap.tables.recipes[0], ...patch };
   return JSON.stringify(snap);
 }
 
@@ -103,5 +102,31 @@ describe("backup restore is validated (TASK-013; REQ-007)", () => {
     });
     expect(() => c.local.rescue()).not.toThrow();
     expect(c.local.rescue()).toBeNull();
+  });
+
+  it("TST-062 — refuses a value of the wrong *declared* kind (REQ-007 criterion 1; RVW-204)", () => {
+    const c = client();
+    const before = content(c);
+    // `sort_order` is declared numeric, so a string there is a type error rather
+    // than a nested value — this exercises the declared-type branch, which the
+    // object and null cases reach only through the primitive rule.
+    const snap = JSON.parse(c.local.snapshot());
+    snap.tables.categories[0] = {
+      ...snap.tables.categories[0],
+      sort_order: "zero",
+    };
+    expect(rejection(c, JSON.stringify(snap))).toMatch(/can't be used/i);
+    expect(content(c)).toEqual(before);
+  });
+
+  it("TST-062 — an unknown key is dropped, not a reason to refuse the file (RVW-228)", () => {
+    const c = client();
+    const snap = JSON.parse(c.local.snapshot());
+    snap.tables.categories[0] = {
+      ...snap.tables.categories[0],
+      not_a_column: { harmless: true },
+    };
+    // `normalize` discards it, so a backup carrying one still restores.
+    expect(() => c.local.restore(JSON.stringify(snap))).not.toThrow();
   });
 });

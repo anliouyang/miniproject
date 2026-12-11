@@ -312,9 +312,14 @@ export function validateRow(table: string, row: unknown): void {
   if (row === null || typeof row !== "object" || Array.isArray(row)) {
     throw damaged();
   }
-  const declared = TABLES[table]?.types;
+  const def = TABLES[table];
+  const declared = def?.types;
+  const known = new Set(def?.columns ?? []);
   for (const [col, value] of Object.entries(row as Row)) {
     if (value === null || value === undefined) continue;
+    // A key the schema does not carry is dropped by `normalize` anyway — it is
+    // not a reason to refuse an otherwise valid backup (RVW-228).
+    if (def && !known.has(col)) continue;
     const actual = typeof value;
     // A nested value (object or list) is what the renderer cannot survive.
     if (!PRIMITIVE.has(actual)) throw damaged();
