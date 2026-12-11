@@ -6,7 +6,7 @@ current_sprint: 2
 current_phase: LC01
 
 session_paused: true
-pause_checkpoint: checkpoint-2026-12-11-1025.yaml
+pause_checkpoint: checkpoint-2026-12-11-1027.yaml
 
 health:
   score: 6.63
