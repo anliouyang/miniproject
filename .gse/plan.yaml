@@ -59,8 +59,12 @@ workflow:
       completed_at: "2026-12-11T11:40:00Z"
       sprint: 3
       notes: "DES-007/008/009/010; DEC-012 (catalogue-driven filter, RecipePicker duplicate deleted), DEC-013 (restore validated on choose + before persist, real type check), DEC-014 (vitest 5 + i18next 27 + non-breaking fixes). Design security pass: no HIGH; RVW-150/152 fixed in the design, RVW-151 deferred to TASK-010, RVW-153/154 → pool TASK-025. Approved. Ran in plan position."
+    - activity: review
+      completed_at: "2026-12-11T13:05:00Z"
+      sprint: 3
+      notes: "Six perspectives + devil's advocate (isolated): 50 findings — 2 CRITICAL, 6 HIGH, 17 MEDIUM, 25 LOW. Three clusters caught by 3+ reviewers (coverage gate REQ-101, tags-query gate, false verification labels). No REGRESSION (87/87). CI run 48787444824 green on f44bf83. All four produced tasks -> fixing. Ran before TASK-018 (still planned), which is itself a finding (RVW-180/223)."
   active: produce
-  pending: [review, deliver]
+  pending: [fix, deliver]
   skipped:
     - activity: collect
       reason: "Sprint-3 opening entered directly at PLAN by the user; the pool and gaps are fully known from the cycle-2 close (compound consolidation + alignment.md). No new external sources."
@@ -77,6 +81,10 @@ coherence:
     - timestamp: "2026-12-11T11:02:00Z"
       trigger: out-of-order-activity
       description: "/gse:preview ran before REQS and DESIGN for cycle 3, at the user's explicit request (3rd out-of-order step; tests preceded it). Static previews for TASK-013/TASK-016; UX pass produced RVW-132..139."
+      budget_impact: "0 pts"
+    - timestamp: "2026-12-11T13:05:00Z"
+      trigger: review
+      description: "REVIEW produced 50 findings (2 CRITICAL, 6 HIGH, 17 MEDIUM, 25 LOW) -> FIX inserted at the head of the pending queue; all four produced tasks -> fixing. REVIEW ran before TASK-018 was produced (still planned)."
       budget_impact: "0 pts"
   alerts: []
 

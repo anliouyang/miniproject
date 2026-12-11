@@ -15,7 +15,7 @@ items:
     - GAP-07
   acceptance_criteria: A green run on the delivered commit shows all four checks executed and passing; a deliberately
     broken ranking rule makes the run red.
-  status: review
+  status: fixing
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -173,7 +173,7 @@ items:
     - RVW-022
   acceptance_criteria: A restore payload containing a non-string in a string column is rejected with a visible message
     and changes nothing; a valid payload still restores; rescue() cannot throw on a storage access failure.
-  status: review
+  status: fixing
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -256,7 +256,7 @@ items:
   acceptance_criteria: Selecting a tag id that no recipe carries returns an empty list; the category grouping comes
     from the tag catalogue, not the candidate list; the Recipes empty state is a live region (role="status") matching
     the Planner's (RVW-136); a test covers the case.
-  status: review
+  status: fixing
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -298,7 +298,7 @@ items:
     - RVW-084
   acceptance_criteria: npm audit --omit=dev --audit-level=moderate reports 0 for shipped dependencies; npm audit
     --audit-level=high reports 0; the four checks still pass after the bumps; vitest stays on a supported major.
-  status: review
+  status: fixing
   requires_review: true
   delivered_at: null
   completed_at: null
