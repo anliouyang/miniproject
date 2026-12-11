@@ -2,8 +2,9 @@
 import { createElement, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { db } from "@/lib/db";
+import { addDays, formatISO } from "@/lib/date";
 import { createLocalClient } from "@/lib/local-db/client";
 import { regenerateShoppingList } from "@/lib/shopping-list";
 import { usePlanner } from "@/hooks/usePlanner";
@@ -42,6 +43,12 @@ const WEEK_DATES = [
   "2027-01-10",
 ];
 
+// The shopping-list case needs a meal "still ahead" so regeneration keeps its
+// auto row. A fixed far-future date (2099) was a latent time dependency whose
+// failure mode was silent (RVW-101); thirty days from the run's own clock is
+// always future without pinning the test to a calendar date.
+const FUTURE_DATE = formatISO(addDays(new Date(), 30));
+
 function renderWithClient<T>(hook: () => T) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: 0 } },
@@ -50,6 +57,13 @@ function renderWithClient<T>(hook: () => T) {
     createElement(QueryClientProvider, { client }, children);
   return renderHook(hook, { wrapper });
 }
+
+// Each case owns its planner and shopping state, so the relative date above can
+// never collide with a previous case's `(date, meal_type)` slot (RVW-101).
+beforeEach(async () => {
+  await db.from("plan_slots").delete();
+  await db.from("shopping_list_items").delete();
+});
 
 afterEach(() => cleanup());
 
@@ -120,7 +134,7 @@ describe("regression baseline — planner and shopping list (TASK-006)", () => {
     });
     await db.from("plan_slots").insert({
       id: "slot-reg",
-      date: "2099-01-01",
+      date: FUTURE_DATE,
       meal_type: "dinner",
       cook_home: true,
       cooked_at: null,
