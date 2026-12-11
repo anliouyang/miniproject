@@ -14,6 +14,9 @@ import "@/lib/i18n";
 import { db } from "@/lib/db";
 import { NavProvider } from "@/lib/nav";
 import { DinnerTonight } from "@/components/planner/DinnerTonight";
+import seedTags from "../../../backup/data/tags.json";
+import seedRecipeTags from "../../../backup/data/recipe_tags.json";
+import seedRecipes from "../../../backup/data/recipes.json";
 
 /**
  * TST-045…TST-048 — the « Dinner tonight » section (TASK-003; REQ-002
@@ -64,6 +67,36 @@ function renderedNames(): string[] {
     .map((li) => li.querySelector("[data-recipe-name]")?.textContent?.trim() ?? "");
 }
 
+/**
+ * The recipes carrying both named tags, computed from the shipped seed data —
+ * the expected Vegetarian ∩ Quick set for the set-equality assertion (RVW-094).
+ */
+function titlesWithBothTags(a: string, b: string): string[] {
+  const tags = seedTags as { id: string; label_en: string }[];
+  const links = seedRecipeTags as { recipe_id: string; tag_id: string }[];
+  const idFor = (label: string) => {
+    const tag = tags.find((t) => t.label_en === label);
+    if (!tag) throw new Error(`missing tag ${label}`);
+    return tag.id;
+  };
+  const withA = new Set(
+    links.filter((l) => l.tag_id === idFor(a)).map((l) => l.recipe_id),
+  );
+  const withB = new Set(
+    links.filter((l) => l.tag_id === idFor(b)).map((l) => l.recipe_id),
+  );
+  const titleById = new Map(
+    (seedRecipes as { id: string; title_en: string }[]).map((r) => [
+      r.id,
+      r.title_en,
+    ]),
+  );
+  return [...withA]
+    .filter((id) => withB.has(id))
+    .map((id) => titleById.get(id) ?? id)
+    .sort();
+}
+
 beforeEach(async () => {
   await setPantry(CARD_PANTRY);
   await db.from("shopping_list_items").delete();
@@ -87,12 +120,14 @@ describe("« Dinner tonight » — the Planner recommendation (TASK-003)", () =>
     renderSection();
     await waitFor(() => expect(screen.getAllByRole("listitem").length).toBeGreaterThan(0));
 
+    // Set equality, not positive examples (RVW-094): every rendered recipe
+    // carries both selected tags, and nothing carrying both is omitted. A list
+    // with a wrong extra recipe, or a missing one, now fails.
+    const expected = titlesWithBothTags("Vegetarian", "Quick");
     fireEvent.click(screen.getByRole("button", { name: "Vegetarian" }));
     fireEvent.click(screen.getByRole("button", { name: "Quick" }));
     await waitFor(() => {
-      const names = renderedNames();
-      expect(names).toContain("Pesto Pasta");
-      expect(names).toContain("Zesty Garlic & Herb Linguine");
+      expect([...renderedNames()].sort()).toEqual(expected);
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Chinese" }));
