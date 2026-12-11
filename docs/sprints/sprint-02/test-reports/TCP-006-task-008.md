@@ -32,3 +32,11 @@ gse:
 ## Commits
 
 - `0a78c29` — `Dockerfile` + `.dockerignore` + the TST-060 policy test.
+
+## Inform-tier Decisions (accepted as-is)
+
+1. Multi-stage build inside the image (not a host-prebuilt `dist/` copy) — `.dockerignore` excludes `dist`, so the build must be self-contained.
+2. Kept `backup/` in the build context (the seed imports `backup/data/*.json`); excluded the unused `DataLoad` and `system` folders instead.
+3. Added `*.tsbuildinfo` to `.dockerignore`.
+4. No custom nginx config / SPA fallback — navigation is state-based and REQ-103 needs `GET /` = 200, which the default serves.
+5. Pinned `node:22-alpine` to match the local toolchain.
