@@ -38,3 +38,12 @@ The stored `shopping_list_items.item_key` column + unique index `idx_shopping_li
 - `7045003` — the schema column + index + migration, the auto-path move, and the upsert action.
 
 ## Inform-tier decisions (see closure)
+
+## Inform-tier Decisions (accepted as-is)
+
+1. Hand-edited the generated `src/types/database.ts` to add `item_key` (the app compiles against those types); left the historical `backup/schema.sql` alone — `schema.ts` is the local store's authority.
+2. Moved `shopping_dismissals.item_key` onto `pantryKey(name_en)` too, so dismissals stay consistent with the name-keyed desired set (old-format dismissal records are cleared on the next regeneration).
+3. Regeneration reads all rows for identity but only manages `source: "auto"` rows; the action writes `source: "manual"`, so regeneration never deletes or duplicates a user-added line.
+4. Mixed-unit quantities: same base unit sums; different non-null units keep the first line's measure (one row, no false total).
+5. The upsert omits `checked` — the mechanism by which a ticked row survives a re-add (an existing auto row is promoted to manual; harmless).
+6. `ingredientKey(name_en, unit)` remains exported but no longer governs the shopping list.
