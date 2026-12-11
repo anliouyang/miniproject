@@ -86,8 +86,8 @@ The one-way dependency rule is unchanged: `lib/*` still imports only `lib/*` and
 ```
 Pages (RecipesPage, PlannerPage)          ← consumer only
         │
-        ├── lib/recipe-filter.ts          filterRecipes(recipes, selected) → recipes
-        │        └── types/recipe
+        ├── lib/recipe-filter.ts          filterRecipes(recipes, selected, index) → recipes
+        │        └── types/recipe          (index: tag id → category, from the catalogue — DEC-012)
         │
         └── lib/recommendation.ts
                  ├── lib/recipe-filter      (DES-001)
@@ -109,6 +109,7 @@ No cycles. `lib/recipe-filter` imports only types. `lib/recommendation` imports
   - Input: any recipe list; a set of selected tag ids (may be empty); a tag-id → category lookup **from the tag catalogue** (the same catalogue the FilterBar reads)
   - Output: recipes matching the selection. Empty selection returns the input list.
   - Semantics: OR within a tag category, AND across categories; **every selected tag contributes a constraint** — a tag that no candidate carries narrows the result to empty rather than being silently ignored (DEC-012). A recipe with no tags matches only an empty selection.
+  - **Off-catalogue invariant:** a selected id the index does not know falls back to the candidates, and if **no** candidate carries it the result is empty — so a missing or stale catalogue can never widen the list (RVW-221).
   - Errors: none — total function, no throws
   - Side effects: none (read-only, no mutation of `recipes`)
 
@@ -118,7 +119,7 @@ No cycles. `lib/recipe-filter` imports only types. `lib/recommendation` imports
 - **Consumer:** `pages/PlannerPage` (sprint 2), the tests
 - **Contract:**
   - `recommendDinner(input: RecommendInput): Recommendation[]`
-  - `RecommendInput = { recipes: Recipe[]; selected: Set<string>; pantryKeys: Set<string>; lang: Lang; limit?: number }`
+  - `RecommendInput = { recipes: Recipe[]; tags: readonly Tag[]; selected: Set<string>; pantryKeys: Set<string>; lang: Lang; limit?: number }`
   - `Recommendation = { recipe: Recipe; missing: string[]; missingCount: number }`
   - Output: filtered, ranked, capped. `limit` defaults to 10 and applies **only
     when more than `limit` entries match** (REQ-002 criterion 4). A `limit` ≤ 0
@@ -275,7 +276,7 @@ the i18next major is a version bump of an existing one, not an addition.
 ### DES-008 — Restore validates at the boundary and before persisting (DEC-013)
 
 - **Component:** `lib/local-db` (`schema` column types, `validateRow`, `inspect()`, `restore()`, `rescue()`) + `components/layout/BackupDialog`
-- **Decision:** validation is a **real type check**, not the existing projection. `schema.ts` gains declared `columnTypes` per table; a new `validateRow(table, row)` rejects a non-object row, a `null` element in a table array, and any column whose value does not match its declared type. `inspect()` runs it when a file is chosen (so the destructive Replace card never appears for a bad file); `restore()` re-runs it before writing. `JSON.parse` is wrapped in both so **no raw parser text** reaches the user. Rejection renders as plain language (no table name, no "type") with `role="alert"` and focus moved to it. A chosen file larger than a small cap (a few MB) is refused before parsing.
+- **Decision:** validation is a **real type check**, not the existing projection. `schema.ts` gains declared `types` per table (the field is named `types`, RVW-192); a new `validateRow(table, row)` rejects a non-object row, a `null` element in a table array, a nested value on a real column, and any declared column whose value does not match its declared type. A key the schema does not carry is ignored — `normalize` drops it anyway (RVW-228). `inspect()` runs it when a file is chosen (so the destructive Replace card never appears for a bad file); `restore()` re-runs it before writing. `JSON.parse` is wrapped in both so **no raw parser text** reaches the user. Rejection renders as plain language (no table name, no "type") with `role="alert"` and focus moved to it. A chosen file larger than a small cap (a few MB) is refused before parsing.
 - **Effect:** a malformed backup is refused with nothing changed; a valid one restores as today; a storage read failure on the rescue path returns "nothing to rescue" rather than throwing (REQ-007, criteria 1–4).
 - **Traces:** DEC-013 · REQ-007 · TASK-013 · RVW-132 · RVW-133 · RVW-150 · RVW-153 (partial)
 
@@ -288,7 +289,7 @@ the i18next major is a version bump of an existing one, not an addition.
 
 ### DES-010 — The CI gate runs both audit levels and is minimally privileged (TASK-007)
 
-- **Component:** `.github/workflows/ci` (new)
+- **Component:** `.github/workflows/ci.yml` (new)
 - **Decision:** the workflow runs the four checks from `Home&Food/` **and two named audit steps** — `npm audit --omit=dev --audit-level=moderate` (shipped) and `npm audit --audit-level=high` (toolchain). Every third-party `uses:` is pinned to a full commit SHA; the workflow declares `permissions: { contents: read }`; dependencies install with `npm ci`. It requires **no secrets** (INT-001).
 - **Effect:** the gate that motivated this sprint cannot silently regress on a dev-toolchain advisory of the tinypool class; the pipeline carries no write token and no unpinned action (RVW-152).
 - **Note:** the shipped-dependency gate is **provisional** until the dead `@supabase/supabase-js` dependency is removed (TASK-010, pool) — the audit surface shrinks when it lands (RVW-151).

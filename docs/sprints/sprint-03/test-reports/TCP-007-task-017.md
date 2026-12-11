@@ -37,3 +37,5 @@ gse:
 **Notes / residual risk**
 - i18next 27 is a breaking major. The 75 tests pass and typecheck is clean, but there is **no explicit i18n regression test** — a manual check across the three locales (en / it / zh) is recommended. Recorded for REVIEW.
 - `vite`'s declared range stays `^6.0.0`; the lockfile pins the fixed 6.4.6. `npm ci` (as in DES-010) installs the pinned, fixed version.
+
+**Lockfile churn (review RVW-226)** — `npm audit fix` re-resolved ~90 `version` entries in `package-lock.json` (browserslist, caniuse-lite, nanoid, postcss, source-map-js, @jridgewell/*, picomatch, why-is-node-running, …) and added `update-browserslist-db`. **Runtime dependencies are untouched** (no diff line for react, react-dom, react-i18next, @radix-ui/*, @tanstack/*, @supabase/*, lucide-react), and `react-i18next@15.7.4`'s peer range covers i18next 27. Recorded because the change is wider than DEC-014's "scoped" wording implies.
