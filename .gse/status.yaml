@@ -303,6 +303,27 @@ workflow_observations:
   count_raw_entries: 1
   severity_trend: stable
   summary_text: Integrate closure — 3 sprint-2 prevention checks routed to config (8 total); 4 deferred-debt pool tasks queued (TASK-020..023); methodology feedback kept local. Cycle 2 lifecycle complete.
+- axis: sustainability
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-11T10:27:16Z"
+  count_raw_entries: 1
+  severity_trend: stable
+  summary_text: End-of-session — the whole cycle ran in one long sitting (Dec 10 15:00 → Dec 11 11:27 local, two sittings); the two HIGH findings surfaced only at the tail. Recommendation — split build from check/fix next cycle. 12/12 points is on guidance.
+- axis: process_deviation
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-11T10:27:16Z"
+  count_raw_entries: 1
+  severity_trend: degrading
+  summary_text: Two out-of-order steps this cycle (tests before REQS approval; produce before DESIGN) were recorded as scope changes, not as user decisions. First cross-sprint appearance of ordering drift; not yet encoded in config. Recommendation — record an explicit DEC when a different order is wanted.
+- axis: engagement_pattern
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-11T10:27:16Z"
+  count_raw_entries: 1
+  severity_trend: stable
+  summary_text: Every recommendation was accepted (5 decisions); genuine pushback occurred elsewhere (advisor #2 declined, preview skipped, order overridden). Counters reset at cycle close. Beginner threshold 3 — suggest using "tell me more" once next cycle.
 
 last_activity: "/gse:integrate"
 last_activity_timestamp: "2026-12-11T10:25:58Z"
