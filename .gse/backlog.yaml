@@ -256,7 +256,7 @@ items:
   acceptance_criteria: Selecting a tag id that no recipe carries returns an empty list; the category grouping comes
     from the tag catalogue, not the candidate list; the Recipes empty state is a live region (role="status") matching
     the Planner's (RVW-136); a test covers the case.
-  status: planned
+  status: in-progress
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -264,7 +264,7 @@ items:
   origin_ref: RVW-043
   git:
     branch: gse/sprint-03/feat/filter-tag-no-candidate
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
     last_commit: null
