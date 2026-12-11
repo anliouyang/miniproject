@@ -173,7 +173,7 @@ items:
     - RVW-022
   acceptance_criteria: A restore payload containing a non-string in a string column is rejected with a visible message
     and changes nothing; a valid payload still restores; rescue() cannot throw on a storage access failure.
-  status: planned
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -181,21 +181,21 @@ items:
   origin_ref: RVW-022
   git:
     branch: gse/sprint-03/feat/backup-restore-validation
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-008
+    timestamp: '2026-12-11T12:46:00Z'
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: '79 tests pass (4 new: TST-062 x2, TST-063, TST-064); four checks green. A type-invalid restore payload is refused with a plain message; the store is unchanged.'
   created: '2026-12-10T14:25:00Z'
-  updated: '2026-12-10T14:25:00Z'
+  updated: '2026-12-11T12:46:00Z'
 - id: TASK-015
   title: Tighten lint so warnings can fail the build
   description: npm run lint runs `eslint .` with no --max-warnings, so rules set to `warn` are inert. no-console

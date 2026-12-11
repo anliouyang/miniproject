@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Download, Upload, AlertTriangle, Loader2 } from "lucide-react";
 import {
@@ -12,6 +12,9 @@ import { Button } from "@/components/ui/button";
 import { db } from "@/lib/db";
 
 type Props = { open: boolean; onOpenChange: (open: boolean) => void };
+
+/** A backup this app will read — the parse is synchronous on the main thread. */
+const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
 /** The tables worth counting in the summary — the rest are joins and lookups. */
 const HEADLINE = [
@@ -31,6 +34,7 @@ const HEADLINE = [
 export function BackupDialog({ open, onOpenChange }: Props) {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
+  const errorRef = useRef<HTMLParagraphElement>(null);
 
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -44,6 +48,12 @@ export function BackupDialog({ open, onOpenChange }: Props) {
   } | null>(null);
 
   const counts = db.local.counts();
+
+  // A refusal is the message itself: announce it and put the reader in front of
+  // it, rather than only painting it below the fold (RVW-133).
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
 
   const handleSave = () => {
     setError(null);
@@ -69,6 +79,13 @@ export function BackupDialog({ open, onOpenChange }: Props) {
     setPending(null);
     if (!file) return;
     try {
+      // Refuse an oversized file before reading or parsing it — the parse is
+      // synchronous, so an unbounded file would hang the tab (RVW-153).
+      if (file.size > MAX_BACKUP_BYTES) {
+        throw new Error(
+          "This file can't be used — it is too large to restore.",
+        );
+      }
       const text = await file.text();
       setPending({ name: file.name, text, counts: db.local.inspect(text) });
     } catch (e) {
@@ -162,7 +179,16 @@ export function BackupDialog({ open, onOpenChange }: Props) {
           </div>
         )}
 
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && (
+          <p
+            ref={errorRef}
+            role="alert"
+            tabIndex={-1}
+            className="text-sm text-destructive outline-none"
+          >
+            {error}
+          </p>
+        )}
       </DialogContent>
     </Dialog>
   );
