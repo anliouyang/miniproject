@@ -1,3 +1,4 @@
 .env
 .DS_Store
-*.tsbuildinfo
+*.tsbuildinfo__pycache__/
+
