@@ -18,16 +18,16 @@ items:
     onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing
     1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine;
     adding Chinese shows the explicit empty state.
-  status: done
+  status: delivered
   review_findings_fixed: 3
   requires_review: true
-  delivered_at: null
+  delivered_at: 2026-12-11T10:15:26Z
   completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-03
   git:
     branch: gse/sprint-02/feat/dinner-tonight
-    branch_status: active
+    branch_status: deleted
     worktree: null
     worktree_status: null
     last_commit: 9d41c91
@@ -59,16 +59,16 @@ items:
     - GAP-04
   acceptance_criteria: Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row;
     checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code.
-  status: done
+  status: delivered
   review_findings_fixed: 5
   requires_review: true
-  delivered_at: null
+  delivered_at: 2026-12-11T10:15:26Z
   completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-04
   git:
     branch: gse/sprint-02/feat/shopping-list-action
-    branch_status: active
+    branch_status: deleted
     worktree: null
     worktree_status: null
     last_commit: 7045003
@@ -100,16 +100,16 @@ items:
     - GAP-06
   acceptance_criteria: A test fails if the planner loses its week slots or the shopping list loses a row or its
     checked state; it passes on the current code before refactoring begins.
-  status: done
+  status: delivered
   review_findings_fixed: 2
   requires_review: false
-  delivered_at: null
+  delivered_at: 2026-12-11T10:15:26Z
   completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-06
   git:
     branch: gse/sprint-02/test/regression-baseline
-    branch_status: active
+    branch_status: deleted
     worktree: null
     worktree_status: null
     last_commit: bd2cd99
@@ -183,16 +183,16 @@ items:
   acceptance_criteria: docker build --platform linux/arm64 ./Home&Food succeeds; the running container answers GET /
     with HTTP 200; a positive assertion over the image contents finds no secret value in the built output;
     .dockerignore excludes node_modules, dist, .git, docs, env files and *.local.
-  status: done
+  status: delivered
   review_findings_fixed: 1
   requires_review: true
-  delivered_at: null
+  delivered_at: 2026-12-11T10:15:26Z
   completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-08
   git:
     branch: gse/sprint-02/chore/dockerfile-arm64
-    branch_status: active
+    branch_status: deleted
     worktree: null
     worktree_status: null
     last_commit: 0a78c29
@@ -381,15 +381,15 @@ items:
     - RVW-020
   acceptance_criteria: A forced write failure sets a visible error state; the message renders in the app shell;
     the edit is not silently discarded; the app stays usable after the failure.
-  status: reviewed
+  status: delivered
   requires_review: true
-  delivered_at: null
+  delivered_at: 2026-12-11T10:15:26Z
   completed_at: 2026-12-11T09:53:09Z
   origin: review
   origin_ref: RVW-020
   git:
     branch: gse/sprint-02/feat/visible-save-failure
-    branch_status: active
+    branch_status: deleted
     worktree: null
     worktree_status: null
     last_commit: d75b338
@@ -588,15 +588,15 @@ items:
   acceptance_criteria: The four checks (typecheck, test, lint, build) succeed when run from the documented location; the
     dependency audit scans Home&Food/package-lock.json; the CI workflow added by TASK-007 invokes the checks with the app
     directory as its working directory.
-  status: reviewed
+  status: delivered
   requires_review: true
-  delivered_at: null
+  delivered_at: 2026-12-11T10:15:26Z
   completed_at: 2026-12-11T09:53:09Z
   origin: assess
   origin_ref: GAP-11
   git:
     branch: gse/sprint-02/chore/app-directory
-    branch_status: active
+    branch_status: deleted
     worktree: null
     worktree_status: null
     last_commit: 743c2e5

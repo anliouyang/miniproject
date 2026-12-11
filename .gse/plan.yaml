@@ -5,7 +5,7 @@ version: 1
 id: PLN-002
 sprint: 2
 mode: full
-status: active
+status: completed
 goal: "Make the recommendation visible and actionable: render « Dinner tonight », turn a near-miss into a shopping list idempotently, fix the app directory so the checks run for real, surface a failed save instead of swallowing it, and prove the ARM64 image builds and serves."
 
 tasks:

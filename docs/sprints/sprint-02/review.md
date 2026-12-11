@@ -148,6 +148,7 @@ gse:
 | RVW-128 | Row action touch target 36px (below 44px guidance) | UX |
 | RVW-129 | Informational a11y nits (decorative icons, fixed title id) | UX |
 | RVW-130 | Migration re-scans all rows on every boot (no schema-version gate) | devil-advocate |
+| RVW-131 | REQ-006 (Should) has no test — nav cleanup deferred (DELIVER soft guardrail, 2026-12-11) | requirements |
 
 ---
 

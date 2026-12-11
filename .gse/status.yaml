@@ -342,8 +342,15 @@ workflow_observations:
   closed_at: "2026-12-11T10:06:02Z"
   timestamp: "2026-12-11T10:06:02Z"
   note: Fix closure — all HIGH+MEDIUM findings resolved; the two false claims made true in code and artefact; DEC-010 adds a review step to audit "verified" labels. 25 LOWs deferred to the pool.
-last_activity: "/gse:fix"
-last_activity_timestamp: "2026-12-11T10:06:02Z"
+- axis: sustainability
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:deliver
+  closed_at: "2026-12-11T10:15:26Z"
+  timestamp: "2026-12-11T10:15:26Z"
+  note: Delivery closure — 6/6 tasks merged to main and tagged v0.2.0; 75 tests green; 25 LOW findings deferred to the pool. No cadence drift.
+last_activity: "/gse:deliver"
+last_activity_timestamp: "2026-12-11T10:15:26Z"
 
 activity_history:
   - activity: tests --strategy
@@ -390,6 +397,10 @@ activity_history:
     completed_at: "2026-12-11T10:06:02Z"
     sprint: 2
     notes: "Fixed 17/17 HIGH+MEDIUM findings: 13 code/test commits + 4 artefact fixes (REQ→TST links, design diagram, REQ-103 evidence, DEC-010). 75 tests pass. TASK-003/004/006/008 → done; TASK-019/014 reviewed. review_findings_open → 0. Health 5.61 → 6.63."
+  - activity: deliver
+    completed_at: "2026-12-11T10:15:26Z"
+    sprint: 2
+    notes: "Sprint 2 merged to main (--no-ff) and tagged v0.2.0; 6 tasks delivered; feature + integration branches cleaned. Release notes + plan-summary written."
 
 sessions_without_progress: 1
 task_status_snapshot:
