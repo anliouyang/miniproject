@@ -13,6 +13,7 @@
     "backup:refresh": "node scripts/refresh-backup.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "lint": "eslint ."
   },
   "dependencies": {

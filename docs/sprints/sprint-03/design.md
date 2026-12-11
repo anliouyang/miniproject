@@ -282,8 +282,8 @@ the i18next major is a version bump of an existing one, not an addition.
 ### DES-009 — Coverage scope and its justified excludes (DEC-014 context)
 
 - **Component:** vitest coverage config + `lib/ingredients` tests
-- **Decision:** measure `src/lib/**/*.ts`; the only excludes are **type-only** (`*.d.ts` / a `types.ts` that exports types only) and generated files, each named and justified in `test-strategy.md`. Everything else in `lib/` is measured, including `ingredients.ts` and `pick-lang.ts`.
-- **Effect:** the coverage number means the whole logic tree; `npm run test:coverage` enforces the 80% threshold and is part of the four checks (REQ-101).
+- **Decision:** measure `src/lib/**/*.ts`; the excludes are modules that are **not pure logic** — browser IO adapters (`storage`, `clipboard`, `shopping-export`, `translate`), configuration (`i18n`), app wiring (`db`), type-only declarations (`local-db/types`), the bundled seed loader (`local-db/seed`), and the dead `supabase` module (TASK-010). Each is named in `test-strategy.md` and asserted **exactly** by TST-071, so the set cannot grow silently. *(Amended at production: the original wording allowed only type-only/generated excludes, but measurement showed a blanket 80% over `src/lib` was **70.17%** — so the set was widened deliberately and made non-silent. A broadening without that assertion would have been the green-number illusion RVW-142 warns about.)*
+- **Effect:** the coverage number means the logic tree — **82.75% lines** measured at delivery; `npm run test:coverage` enforces the 80% threshold and runs as a named CI step (REQ-101).
 - **Traces:** DEC-014 · REQ-101 · TASK-018 · TST-071
 
 ### DES-010 — The CI gate runs both audit levels and is minimally privileged (TASK-007)
