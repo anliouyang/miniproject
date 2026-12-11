@@ -1,13 +1,17 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CookingPot } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CookingPot, ShoppingCart } from "lucide-react";
 import { FilterBar } from "@/components/recipes/FilterBar";
 import { RecipeTitle } from "@/components/recipes/RecipeTitle";
+import { Button } from "@/components/ui/button";
 import { useRecipes } from "@/hooks/useRecipes";
 import { usePantry } from "@/hooks/usePantry";
 import { useCurrentLang } from "@/hooks/useAutoTranslate";
 import { pantryKey } from "@/lib/ingredients";
 import { recommendDinner } from "@/lib/recommendation";
+import { addMissingToShoppingList } from "@/lib/shopping-list-action";
+import type { Recipe } from "@/types/recipe";
 
 /** The card's cap: at most ten suggestions, only when more than ten match. */
 const LIMIT = 10;
@@ -30,6 +34,7 @@ export function DinnerTonight() {
   const { data: recipes = [] } = useRecipes();
   const { data: pantry = [] } = usePantry();
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const qc = useQueryClient();
 
   const pantryKeys = useMemo(
     () => new Set(pantry.map((item) => pantryKey(item.name_en))),
@@ -40,6 +45,16 @@ export function DinnerTonight() {
     () => recommendDinner({ recipes, selected, pantryKeys, lang, limit: LIMIT }),
     [recipes, selected, pantryKeys, lang],
   );
+
+  // The action writes the shopping list only. Its cache is the sole thing
+  // invalidated — the pantry and the ranking are never inputs, so adding a
+  // recipe's missing items leaves the recommendation exactly as it was
+  // (REQ-002 criterion 9).
+  const addMissing = useMutation({
+    mutationFn: (recipe: Recipe) =>
+      addMissingToShoppingList({ recipe, pantryKeys, lang }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["shopping"] }),
+  });
 
   const toggle = (tagId: string) =>
     setSelected((prev) => {
@@ -102,6 +117,18 @@ export function DinnerTonight() {
                     items: entry.missing.join(", "),
                   })}
                 </span>
+              )}
+              {entry.missingCount > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="mt-1 self-start gap-1.5"
+                  disabled={addMissing.isPending}
+                  onClick={() => addMissing.mutate(entry.recipe)}
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  {t("dinner.addMissing")}
+                </Button>
               )}
             </li>
           ))}

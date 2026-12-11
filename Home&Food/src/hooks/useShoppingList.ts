@@ -160,7 +160,7 @@ export function useShoppingMutations() {
         .eq("id", id);
       if (error) throw error;
 
-      if (row?.source === "auto") await dismissIngredient(row.name_en, row.unit);
+      if (row?.source === "auto") await dismissIngredient(row.name_en);
     },
     onSuccess: invalidateShopping,
   });
@@ -194,7 +194,7 @@ export function useShoppingMutations() {
       if (error) throw error;
       const rows = (data ?? []) as ShoppingItem[];
       for (const row of rows) {
-        if (row.source === "auto") await dismissIngredient(row.name_en, row.unit);
+        if (row.source === "auto") await dismissIngredient(row.name_en);
       }
       return rows;
     },

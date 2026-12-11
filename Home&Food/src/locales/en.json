@@ -232,6 +232,7 @@
     "subtitle": "From your pantry",
     "empty": "No recipe matches these filters — remove one to see suggestions.",
     "canCookNow": "Can cook now",
-    "missing": "{{n}} missing: {{items}}"
+    "missing": "{{n}} missing: {{items}}",
+    "addMissing": "Add missing to list"
   }
 }

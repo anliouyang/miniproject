@@ -232,6 +232,7 @@
     "subtitle": "Dalla tua dispensa",
     "empty": "Nessuna ricetta corrisponde a questi filtri — togli un filtro per vedere i suggerimenti.",
     "canCookNow": "Puoi cucinarlo ora",
-    "missing": "{{n}} mancanti: {{items}}"
+    "missing": "{{n}} mancanti: {{items}}",
+    "addMissing": "Aggiungi i mancanti alla lista"
   }
 }

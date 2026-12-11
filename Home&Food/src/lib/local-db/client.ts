@@ -20,6 +20,7 @@ import {
   type Row,
 } from "./schema";
 import { SEED_COUNTS, seedTables } from "./seed";
+import { migrateShoppingListKeys } from "./migrations";
 
 const STORE_KEY = "kitchenmate.local-db.v1";
 /** Where a store that could not be read is put, rather than thrown away. */
@@ -219,6 +220,10 @@ export class LocalDb {
     this.tables = stored.tables;
     this.delivered = stored.delivered;
     this.absorbNewSeedRows();
+    // Backfill the shopping list's canonical identity and fold any collisions
+    // (DEC-009 / RVW-085). Runs after the seed catch-up so newly added rows are
+    // covered too; a no-op once the store has been migrated.
+    if (migrateShoppingListKeys(this)) this.persist();
   }
 
   /**

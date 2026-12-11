@@ -583,6 +583,7 @@ export type Database = {
           created_at: string
           household_id: string
           id: string
+          item_key: string | null
           name_en: string
           name_it: string | null
           name_zh: string | null
@@ -596,6 +597,7 @@ export type Database = {
           created_at?: string
           household_id?: string
           id?: string
+          item_key?: string | null
           name_en: string
           name_it?: string | null
           name_zh?: string | null
@@ -609,6 +611,7 @@ export type Database = {
           created_at?: string
           household_id?: string
           id?: string
+          item_key?: string | null
           name_en?: string
           name_it?: string | null
           name_zh?: string | null

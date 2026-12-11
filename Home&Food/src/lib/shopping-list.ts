@@ -1,22 +1,15 @@
 import { db } from "@/lib/db";
 import { formatISO } from "@/lib/date";
-import {
-  ingredientKey,
-  pantryKey,
-  toBaseMeasure,
-  guessCategoryId,
-} from "@/lib/ingredients";
+import { pantryKey, toBaseMeasure, guessCategoryId } from "@/lib/ingredients";
 
 /**
  * Remember that the user took this ingredient off the list, so the next
- * regeneration leaves it off. Keyed exactly like the desired set, so a removal
- * survives the quantity changing when the plan does.
+ * regeneration leaves it off. Keyed on the ingredient's canonical identity
+ * (`pantryKey`), the same key the list itself is written on (DEC-009), so a
+ * removal survives the quantity changing when the plan does.
  */
-export async function dismissIngredient(
-  name_en: string,
-  unit: string | null,
-): Promise<void> {
-  const item_key = ingredientKey(name_en, unit);
+export async function dismissIngredient(name_en: string): Promise<void> {
+  const item_key = pantryKey(name_en);
   const { error } = await db.from("shopping_dismissals").insert({ item_key });
   // Already refused — nothing more to record.
   if (error && error.code !== "23505") throw error;
@@ -24,10 +17,10 @@ export async function dismissIngredient(
 
 /** Undo a refusal, so the ingredient is welcome back on the list. */
 export async function undismissIngredients(
-  rows: { name_en: string; unit: string | null }[],
+  rows: { name_en: string }[],
 ): Promise<void> {
   if (!rows.length) return;
-  const keys = rows.map((r) => ingredientKey(r.name_en, r.unit));
+  const keys = rows.map((r) => pantryKey(r.name_en));
   const { error } = await db
     .from("shopping_dismissals")
     .delete()
@@ -118,7 +111,9 @@ export async function regenerateShoppingList(): Promise<void> {
       // different-but-equivalent units add up.
       const scaled = l.quantity == null ? null : l.quantity * times;
       const { quantity, unit } = toBaseMeasure(scaled, l.unit);
-      const k = ingredientKey(l.name_en, l.unit);
+      // One line per ingredient, so the key is the name alone (DEC-009), the
+      // same `item_key` every write path uses.
+      const k = pantryKey(l.name_en);
       const cur = desired.get(k);
       if (!cur) {
         desired.set(k, {
@@ -129,7 +124,14 @@ export async function regenerateShoppingList(): Promise<void> {
           quantity,
         });
       } else {
-        cur.quantity = sumQty(cur.quantity, quantity);
+        // Same base unit → the quantities add. A different unit (cups beside
+        // grams) keeps the first line's measure rather than inventing a total;
+        // the ingredient still gets exactly one row.
+        if (cur.unit === unit) cur.quantity = sumQty(cur.quantity, quantity);
+        else if (cur.unit == null) {
+          cur.unit = unit;
+          cur.quantity = quantity;
+        }
         // Keep whichever translation we have.
         cur.name_it ??= l.name_it;
         cur.name_zh ??= l.name_zh;
@@ -159,19 +161,21 @@ export async function regenerateShoppingList(): Promise<void> {
   }
   for (const d of dismissals ?? []) desired.delete(d.item_key);
 
-  // 3. Existing auto rows, grouped by the same key. Grouping (rather than a
-  //    plain Map) matters: rows that collapse onto one key used to shadow each
-  //    other, and the shadowed ones could never be updated or removed again.
+  // 3. Existing rows, grouped by the same key. Every row is read — a manual
+  //    line holds its ingredient's key just as an auto one does, so the two
+  //    paths cannot both create a row for the same ingredient (DEC-009). Only
+  //    auto rows are ours to refresh or drop; a manual line is left as typed.
   const { data: existing, error: exErr } = await db
     .from("shopping_list_items")
-    .select("id, name_en, quantity, unit, checked, category_id")
-    .eq("source", "auto");
+    .select(
+      "id, source, name_en, quantity, unit, checked, category_id, item_key",
+    );
   if (exErr) throw exErr;
 
   type Row = NonNullable<typeof existing>[number];
   const existingByKey = new Map<string, Row[]>();
   for (const e of existing ?? []) {
-    const k = ingredientKey(e.name_en, e.unit);
+    const k = e.item_key ?? pantryKey(e.name_en);
     const group = existingByKey.get(k);
     if (group) group.push(e);
     else existingByKey.set(k, [e]);
@@ -180,6 +184,7 @@ export async function regenerateShoppingList(): Promise<void> {
   // 4. Diff → insert new, refresh changed totals, drop what's no longer needed.
   const toInsert: {
     source: string;
+    item_key: string;
     name_en: string;
     name_it: string | null;
     name_zh: string | null;
@@ -205,6 +210,7 @@ export async function regenerateShoppingList(): Promise<void> {
       if (!group.length) {
         toInsert.push({
           source: "auto",
+          item_key: k,
           name_en: d.name_en,
           name_it: d.name_it,
           name_zh: d.name_zh,
@@ -216,6 +222,10 @@ export async function regenerateShoppingList(): Promise<void> {
       }
       continue;
     }
+
+    // A manual line is the cook's own: it holds the key so we never add a
+    // second copy, but we do not rewrite its quantity or category.
+    if (keeper.source !== "auto") continue;
 
     const needsQty = (keeper.quantity ?? null) !== (d.quantity ?? null);
     const needsUnit = (keeper.unit ?? null) !== (d.unit ?? null);
@@ -231,12 +241,15 @@ export async function regenerateShoppingList(): Promise<void> {
     }
     // Everything else on this key is a duplicate of the keeper.
     for (const dup of group)
-      if (dup.id !== keeper.id && !dup.checked) toDelete.push(dup.id);
+      if (dup.id !== keeper.id && dup.source === "auto" && !dup.checked)
+        toDelete.push(dup.id);
   }
 
   for (const [k, group] of existingByKey) {
     if (desired.has(k)) continue;
-    for (const row of group) if (!row.checked) toDelete.push(row.id);
+    // Only auto rows are ours to remove; a manual line the cook added stays.
+    for (const row of group)
+      if (row.source === "auto" && !row.checked) toDelete.push(row.id);
   }
 
   if (toInsert.length) {
