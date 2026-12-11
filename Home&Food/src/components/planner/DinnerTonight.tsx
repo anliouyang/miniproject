@@ -11,6 +11,7 @@ import { useCurrentLang } from "@/hooks/useAutoTranslate";
 import { pantryKey } from "@/lib/ingredients";
 import { recommendDinner } from "@/lib/recommendation";
 import { addMissingToShoppingList } from "@/lib/shopping-list-action";
+import { reportStorageError } from "@/lib/local-db/storage-error";
 import type { Recipe } from "@/types/recipe";
 
 /** The card's cap: at most ten suggestions, only when more than ten match. */
@@ -54,6 +55,9 @@ export function DinnerTonight() {
     mutationFn: (recipe: Recipe) =>
       addMissingToShoppingList({ recipe, pantryKeys, lang }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["shopping"] }),
+    // A failed write must never be silent (REQ-104): route it to the app-shell
+    // error surface instead of letting React Query swallow it (RVW-092).
+    onError: (error) => reportStorageError("write-failed", error),
   });
 
   const toggle = (tagId: string) =>
