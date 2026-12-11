@@ -403,3 +403,45 @@ items:
     summary: null
   created: '2026-12-11T13:30:00Z'
   updated: '2026-12-11T13:30:00Z'
+- id: TASK-027
+  title: 'Clear the remaining sprint-3 LOW review findings'
+  description: 'Sixteen LOW findings left open and non-blocking at the sprint-3 review: RVW-157 (criterion 11 citation omits the real-seed test), 159 (new refusal strings bypass i18next — overlaps TASK-026), 161 (tag.category cast duplicated/unchecked in two modules), 162 (missing trailing newline), 163 (artefact status/frontmatter drift), 164 (untracked scratch file), 171 (5MB cap in the UI, not in readBackup), 172 (checkout persist-credentials), 173 (action SHAs), 174 (dead Supabase module — overlaps TASK-010), 184 (size cap has no REQ trace), 185 (REQ-102 CI proof), 212 (repeated identical refusal not re-announced), 213 (too-large message unactionable), 215 (chip list promises options the library lacks).'
+  artefact_type: refactor
+  sprint: null
+  priority: could
+  complexity: 2
+  traces:
+    implements:
+    - REQ-002
+    - REQ-007
+    derives_from:
+    - RVW-157
+    - RVW-161
+    - RVW-171
+    - RVW-172
+    - RVW-212
+    - RVW-213
+  acceptance_criteria: 'Each listed finding is either fixed or explicitly dismissed with a reason; the four checks and the coverage gate stay green.'
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-157
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T14:00:00Z'
+  updated: '2026-12-11T14:00:00Z'

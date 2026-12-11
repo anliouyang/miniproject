@@ -139,3 +139,5 @@ review:
     - "Audit every 'Verified in:' label and every DEC/DES claim against a covering test — a claim with no test is the defect, not just a gap (DEC-010, RVW-089/090)."
     - "Every write path to a keyed table must derive the canonical key — a stored identity only holds if ALL writers set it (RVW-090)."
     - "Stage commits with explicit paths, never `git add -A` — it sweeps untracked user files into the sprint (sprint-2 incident: progress-slides.html)."
+    - "A test that asserts an artefact the same activity also authored (a workflow file, a config, another test) must assert its *structure* — parse it — never substring containment: a commented-out or merely-mentioned line satisfies `toContain` (sprint-3 RVW-224, TST-072)."
+    - "Every TST- declared in test-strategy.md must exist in the tree before REVIEW — a declared-but-unimplemented TST makes the traceability matrix assert coverage that does not exist (sprint-3 RVW-202/203). Run the deterministic cross-check at review entry, not only on `--run`."

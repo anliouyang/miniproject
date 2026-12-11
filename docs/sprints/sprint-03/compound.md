@@ -127,3 +127,16 @@ analysis (`sprint_velocity`, `workflow_health`, `quality_trends`, `engagement_pa
 No proactive LEARN proposal this sprint: the natural next topic (what a *deterministic*
 gate looks like versus a checklist line) is captured as methodology feedback rather than
 as a user lesson. Offered as a low-pressure option in the summary.
+
+## Integration (Axe routing outcome)
+
+- **Axe 1 — project:** 2 new `review.custom_checks` routed to `.gse/config.yaml` (structure
+  over substring when a test asserts an artefact its own activity authored; every declared
+  TST must exist before REVIEW). 1 technical-debt task opened: **TASK-027** (the 16 LOW
+  findings). Existing pool debt unchanged (TASK-010 Supabase, TASK-026 refusal i18n + chip
+  grouping, TASK-024 empty-state polish, TASK-025 deploy hardening).
+- **Axe 2 — methodology:** route = **local export only**. No tickets submitted; no
+  `.gse/compound-tickets-draft.yaml` produced. Themes recorded as **Deferred** here and in
+  `methodology-feedback.md` — not to be re-proposed unless the same theme recurs.
+- **Axe 3 — competencies:** competency map updated (`ci-and-coverage-gates` seen →
+  practiced; `scoping-choices` added as `seen`). No new learning note.
