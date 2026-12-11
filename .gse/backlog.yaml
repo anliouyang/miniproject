@@ -520,3 +520,40 @@ items:
     summary: 'Four checks green after the change (135 tests, typecheck, lint, build). No test added — a documentation change does not require one.'
   created: '2026-12-11T14:40:00Z'
   updated: '2026-12-11T14:40:00Z'
+- id: TASK-030
+  title: 'Write the final demo slides'
+  description: 'Quick-path task (sprint 3 frozen, untouched): docs/demo/slides.md — a 7-minute final demo, one slide per part (intro: domain/user/goals; delivered: features, qualities, artefacts as three tables; numbers: counts via git ls-files + wc -l and coverage via npx vitest run --coverage; GSE-One strengths and weaknesses left blank for the author), plus an Appendix slide reproducing every command and its raw output. No figure was invented; the coverage run changed no tracked file (@vitest/coverage-v8 already matched vitest''s version).'
+  artefact_type: doc
+  sprint: null
+  priority: could
+  complexity: 1
+  traces:
+    implements:
+    - REQ-101
+    - REQ-102
+    derives_from:
+    - INT-001
+  acceptance_criteria: 'docs/demo/slides.md exists, one slide per part separated by ---, three tables in the delivered part, every figure command-derived, an Appendix reproducing the output, and two empty GSE-One lists for the author to fill.'
+  status: delivered
+  requires_review: false
+  delivered_at: '2026-12-11T14:43:57Z'
+  completed_at: '2026-12-11T14:43:57Z'
+  origin: ad-hoc
+  origin_ref: quick
+  git:
+    branch: gse/quick/demo-slides
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: '67e2a53'
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: null
+    timestamp: '2026-12-11T14:43:57Z'
+    pass_rate: 100
+    code_coverage: 83.4
+    summary: 'No code change — a documentation artefact. The suite was run for the appendix evidence: 135/135 pass, coverage 83.4% lines.'
+  created: '2026-12-11T14:43:57Z'
+  updated: '2026-12-11T14:43:57Z'
