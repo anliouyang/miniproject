@@ -41,13 +41,25 @@ export function filterRecipes(
 ): Recipe[] {
   if (selected.size === 0) return recipes;
   const selectedByCat = new Map<TagCategory, Set<string>>();
-  for (const id of selected) {
-    const cat = index.get(id);
-    // An id the catalogue does not know has no category to constrain — it can
-    // only be a stale selection, so it is ignored rather than guessed at.
-    if (!cat) continue;
+  const add = (cat: TagCategory, id: string) => {
     if (!selectedByCat.has(cat)) selectedByCat.set(cat, new Set());
     selectedByCat.get(cat)!.add(id);
+  };
+  for (const id of selected) {
+    const known = index.get(id);
+    if (known) {
+      add(known, id);
+      continue;
+    }
+    // The catalogue does not know this id — a stale selection, or a catalogue
+    // that has not loaded. Fall back to the candidates so the filter can never
+    // silently widen (RVW-221): if nothing carries it, nothing matches.
+    const cats = new Set<TagCategory>();
+    for (const r of recipes) {
+      for (const t of r.tags) if (t.id === id) cats.add(t.category as TagCategory);
+    }
+    if (cats.size === 0) return [];
+    for (const cat of cats) add(cat, id);
   }
   return recipes.filter((r) => {
     const ids = new Set(r.tags.map((t) => t.id));

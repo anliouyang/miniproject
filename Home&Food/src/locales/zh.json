@@ -161,6 +161,7 @@
     "back": "返回食谱库",
     "availableIn": "可用语言",
     "loadError": "无法加载食谱。",
+    "tagsError": "无法加载筛选条件 — 筛选已关闭。",
     "add": "添加食谱",
     "newTitle": "新建食谱",
     "editTitle": "编辑食谱",

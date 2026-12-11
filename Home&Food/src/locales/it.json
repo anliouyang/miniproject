@@ -169,6 +169,7 @@
     "back": "Torna al ricettario",
     "availableIn": "Disponibile in",
     "loadError": "Impossibile caricare le ricette.",
+    "tagsError": "Impossibile caricare i filtri — il filtro è disattivato.",
     "add": "Aggiungi ricetta",
     "newTitle": "Nuova ricetta",
     "editTitle": "Modifica ricetta",

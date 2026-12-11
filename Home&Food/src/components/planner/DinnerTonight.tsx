@@ -40,16 +40,21 @@ export function DinnerTonight() {
     isLoading: recipesLoading,
     isError: recipesError,
   } = useRecipes();
-  const { data: tags = [] } = useTags();
+  const {
+    data: tags = [],
+    isLoading: tagsLoading,
+    isError: tagsError,
+  } = useTags();
   const {
     data: pantry = [],
     isLoading: pantryLoading,
     isError: pantryError,
   } = usePantry();
-  // The ranking needs both stores: while either is still loading — or has
-  // failed — the section must not claim "no recipe matches" (RVW-099).
-  const isLoading = recipesLoading || pantryLoading;
-  const isError = recipesError || pantryError;
+  // The ranking needs all three inputs: while any is still loading — or has
+  // failed — the section must not claim "no recipe matches" (RVW-099). The tag
+  // catalogue joined them in sprint 3 (RVW-155/221).
+  const isLoading = recipesLoading || pantryLoading || tagsLoading;
+  const isError = recipesError || pantryError || tagsError;
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const qc = useQueryClient();
   const { setPage } = useNav();

@@ -32,7 +32,11 @@ export function RecipePicker({
 }: Props) {
   const { t } = useTranslation();
   const { data: recipes = [] } = useRecipes();
-  const { data: tags = [] } = useTags();
+  const {
+    data: tags = [],
+    isLoading: tagsLoading,
+    isError: tagsError,
+  } = useTags();
   const [tagFilter, setTagFilter] = useState<Set<string>>(new Set());
   const [chosen, setChosen] = useState<string[]>(initialSelected);
 
@@ -75,12 +79,20 @@ export function RecipePicker({
           </p>
         )}
 
-        <FilterBar
-          tags={tags}
-          selected={tagFilter}
-          onToggle={toggleTag}
-          onClear={() => setTagFilter(new Set())}
-        />
+        {tagsError && (
+          <p role="status" className="text-sm text-destructive">
+            {t("recipes.tagsError")}
+          </p>
+        )}
+
+        {!tagsError && !tagsLoading && (
+          <FilterBar
+            tags={tags}
+            selected={tagFilter}
+            onToggle={toggleTag}
+            onClear={() => setTagFilter(new Set())}
+          />
+        )}
 
         {filtered.length === 0 ? (
           <p className="py-10 text-center text-muted-foreground">

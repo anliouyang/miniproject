@@ -49,7 +49,11 @@ type View =
 export function RecipesPage() {
   const { t } = useTranslation();
   const { data: recipes, isLoading, isError } = useRecipes();
-  const { data: tags = [] } = useTags();
+  const {
+    data: tags = [],
+    isLoading: tagsLoading,
+    isError: tagsError,
+  } = useTags();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("oldest");
@@ -172,12 +176,24 @@ export function RecipesPage() {
               </select>
             </div>
           </div>
-          <FilterBar
-            tags={tags}
-            selected={selected}
-            onToggle={toggle}
-            onClear={() => setSelected(new Set())}
-          />
+          {tagsError && (
+            <p role="status" className="text-sm text-destructive">
+              {t("recipes.tagsError")}
+            </p>
+          )}
+          {/*
+            The filter is not rendered until its options exist: with no
+            catalogue there are no chips, and a selection that cannot be
+            evaluated must not look like one that matches everything (RVW-211).
+          */}
+          {!tagsError && !tagsLoading && (
+            <FilterBar
+              tags={tags}
+              selected={selected}
+              onToggle={toggle}
+              onClear={() => setSelected(new Set())}
+            />
+          )}
         </div>
       )}
 
