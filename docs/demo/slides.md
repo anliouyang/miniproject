@@ -108,23 +108,19 @@ they are not separate users in this slice.
 
 ## 4 · GSE-One — strengths and weaknesses (2 min)
 
-*(written by me, not by the agent)*
+*(my own assessment — the agent only tightened the wording)*
 
 ### Strengths
 
--
-
--
-
--
+- **A complete engineering pipeline.** Every stage of development is covered, and the whole procedure is locked into one conscientious, disciplined environment.
+- **It enforces best practice.** The agent pushes good practice at every stage, steering the model toward deliberate, code-specific results instead of copying bad habits.
+- **It raises the floor across models.** It lifts the performance of whichever LLM you use, so the outcome depends less on the model you happened to pick.
 
 ### Weaknesses
 
--
-
--
-
--
+- **Agent performance drifts.** Behaviour drifts over a long session — a common failure mode, and one I felt in this project.
+- **Technical barriers remain.** It still asks a lot of someone from a non-technical background — understandable, but real.
+- **Hard to stay on top of progress.** Following what had actually been built, and reading back through the build history, was difficult for me.
 
 ---
 
