@@ -20,6 +20,11 @@ import {
   type Row,
 } from "./schema";
 import { SEED_COUNTS, seedTables } from "./seed";
+import {
+  migrateShoppingListKeys,
+  migrateShoppingDismissalKeys,
+} from "./migrations";
+import { clearStorageError, reportStorageError } from "./storage-error";
 
 const STORE_KEY = "kitchenmate.local-db.v1";
 /** Where a store that could not be read is put, rather than thrown away. */
@@ -219,6 +224,13 @@ export class LocalDb {
     this.tables = stored.tables;
     this.delivered = stored.delivered;
     this.absorbNewSeedRows();
+    // Backfill the shopping list's canonical identity and fold any collisions
+    // (DEC-009 / RVW-085). Runs after the seed catch-up so newly added rows are
+    // covered too; a no-op once the store has been migrated.
+    if (migrateShoppingListKeys(this)) this.persist();
+    // Re-key old `<name>|<unit>` refusals onto the canonical key instead of
+    // letting the next regeneration sweep them as stale (DEC-009 / RVW-105).
+    if (migrateShoppingDismissalKeys(this)) this.persist();
   }
 
   /**
@@ -276,9 +288,15 @@ export class LocalDb {
           delivered: [...this.delivered],
         }),
       );
+      // A write that reached the store resolves an earlier failure: the whole
+      // store is written every time, so once one lands nothing is at risk.
+      clearStorageError();
     } catch (e) {
       // Almost certainly the ~5 MB quota, hit by uploading big photos. Staying
-      // up with an in-memory-only store beats failing hard mid-edit.
+      // up with an in-memory-only store beats failing hard mid-edit, but the
+      // cook must see it: the failure is reported to the app shell (DES-006 /
+      // REQ-104), which renders a persistent banner — never console-only.
+      reportStorageError("write-failed", e);
       console.warn(
         "[local-db] could not save to localStorage; changes made in this " +
           "session will be lost on reload.",
@@ -833,7 +851,15 @@ export function createLocalClient() {
        * whatever is still legible in it can be recovered by hand.
        */
       rescue: () => {
-        const raw = localStorage.getItem(RESCUE_KEY);
+        // A read can fail too (storage denied or unavailable). Catch it rather
+        // than throwing out of a rescue helper — there is simply nothing to
+        // hand back (DES-006).
+        let raw: string | null = null;
+        try {
+          raw = localStorage.getItem(RESCUE_KEY);
+        } catch {
+          return null;
+        }
         if (!raw) return null;
         try {
           return JSON.parse(raw) as unknown;

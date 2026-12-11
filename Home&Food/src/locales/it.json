@@ -2,6 +2,10 @@
   "app": {
     "name": "KitchenMate"
   },
+  "storageError": {
+    "title": "Non è stato possibile salvare l'ultima modifica",
+    "body": "Questo browser non è riuscito a scrivere nella memoria locale — potrebbe essere piena o bloccata. La modifica è ancora qui per ora, ma andrà persa al ricaricamento. Salva una copia dei tuoi dati dalla barra in alto per conservarla."
+  },
   "nav": {
     "recipes": "Ricette",
     "pantry": "Dispensa",
@@ -226,5 +230,15 @@
     "choose": "Ripristina da un file…",
     "replace": "Sostituisci tutto",
     "replaceWarning": "Questo sostituisce tutto ciò che è in questo browser con il contenuto del file. Quello che c'è ora non viene conservato — salva prima una copia se ti serve."
+  },
+  "dinner": {
+    "title": "Cena stasera",
+    "subtitle": "Dalla tua dispensa",
+    "empty": "Nessuna ricetta corrisponde a questi filtri — togli un filtro per vedere i suggerimenti.",
+    "canCookNow": "Puoi cucinarlo ora",
+    "missing": "{{n}} mancanti: {{items}}",
+    "addMissing": "Aggiungi i mancanti alla lista",
+    "added": "Aggiunto",
+    "viewList": "Vedi lista"
   }
 }

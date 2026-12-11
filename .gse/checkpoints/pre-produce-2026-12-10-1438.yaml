@@ -1,0 +1,29 @@
+timestamp: "2026-12-10T14:38:10Z"
+activity: pre-produce
+sprint: 2
+task: TASK-003
+note: "Mini-checkpoint before producing TASK-003 (« Dinner tonight » section). Integration branch carries TASK-019 + design + TASK-006; the TASK-003 branch forked from integration (non-stacked)."
+status_snapshot:
+  current_sprint: 2
+  current_phase: LC01
+  last_activity: /gse:produce
+  health_score: 7.25
+backlog_sprint_snapshot:
+  - id: TASK-019
+    status: review
+    complexity: 1
+  - id: TASK-006
+    status: review
+    complexity: 2
+  - id: TASK-003
+    status: planned
+    complexity: 3
+  - id: TASK-004
+    status: planned
+    complexity: 2
+  - id: TASK-014
+    status: planned
+    complexity: 2
+  - id: TASK-008
+    status: planned
+    complexity: 2

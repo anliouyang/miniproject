@@ -1,0 +1,28 @@
+# GSE-One Health History
+# Appended by /gse:review and /gse:health. One entry per sprint, for trend analysis.
+
+history:
+  - sprint: 1
+    overall: 7.25
+    dimensions:
+      requirements_coverage: 4
+      test_pass_rate: 10
+      design_debt: 7
+      review_findings: 7
+      complexity_budget: 5
+      traceability: 9
+      git_hygiene: 8
+      ai_integrity: 7
+    recorded: "2026-12-10"
+  - sprint: 2
+    overall: 6.63
+    dimensions:
+      requirements_coverage: 8
+      test_pass_rate: 10
+      design_debt: 7.5
+      review_findings: 2.5
+      complexity_budget: 0
+      traceability: 9
+      git_hygiene: 7
+      ai_integrity: 9
+    recorded: "2026-12-11"

@@ -1,0 +1,31 @@
+# The build context is Home&Food/ (DEC-007). Keep it to what the Vite build
+# actually reads: nothing secret, nothing large and unused (RVW-086).
+
+# Dependencies and build output — reinstalled / regenerated inside the image.
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Version control, tooling and CI metadata.
+.git
+.gitignore
+.claude
+.dockerignore
+
+# Docs and coverage are not part of the shipped app.
+docs
+coverage
+*.log
+.DS_Store
+
+# Environment files — never bake a secret into the image (REQ-103 / RVW-086).
+.env
+.env.*
+*.local
+
+# Local-only data used by the data-loading scripts, not by the app bundle.
+# (`backup/` deliberately stays: src/lib/local-db/seed.ts imports
+# backup/data/*.json, so the seed data must be in the context.)
+DataLoad
+system

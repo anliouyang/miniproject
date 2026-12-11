@@ -114,6 +114,21 @@ describe("recommendDinner — ranking", () => {
     expect(out.map((e) => e.missingCount)).toEqual([1, 3]);
   });
 
+  it("TST-010 — orders a multi-element library by missing count, not by luck (RVW-046 regression)", () => {
+    // Sprint 1's fix for RVW-046 dropped the parentheses around the id tie-break. Because
+    // `?:` binds looser than `||`, the comparator returned -1 for EVERY pair whose
+    // missing-count differed, so the array was left unsorted — and the 1–2 element cases
+    // above passed by accident. Four distinct missing counts make the comparator's
+    // inconsistency impossible to hide.
+    const zero = recipe("z0", "Zero", [ing("Onion")]);
+    const one = recipe("z1", "One", [ing("Onion"), ing("Chili")]);
+    const two = recipe("z2", "Two", [ing("Onion"), ing("Chili"), ing("Tofu")]);
+    const three = recipe("z3", "Three", [ing("Onion"), ing("Chili"), ing("Tofu"), ing("Rice")]);
+    const out = recommendDinner(input({ recipes: [three, one, two, zero], pantryKeys: pantry("onion") }));
+    expect(out.map((e) => e.missingCount)).toEqual([0, 1, 2, 3]);
+    expect(out.map((e) => e.recipe.id)).toEqual(["z0", "z1", "z2", "z3"]);
+  });
+
   it("TST-002 — breaks ties alphabetically on the displayed English name (criterion 6)", () => {
     const z = recipe("z", "Zucchini Bake", [ing("Onion")]);
     const a = recipe("a", "Apple Bake", [ing("Onion")]);

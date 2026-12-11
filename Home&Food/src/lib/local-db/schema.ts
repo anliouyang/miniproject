@@ -125,10 +125,18 @@ export const TABLES: Record<string, TableDef> = {
     primaryKey: ["id"],
     columns: [
       "id", "source", "name_en", "name_it", "name_zh", "quantity", "unit",
-      "checked", "category_id", "created_at",
+      "checked", "category_id", "item_key", "created_at",
     ],
     defaults: { id: uuid, checked: no, created_at: now },
-    unique: [{ name: "shopping_list_items_pkey", columns: ["id"] }],
+    unique: [
+      { name: "shopping_list_items_pkey", columns: ["id"] },
+      // The canonical identity of the ingredient, `pantryKey(name_en)` — one
+      // line per ingredient, globally (DEC-009 / RVW-085). Mirrors the pantry's
+      // `idx_pantry_items_name_lower`; a violation is the 23505 the add-missing
+      // upsert and the regeneration lean on. NULL keys never collide, so rows
+      // written before the migration are left to it (see migrations.ts).
+      { name: "idx_shopping_list_items_item_key", columns: ["item_key"] },
+    ],
   },
 
   /**

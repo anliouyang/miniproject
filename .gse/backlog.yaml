@@ -5,7 +5,7 @@ items:
     each with its missing ingredient names, reusing FilterBar for cuisine/diet/time/meal-type selection. Explicit
     empty state when a filter combination matches nothing; ''can cook now'' when missing count is zero.'
   artefact_type: code
-  sprint: null
+  sprint: 2
   priority: must
   complexity: 3
   traces:
@@ -18,36 +18,37 @@ items:
     onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing
     1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine;
     adding Chinese shows the explicit empty state.
-  status: open
+  status: done
+  review_findings_fixed: 3
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-03
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-02/feat/dinner-tonight
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: 9d41c91
     uncommitted_changes: 0
-  github_issue: null
+  github_issue: 1
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-003
+    timestamp: "2026-12-10T14:50:22Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "44 tests pass; the section renders per REQ-002 criteria 1-4; a sprint-1 ranking-engine defect was found and fixed (RVW-046 regression) with a multi-element test."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T14:50:22Z'
 - id: TASK-004
   title: Add a recommendation's missing ingredients to the shopping list, idempotently
   description: One action on a recommendation pushes its missing ingredient names onto the shopping list. shopping_list_items
     currently has no uniqueness constraint, so a naive insert duplicates rows on the second press. The dedupe rule
     is a data-model decision and must be settled in DESIGN before implementation.
   artefact_type: code
-  sprint: null
+  sprint: 2
   priority: must
   complexity: 2
   traces:
@@ -58,35 +59,36 @@ items:
     - GAP-04
   acceptance_criteria: Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row;
     checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code.
-  status: open
+  status: done
+  review_findings_fixed: 5
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-04
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-02/feat/shopping-list-action
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: 7045003
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-004
+    timestamp: "2026-12-11T08:13:01Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "52 tests pass; idempotent add-missing (REQ-003 criteria 1-3), criterion 9, the item_key migration, and the auto-path alignment onto item_key."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-11T08:13:01Z'
 - id: TASK-006
   title: Regression test for existing planner and shopping-list behaviour
   description: 'The recommendation work touches shared filter and storage code. A small regression test pins the
     behaviour the card says must keep working: the planner''s week and the shopping list''s rows and check state.'
   artefact_type: test
-  sprint: null
+  sprint: 2
   priority: must
   complexity: 2
   traces:
@@ -98,29 +100,30 @@ items:
     - GAP-06
   acceptance_criteria: A test fails if the planner loses its week slots or the shopping list loses a row or its
     checked state; it passes on the current code before refactoring begins.
-  status: open
+  status: done
+  review_findings_fixed: 2
   requires_review: false
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-06
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-02/test/regression-baseline
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: bd2cd99
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-002
+    timestamp: "2026-12-10T14:38:10Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "38 tests pass (36 existing + TST-054/TST-055 baseline); baseline confirmed on the current code."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-10T14:38:10Z'
 - id: TASK-007
   title: 'CI workflow: typecheck, test, lint, build'
   description: GitHub Actions workflow running the four checks on push and pull request, with no secret and no network
@@ -165,9 +168,10 @@ items:
   description: Build the Vite output and serve it from nginx:alpine in one container on port 80, built for linux/arm64.
     Vite is the only memory risk under 512 MB, so the build may be done outside the container and the dist copied
     in. A .dockerignore file is a named deliverable, and the no-secret property is proven by a positive assertion
-    over the image contents rather than by a successful build (RVW-021).
+    over the image contents rather than by a successful build (RVW-021). The app lives in Home&Food/, so the Dockerfile
+    sits there and the build context is Home&Food/, not the repository root (advisor ticket #3).
   artefact_type: config
-  sprint: null
+  sprint: 2
   priority: must
   complexity: 2
   traces:
@@ -176,32 +180,33 @@ items:
     derives_from:
     - INT-001
     - GAP-08
-  acceptance_criteria: docker build --platform linux/arm64 . succeeds; the running container answers GET / with
-    HTTP 200; a positive assertion over the image contents finds no secret value in the built output; .dockerignore
-    excludes node_modules, dist, .git, docs, env files and *.local.
-  status: open
+  acceptance_criteria: docker build --platform linux/arm64 ./Home&Food succeeds; the running container answers GET /
+    with HTTP 200; a positive assertion over the image contents finds no secret value in the built output;
+    .dockerignore excludes node_modules, dist, .git, docs, env files and *.local.
+  status: done
+  review_findings_fixed: 1
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-08
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-02/chore/dockerfile-arm64
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: 0a78c29
     uncommitted_changes: 0
-  github_issue: null
+  github_issue: 3
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-006
+    timestamp: "2026-12-11T09:15:46Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "58 tests pass; the ARM64 image builds, the container answers GET / with 200, and the no-secret assertion over the image contents passes (REQ-103)."
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-11T09:15:46Z'
 - id: TASK-010
   title: Remove Restaurants from the deployed navigation
   description: 'The card keeps the Restaurants code but takes the screen out of navigation. Also covers the two
@@ -366,7 +371,7 @@ items:
     the cook's pantry edits vanish on reload with nothing on screen. REQ-104 requires a bounded, user-visible failure
     state.
   artefact_type: code
-  sprint: null
+  sprint: 2
   priority: must
   complexity: 2
   traces:
@@ -376,29 +381,29 @@ items:
     - RVW-020
   acceptance_criteria: A forced write failure sets a visible error state; the message renders in the app shell;
     the edit is not silently discarded; the app stays usable after the failure.
-  status: open
+  status: reviewed
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T09:53:09Z
   origin: review
   origin_ref: RVW-020
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-02/feat/visible-save-failure
+    branch_status: active
     worktree: null
     worktree_status: null
-    last_commit: null
+    last_commit: d75b338
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-005
+    timestamp: "2026-12-11T08:26:54Z"
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: "55 tests pass; a forced write failure sets a visible state and renders in the app shell (REQ-104 / DES-006)."
   created: '2026-12-10T14:25:00Z'
-  updated: '2026-12-10T14:25:00Z'
+  updated: '2026-12-11T08:26:54Z'
 - id: TASK-015
   title: Tighten lint so warnings can fail the build
   description: npm run lint runs `eslint .` with no --max-warnings, so rules set to `warn` are inert. no-console
@@ -564,3 +569,45 @@ items:
     summary: null
   created: '2026-12-10T16:25:00Z'
   updated: '2026-12-10T16:25:00Z'
+- id: TASK-019
+  title: Point the pre-merge checks and CI at the app's real directory
+  description: The app lives in Home&Food/ (package.json, package-lock.json, src, vite.config.ts) while the repo root has
+    no manifest. git.pre_merge_check and the planned CI workflow (TASK-007) both run npm commands from the root, where they
+    resolve nothing — npm audit silently no-opped during the sprint-2 kickoff. Align the working directory, either by
+    prefixing the checks with the app path or by moving the app to the repo root.
+  artefact_type: config
+  sprint: 2
+  priority: must
+  complexity: 1
+  traces:
+    implements:
+    - REQ-102
+    derives_from:
+    - INT-001
+    - GAP-11
+  acceptance_criteria: The four checks (typecheck, test, lint, build) succeed when run from the documented location; the
+    dependency audit scans Home&Food/package-lock.json; the CI workflow added by TASK-007 invokes the checks with the app
+    directory as its working directory.
+  status: reviewed
+  requires_review: true
+  delivered_at: null
+  completed_at: 2026-12-11T09:53:09Z
+  origin: assess
+  origin_ref: GAP-11
+  git:
+    branch: gse/sprint-02/chore/app-directory
+    branch_status: active
+    worktree: null
+    worktree_status: null
+    last_commit: 743c2e5
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-001
+    timestamp: "2026-12-10T14:16:37Z"
+    pass_rate: 100
+    code_coverage: null
+    summary: "Four checks from Home&Food/ pass (typecheck, 36 tests, lint with 1 warning, build); the dependency audit now scans the lockfile."
+  created: '2026-12-10T14:00:31Z'
+  updated: '2026-12-10T14:16:37Z'

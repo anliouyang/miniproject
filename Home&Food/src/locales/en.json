@@ -2,6 +2,10 @@
   "app": {
     "name": "KitchenMate"
   },
+  "storageError": {
+    "title": "Your last change could not be saved",
+    "body": "This browser could not write to its local storage — it may be full or blocked. Your edit is still here for now, but it will be lost when you reload. Save a copy of your data from the top bar to keep it."
+  },
   "nav": {
     "recipes": "Recipes",
     "pantry": "Pantry",
@@ -226,5 +230,15 @@
     "choose": "Restore from a file…",
     "replace": "Replace everything",
     "replaceWarning": "This replaces everything in this browser with the contents of the file. What is here now is not kept — save a copy first if you want one."
+  },
+  "dinner": {
+    "title": "Dinner tonight",
+    "subtitle": "From your pantry",
+    "empty": "No recipe matches these filters — remove one to see suggestions.",
+    "canCookNow": "Can cook now",
+    "missing": "{{n}} missing: {{items}}",
+    "addMissing": "Add missing to list",
+    "added": "Added",
+    "viewList": "View list"
   }
 }

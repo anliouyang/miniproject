@@ -5,9 +5,9 @@ gse:
   branch: gse/sprint-02/integration
   elicitation_summary: "User's own words, asked as 'what would make this feature wrong even if it technically works?': 'the recommendation is based on the shopping list or an outdated pantry list'. Agent reformulation: correctness of the recommendation is about the SOURCE of truth — it must read the pantry as it currently is, at the moment of asking, and must never derive availability from the shopping list nor serve a ranking computed from a stale pantry. The coupling this creates is itself tested (REQ-002 criterion 9): pushing missing ingredients to the shopping list must not alter the pantry or the ranking. Other quality expectations surfaced: honesty of the missing count, no invisible exclusions caused by incomplete tags, and no fiddly interaction at 6pm. The frozen project card (docs/project.md v8) supplies the functional detail; this elicitation adds the freshness/no-shopping-list constraint that the card leaves implicit."
   traces:
-    derives_from: [PLN-001, INT-001]
-    decided_by: [DEC-003]
-  status: seeded
+    derives_from: [PLN-002, INT-001]
+    decided_by: [DEC-003, DEC-006, DEC-007, DEC-008]
+  status: approved
   carried_from: 1
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -34,7 +34,7 @@ gse:
 - **Feature:** pantry
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — verified in sprint 2 (TASK-006); the behaviour already exists, this REQ pins it
 - **Verified in:** sprint 2 (TASK-006 regression test) — the behaviour already exists; this REQ pins it.
 - **Type:** functional
 - **Actor:** the household cook
@@ -47,14 +47,14 @@ gse:
   2. Given a pantry holding "Silken Tofu", when I add "silken tofu", then the pantry still holds one row for it (case-insensitive identity).
   3. Given those rows, when I reload the app, then the same rows are present.
   4. Given I remove white rice, when I reload, then white rice is absent and the other rows remain.
-- **Traces:** derives_from (INT-001) | tested_by (TASK-006) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (INT-001) | tested_by (TST-052, TST-053) | supersedes (—) | superseded_by (—)
 
 ### REQ-002 — Recommend dinner from the pantry, narrowed by tags
 
 - **Feature:** recommendation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — UI criteria (1–4) now in scope (TASK-003)
 - **Verified in:** sprint 1 for the pure logic (criteria 5–10, TASK-002); sprint 2 for the screen (criteria 1–4, TASK-003).
 - **Type:** functional
 - **Actor:** the household cook at 6 pm
@@ -73,14 +73,14 @@ gse:
   8. Given I add or remove a pantry item, when I return to « Dinner tonight », then the ranking reflects the pantry's current contents and not a previously computed result.
   9. Given I add a recipe's missing ingredients to the shopping list, when I return to « Dinner tonight », then the ranking is unchanged and nothing has been added to the pantry.
   10. Given a recipe with no tags, when I select any tag, then it is absent; when no tag is selected, then it is present.
-- **Traces:** derives_from (TASK-001, TASK-002, TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-001, TASK-002, TASK-003) | tested_by (TST-045, TST-046, TST-047, TST-048) | supersedes (—) | superseded_by (—)
 
 ### REQ-003 — Turn a near-miss into a shopping list
 
 - **Feature:** shopping-list
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — built in sprint 2 (TASK-004)
 - **Verified in:** sprint 2 (TASK-004)
 - **Type:** functional
 - **Actor:** the household cook
@@ -91,7 +91,7 @@ gse:
   1. Given Mapo tofu is recommended with Sichuan pepper missing, when I add its missing ingredients, then exactly 1 row for Sichuan pepper exists.
   2. Given that row exists, when I add the same recipe's missing ingredients again, then still exactly 1 row exists.
   3. Given I check that row, when I reload, then the row is still checked.
-- **Traces:** derives_from (TASK-004) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-004) | tested_by (TST-049, TST-050, TST-051) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — The recipe library carries complete tags
 
@@ -111,14 +111,14 @@ gse:
   2. Given a recipe tagged Vegetarian, when I filter Vegetarian, then it appears; given a recipe tagged No restriction, then it does not appear under Vegetarian.
   3. Given a recipe tagged Quick, when `filterRecipes(Quick)` runs, then it returns that recipe, and every recipe the recommendation returns under Quick carries the Quick tag.
   4. Given the tag data, when tag ids are compared against `backup/data/tags.json`, then no id exists that is not one of the 14 known tags.
-- **Traces:** derives_from (TASK-009) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-009) | tested_by (TST-011, TST-012, TST-018) | supersedes (—) | superseded_by (—)
 
 ### REQ-005 — The existing planner and screens keep working
 
 - **Feature:** regression
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — verified in sprint 2 (TASK-006)
 - **Verified in:** sprint 2 (TASK-006)
 - **Type:** functional
 - **Actor:** the household cook
@@ -129,15 +129,15 @@ gse:
   1. Given the planner holds a week of slots, when the recommendation code lands, then the same slots and the same recipes are shown.
   2. Given the shopping list holds rows, some checked, when the recommendation code lands, then the same rows and check states remain.
   3. Given the recipes screen with no filter selected, when it renders, then it lists the same recipes as before the refactor.
-- **Traces:** derives_from (TASK-006) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-054, TST-055, TST-056) | supersedes (—) | superseded_by (—)
 
 ### REQ-006 — Restaurants is not reachable from navigation
 
 - **Feature:** navigation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
-- **Verified in:** sprint 2 (TASK-010)
+- **Changed:** sprint 2 — verification deferred to a later cycle (TASK-010, DEC-008)
+- **Verified in:** a later cycle (TASK-010 deferred by DEC-008)
 - **Type:** functional
 - **Actor:** the household cook
 - **Capability:** not be offered a screen that is out of scope for this slice
@@ -163,44 +163,44 @@ gse:
 - **Target:** ≥ 80% line coverage on those modules; table-driven cases covering every REQ-002 criterion **verified in sprint 1** (criteria 5–10)
 - **Measurement:** vitest coverage report scoped to the new pure modules; the case table is reviewed against REQ-002 criteria 5–10
 - **Priority:** Must
-- **Traces:** derives_from (TASK-002, TASK-005) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-002, TASK-005) | tested_by (TST-001–TST-010, TST-019) | supersedes (—) | superseded_by (—)
 
 ### REQ-102 — Four checks are green on the delivered commit
 
 - **Feature:** engineering
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
-- **Verified in:** sprint 1 locally (TASK-005); CI parity in sprint 2 (TASK-007)
+- **Changed:** sprint 2 — checks now run from `Home&Food/` (TASK-019); the CI form is deferred (DEC-008)
+- **Verified in:** sprint 1 locally (TASK-005), invoked from `Home&Food/` since sprint 2 (TASK-019); CI parity deferred to a later cycle (TASK-007, DEC-008)
 - **Type:** non-functional
 - **Category:** maintainability
 - **Metric:** the four project checks — typecheck, test, lint, build — plus the count of new `any` types introduced
-- **Target:** all four pass **locally** on the sprint-1 delivered commit; CI parity is verified when TASK-007 lands in sprint 2; no new `any` introduced
-- **Measurement:** the local run log of the four commands on the delivered commit; the CI run log replaces it from sprint 2 onward
+- **Target:** all four pass **locally** on the delivered commit, invoked from `Home&Food/` (TASK-019); CI parity is verified when TASK-007 lands in a later cycle (DEC-008); no new `any` introduced
+- **Measurement:** the local run log of the four commands from `Home&Food/`; the CI run log replaces it when TASK-007 lands
 - **Priority:** Must
-- **Traces:** derives_from (TASK-005, TASK-007) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-005, TASK-007) | tested_by (TST-060, TST-061) | supersedes (—) | superseded_by (—)
 
 ### REQ-103 — The static image builds for ARM64 and serves the app
 
 - **Feature:** engineering
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — build context set to `Home&Food/` (DEC-007)
 - **Verified in:** sprint 2 (TASK-008)
 - **Type:** non-functional
 - **Category:** compatibility
 - **Metric:** image build result for linux/arm64, and the HTTP status of `/`
-- **Target:** `docker build --platform linux/arm64 .` succeeds; the running container answers GET / with HTTP 200; no secret is baked into the image
-- **Measurement:** the build command, then `curl -I` against the running container
+- **Target:** `docker build --platform linux/arm64 ./Home&Food` succeeds (the app lives in `Home&Food/`, DEC-007); the running container answers GET / with HTTP 200; no secret is baked into the image
+- **Measurement:** the build command, then `curl -I` against the running container; the no-secret check scans the image for env-named files and secret-shaped strings (the literal `.env.local` values are blocked from the agent harness, so the assertion is shape-based — recorded honestly in `test-reports/TCP-006-task-008.md`).
 - **Priority:** Must
-- **Traces:** derives_from (TASK-008) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-008) | tested_by (TST-059) | supersedes (—) | superseded_by (—)
 
 ### REQ-104 — A failed save is visible, never silent
 
 - **Feature:** reliability
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 2 — built in sprint 2 (TASK-014)
 - **Verified in:** sprint 2 (TASK-014)
 - **Type:** non-functional
 - **Category:** reliability
@@ -209,7 +209,7 @@ gse:
 - **Measurement:** a unit test forces the store write to throw and asserts an error state is set; one integration test asserts the message renders; a manual check that filling the storage quota surfaces the message rather than a silent loss
 - **Priority:** Must
 - **Rationale:** the whole product is `localStorage`; a store that fails silently has no integrity guarantee, and the pantry is the input to every recommendation. Raised as RVW-020 (HIGH) by the design security pass.
-- **Traces:** derives_from (RVW-020) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (RVW-020) | tested_by (TST-057, TST-058) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 
@@ -219,16 +219,16 @@ _None yet._
 
 | Req ID  | Feature        | Since    | Tests | Status | Sprint coverage                    | Superseded by |
 |---------|----------------|----------|-------|--------|------------------------------------|---------------|
-| REQ-001 | pantry         | sprint 1 |       | approved | verified sprint 2 (TASK-006)       | —             |
-| REQ-002 | recommendation | sprint 1 |       | approved | logic 5–10 sprint 1 · UI 1–4 sprint 2 | —          |
-| REQ-003 | shopping-list  | sprint 1 |       | approved | verified sprint 2 (TASK-004)       | —             |
-| REQ-004 | recipe-tags    | sprint 1 |       | approved | verified sprint 1 (TASK-009)       | —             |
-| REQ-005 | regression     | sprint 1 |       | approved | verified sprint 2 (TASK-006)       | —             |
-| REQ-006 | navigation     | sprint 1 |       | approved | verified sprint 2 (TASK-010)       | —             |
-| REQ-101 | recommendation | sprint 1 |       | approved | verified sprint 1 (TASK-002)       | —             |
-| REQ-102 | engineering    | sprint 1 |       | approved | local sprint 1 · CI sprint 2       | —             |
-| REQ-103 | engineering    | sprint 1 |       | approved | verified sprint 2 (TASK-008)       | —             |
-| REQ-104 | reliability    | sprint 1 |       | approved | verified sprint 2 (TASK-014)       | —             |
+| REQ-001 | pantry | sprint 1 | TST-052, TST-053 | approved | verified sprint 2 (TASK-006) | — |
+| REQ-002 | recommendation | sprint 1 | TST-045–048 | approved | logic 5–10 sprint 1 · UI 1–4 sprint 2 | — |
+| REQ-003 | shopping-list | sprint 1 | TST-049–051 | approved | verified sprint 2 (TASK-004) | — |
+| REQ-004 | recipe-tags | sprint 1 | TST-011, 012, 018 | approved | verified sprint 1 (TASK-009) | — |
+| REQ-005 | regression | sprint 1 | TST-054–056 | approved | verified sprint 2 (TASK-006) | — |
+| REQ-006 | navigation | sprint 1 | — (deferred) | approved | deferred to a later cycle (TASK-010, DEC-008) | — |
+| REQ-101 | recommendation | sprint 1 | TST-001–010, 019 | approved | verified sprint 1 (TASK-002) | — |
+| REQ-102 | engineering | sprint 1 | TST-060, TST-061 | approved | local from Home&Food/ sprint 2 (TASK-019) · CI deferred (TASK-007, DEC-008) | — |
+| REQ-103 | engineering | sprint 1 | TST-059 (manual) | approved | verified sprint 2 (TASK-008, context Home&Food/ DEC-007) | — |
+| REQ-104 | reliability | sprint 1 | TST-057, TST-058 | approved | verified sprint 2 (TASK-014) | — |
 
 ## Quality Coverage Matrix
 

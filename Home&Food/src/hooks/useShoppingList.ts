@@ -7,7 +7,7 @@ import {
 } from "@/lib/shopping-list";
 import { buildNameColumns } from "@/hooks/usePantry";
 import { fetchCategories } from "@/hooks/useCategories";
-import { resolveCategoryId } from "@/lib/ingredients";
+import { resolveCategoryId, pantryKey } from "@/lib/ingredients";
 import type { Lang } from "@/lib/pick-lang";
 import type { Tables } from "@/types/database";
 
@@ -95,6 +95,10 @@ export function useShoppingMutations() {
         .insert({
           source: "manual",
           ...names,
+          // One identity governs the table (DEC-009): a manual row carries the
+          // same canonical key the auto and add-missing paths write, so the
+          // unique index folds the three paths onto one line per ingredient.
+          item_key: pantryKey(names.name_en),
           category_id: resolveCategoryId(
             args.category_id,
             names.name_en,
@@ -117,9 +121,12 @@ export function useShoppingMutations() {
     mutationFn: async (args: { id: string; name: string; lang: Lang }) => {
       const value = args.name.trim();
       if (!value) throw new Error("empty");
+      // Renaming the English name moves the row's canonical identity with it
+      // (DEC-009) — otherwise a re-typed ingredient would stop colliding with
+      // the auto/add-missing rows for the same thing and duplicate reappears.
       const patch =
         args.lang === "en"
-          ? { name_en: value }
+          ? { name_en: value, item_key: pantryKey(value) }
           : args.lang === "it"
             ? { name_it: value }
             : { name_zh: value };
@@ -160,7 +167,7 @@ export function useShoppingMutations() {
         .eq("id", id);
       if (error) throw error;
 
-      if (row?.source === "auto") await dismissIngredient(row.name_en, row.unit);
+      if (row?.source === "auto") await dismissIngredient(row.name_en);
     },
     onSuccess: invalidateShopping,
   });
@@ -194,7 +201,7 @@ export function useShoppingMutations() {
       if (error) throw error;
       const rows = (data ?? []) as ShoppingItem[];
       for (const row of rows) {
-        if (row.source === "auto") await dismissIngredient(row.name_en, row.unit);
+        if (row.source === "auto") await dismissIngredient(row.name_en);
       }
       return rows;
     },
