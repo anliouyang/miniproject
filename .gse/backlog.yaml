@@ -15,7 +15,7 @@ items:
     - GAP-07
   acceptance_criteria: A green run on the delivered commit shows all four checks executed and passing; a deliberately
     broken ranking rule makes the run red.
-  status: planned
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -23,21 +23,21 @@ items:
   origin_ref: GAP-07
   git:
     branch: gse/sprint-03/chore/ci-workflow
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: TCP-010
+    timestamp: '2026-12-11T12:53:00Z'
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: '87 tests pass (4 new policy assertions: TST-072 x4); four checks green. CI workflow runs the four checks from Home&Food/, both audit levels, SHA-pinned actions, read-only token.'
   created: '2026-12-10T11:09:17Z'
-  updated: '2026-12-10T11:09:17Z'
+  updated: '2026-12-11T12:53:00Z'
 - id: TASK-010
   title: Remove Restaurants from the deployed navigation
   description: 'The card keeps the Restaurants code but takes the screen out of navigation. Also covers the two

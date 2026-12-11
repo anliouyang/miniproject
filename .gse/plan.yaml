@@ -33,8 +33,8 @@ tasks:
 budget:
   total: 11          # sum of selected task complexity
   cap: 12            # config.yaml complexity.budget_per_sprint; 1 point held as reserve (DEC-011)
-  consumed: 7
-  remaining: 4
+  consumed: 9
+  remaining: 2
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
