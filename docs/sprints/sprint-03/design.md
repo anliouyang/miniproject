@@ -4,11 +4,11 @@ gse:
   sprint: 3
   branch: gse/sprint-03/integration
   traces:
-    derives_from: []
-    implements: []
-    tested_by: []
-    decided_by: []
-  status: seeded
+    derives_from: [TASK-007, TASK-013, TASK-016, TASK-017, TASK-018]
+    implements: [REQ-002, REQ-005, REQ-007, REQ-101, REQ-102]
+    tested_by: [TST-062, TST-065, TST-066, TST-071, TST-072, TST-073]
+    decided_by: [DEC-012, DEC-013, DEC-014]
+  status: approved
   carried_from: 2
   created: "2026-12-11"
   updated: "2026-12-11"
@@ -65,6 +65,22 @@ and `ingredients`; neither depends on `recommendation`.
 
 `lib/*` imports only `lib/*` and types; `components/*` and `hooks/*` sit above them.
 
+**Sprint-3 changes (DEC-012/013/014) — no new modules, three edits inside existing ones:**
+
+```
+  lib/recipe-filter ── now consumes the tag catalogue (TAG → category), not the candidates
+        ▲                (DEC-012); RecipePicker's private duplicate filter is deleted
+        └── consumers: pages/RecipesPage, lib/recommendation, components/planner/RecipePicker
+
+  lib/local-db/client.restore() + inspect() ── validate row types before any write (DEC-013)
+  components/layout/BackupDialog ── shows the rejection (plain language, role="alert")
+
+  vitest 5 + i18next 27 ── toolchain majors taken to clear all advisories (DEC-014);
+  .github/workflows/ci ── runs the four checks from Home&Food/ + the audit gate (TASK-007)
+```
+
+The one-way dependency rule is unchanged: `lib/*` still imports only `lib/*` and types; nothing under `lib/` imports a page or component.
+
 ## Component Diagram
 
 ```
@@ -87,13 +103,12 @@ No cycles. `lib/recipe-filter` imports only types. `lib/recommendation` imports
 ### Interface: `filterRecipes` (src/lib/recipe-filter.ts)
 
 - **Provider:** `lib/recipe-filter`
-- **Consumer:** `pages/RecipesPage`, `lib/recommendation`
+- **Consumer:** `pages/RecipesPage`, `lib/recommendation`, `components/planner/RecipePicker` (its private duplicate is deleted — DEC-012)
 - **Contract:**
-  - `filterRecipes(recipes: Recipe[], selected: Set<string>): Recipe[]`
-  - Input: any recipe list; a set of selected tag ids (may be empty)
+  - `filterRecipes(recipes: Recipe[], selected: Set<string>, tagCategory: ReadonlyMap<string, TagCategory>): Recipe[]`
+  - Input: any recipe list; a set of selected tag ids (may be empty); a tag-id → category lookup **from the tag catalogue** (the same catalogue the FilterBar reads)
   - Output: recipes matching the selection. Empty selection returns the input list.
-  - Semantics: OR within a tag category, AND across categories; a recipe with no
-    tags matches only an empty selection.
+  - Semantics: OR within a tag category, AND across categories; **every selected tag contributes a constraint** — a tag that no candidate carries narrows the result to empty rather than being silently ignored (DEC-012). A recipe with no tags matches only an empty selection.
   - Errors: none — total function, no throws
   - Side effects: none (read-only, no mutation of `recipes`)
 
@@ -181,6 +196,17 @@ No cycles. `lib/recipe-filter` imports only types. `lib/recommendation` imports
     user's edit is not discarded, and the app stays usable (REQ-104).
   - Read failures on the rescue path (`localStorage.getItem`) are caught, not thrown.
 
+### Interface: the backup surface — `inspect()` / `restore()` / `rescue()` (DES-008)
+
+- **Provider:** `lib/local-db/client` (static `inspect`, instance `restore` / `rescue`)
+- **Consumer:** `components/layout/BackupDialog`
+- **Contract:**
+  - `inspect(text: string): Record<string, number>` — parses and **type-validates** a backup document without touching the store; throws a plain-language message if it is not a KitchenMate backup or a row carries the wrong type.
+  - `restore(text: string): Record<string, number>` — re-validates, then replaces every table and persists. Validation runs **before** any mutation: on rejection the store is untouched. Unknown tables are ignored; missing ones come back empty, so a snapshot taken before a table existed still restores.
+  - `rescue(): unknown` — returns the rescue snapshot if present, and reports "nothing to rescue" on a storage read failure rather than throwing.
+  - Errors: `inspect` / `restore` throw user-facing messages (rendered by `BackupDialog`, never console-only — RVW-104 class); `rescue` never throws.
+  - Side effects: `restore` writes every table, and only after validation passes.
+
 ## Data Model
 
 **Unchanged in sprint 1.** The sprint writes no schema change: `pantry_items`
@@ -229,7 +255,67 @@ of these pulls a runtime dependency, that is re-gated at PRODUCE.
 Tests run against pure functions — no DOM needed for REQ-002/REQ-101. Testing
 Library is needed only when sprint 2 renders the screen (now the case).
 
+**Sprint 3 — toolchain (DEC-014):** the two blocking advisories are cleared by
+scoped majors — `vitest` 3 → **5** (tinypool ≤2.1.1, critical) and `i18next`
+23 → **27** (the only *shipped* advisory, moderate); `vite`, `source-map-js` and
+`postcss` clear with a non-breaking `npm audit fix`. i18next 27 is re-checked
+across the app's three locales (en / it / zh), and vitest 5 is re-run against the
+existing 75-test suite before delivery. No new runtime dependency is introduced —
+the i18next major is a version bump of an existing one, not an addition.
+
+## Design Decisions (sprint 3)
+
+### DES-007 — The filter's constraints come from the tag catalogue (DEC-012)
+
+- **Component:** `lib/recipe-filter` (`filterRecipes`); the private duplicate in `components/planner/RecipePicker.tsx` is deleted
+- **Decision:** build the per-category constraint groups from a tag-id → category lookup derived from the **tag catalogue**, so every selected tag contributes a constraint whatever the candidate set contains.
+- **Effect:** selecting a tag nobody carries narrows to empty; the category grouping the FilterBar shows also comes from the catalogue, so categories never shift as candidates change (REQ-002 criterion 11, REQ-005 criterion 3).
+- **Traces:** DEC-012 · REQ-002 · REQ-005 · TASK-016
+
+### DES-008 — Restore validates at the boundary and before persisting (DEC-013)
+
+- **Component:** `lib/local-db` (`schema` column types, `validateRow`, `inspect()`, `restore()`, `rescue()`) + `components/layout/BackupDialog`
+- **Decision:** validation is a **real type check**, not the existing projection. `schema.ts` gains declared `columnTypes` per table; a new `validateRow(table, row)` rejects a non-object row, a `null` element in a table array, and any column whose value does not match its declared type. `inspect()` runs it when a file is chosen (so the destructive Replace card never appears for a bad file); `restore()` re-runs it before writing. `JSON.parse` is wrapped in both so **no raw parser text** reaches the user. Rejection renders as plain language (no table name, no "type") with `role="alert"` and focus moved to it. A chosen file larger than a small cap (a few MB) is refused before parsing.
+- **Effect:** a malformed backup is refused with nothing changed; a valid one restores as today; a storage read failure on the rescue path returns "nothing to rescue" rather than throwing (REQ-007, criteria 1–4).
+- **Traces:** DEC-013 · REQ-007 · TASK-013 · RVW-132 · RVW-133 · RVW-150 · RVW-153 (partial)
+
+### DES-009 — Coverage scope and its justified excludes (DEC-014 context)
+
+- **Component:** vitest coverage config + `lib/ingredients` tests
+- **Decision:** measure `src/lib/**/*.ts`; the only excludes are **type-only** (`*.d.ts` / a `types.ts` that exports types only) and generated files, each named and justified in `test-strategy.md`. Everything else in `lib/` is measured, including `ingredients.ts` and `pick-lang.ts`.
+- **Effect:** the coverage number means the whole logic tree; `npm run test:coverage` enforces the 80% threshold and is part of the four checks (REQ-101).
+- **Traces:** DEC-014 · REQ-101 · TASK-018 · TST-071
+
+### DES-010 — The CI gate runs both audit levels and is minimally privileged (TASK-007)
+
+- **Component:** `.github/workflows/ci` (new)
+- **Decision:** the workflow runs the four checks from `Home&Food/` **and two named audit steps** — `npm audit --omit=dev --audit-level=moderate` (shipped) and `npm audit --audit-level=high` (toolchain). Every third-party `uses:` is pinned to a full commit SHA; the workflow declares `permissions: { contents: read }`; dependencies install with `npm ci`. It requires **no secrets** (INT-001).
+- **Effect:** the gate that motivated this sprint cannot silently regress on a dev-toolchain advisory of the tinypool class; the pipeline carries no write token and no unpinned action (RVW-152).
+- **Note:** the shipped-dependency gate is **provisional** until the dead `@supabase/supabase-js` dependency is removed (TASK-010, pool) — the audit surface shrinks when it lands (RVW-151).
+- **Traces:** DEC-014 · REQ-102 · TASK-007 · RVW-152
+
+## Security Notes
+
+_From the design security pass (`[DESIGN-SECURITY]`, RVW-150…154). **No HIGH findings.** Clean areas: no SQL / shell / hand-rolled crypto; no secrets tracked; no `dangerouslySetInnerHTML`; auth not applicable by design (INT-001)._
+
+- **RVW-150 (MEDIUM — resolved here)** — the restore "validator" was a projection (`normalize()` copies values without checking them), so the payload REQ-007 exists to refuse would still pass and white-screen; raw `JSON.parse` text could also reach the user. DES-008 now defines `columnTypes` + `validateRow` and wraps `JSON.parse`.
+- **RVW-152 (MEDIUM — resolved here)** — the CI gate covered shipped deps only, and said nothing about actions pinning or token scope. DES-010 runs both audit levels, pins Actions to SHAs, sets `permissions: contents: read`, and uses `npm ci`.
+- **RVW-151 (MEDIUM — deferred)** — `src/lib/supabase.ts` + the `@supabase/supabase-js` dependency remain in the tree; the module reads `VITE_SUPABASE_*`, which Vite inlines into the public bundle. No active exposure (nothing imports it), but it violates REQ-006 criterion 2. Owned by **TASK-010** (pool); the CI shipped-dependency gate is provisional until it lands.
+- **RVW-153 (LOW — partial)** — a file over a few MB is refused before parsing (folded into DES-008). The quota-exceeded restore (persist fails, `location.reload()` runs anyway, rows silently lost) is deferred to pool **TASK-025**.
+- **RVW-154 (LOW — deferred)** — the runtime image serves stock nginx defaults with no CSP / `X-Content-Type-Options` / `X-Frame-Options` / `Referrer-Policy`. Defense-in-depth only (React escapes; no raw HTML sink), risk path is restored free-text. Deferred to pool **TASK-025**.
+
 ## Open Questions
 
 _Pending questions with `resolves_in: DESIGN`: none. OQ-001 and OQ-002 were resolved
 at PLAN and REQS in sprint 1._
+
+## Inform-tier Decisions
+
+_Inform-tier choices made during the sprint-3 design (P7). Accepted as-is at the design Gate._
+
+- `filterRecipes` takes a `ReadonlyMap<string, TagCategory>` lookup rather than the whole `Tag[]` list — the smallest surface that answers "what category is this tag id?".
+- `validateRow` lives beside `normalize()` in `schema.ts` rather than in a new module — the table definitions and their types stay in one place.
+- The CI workflow sits at `.github/workflows/ci`, with the shipped and toolchain audit steps named separately so a failure points at the right one.
+- Coverage excludes are limited to type-only and generated files — no "functional" excludes that could hide untested logic behind a green number.
+- The restore file-size cap is folded into DES-008 rather than given its own decision — it is a guard on the same boundary.
+- The selected-tag set remains **deliberately unshared** between the library and the recommendation (unchanged from DES-001/002).

@@ -2,11 +2,11 @@
 # Auto-maintained by the GSE-One agent. Do not edit manually.
 
 gse_version: "0.93.7"
-current_sprint: 2
-current_phase: LC01
+current_sprint: 3
+current_phase: LC02
 
-session_paused: true
-pause_checkpoint: checkpoint-2026-12-11-1027.yaml
+session_paused: false
+pause_checkpoint: ""
 
 health:
   score: 6.63
@@ -324,85 +324,78 @@ workflow_observations:
   count_raw_entries: 1
   severity_trend: stable
   summary_text: Every recommendation was accepted (5 decisions); genuine pushback occurred elsewhere (advisor #2 declined, preview skipped, order overridden). Counters reset at cycle close. Beginner threshold 3 — suggest using "tell me more" once next cycle.
+- axis: workflow_health
+  sprint: 3
+  decision: skip
+  moment: activity_closure:/gse:plan
+  closed_at: "2026-12-11T10:52:03Z"
+  timestamp: "2026-12-11T10:52:03Z"
+  note: "Plan closure — the coach sprint-promotion retrospective (Step 0.6, axes 3/4/5/8) ran earlier in the same activity with no material state change between; the closure check folds into it. Its three advises (hold ~2 pts reserve, prove the claim-audit bites, split build from review/fix) were surfaced as Inform before task selection."
+- axis: process_deviation
+  sprint: 3
+  decision: advise
+  severity: medium
+  moment: activity_closure:/gse:tests
+  closed_at: "2026-12-11T10:58:00Z"
+  timestamp: "2026-12-11T10:58:00Z"
+  note: "Out-of-order override recurred for the second consecutive cycle (/gse:tests --strategy before REQS/DESIGN/PREVIEW); recorded as a plan scope_change but still no DEC captures it. Remedy: record the cycle-3 override as a DEC, or encode tests-early as the intended order in config/review.custom_checks so the next occurrence is governed. Second recurrence crosses the axis threshold."
+- axis: workflow_health
+  sprint: 3
+  decision: advise
+  severity: medium
+  moment: activity_closure:/gse:tests
+  closed_at: "2026-12-11T10:58:00Z"
+  timestamp: "2026-12-11T10:58:00Z"
+  note: "plan.workflow.active=reqs while completed already holds tests; TST-062..073 were authored ahead of the REQ-005 DESIGN decision the plan itself flags as mandatory-first. Reconcile the new TSTs (and TST-056) against the re-frozen REQ-005 criteria at REQS/DESIGN before PRODUCE."
+- axis: process_deviation
+  sprint: 3
+  decision: skip
+  moment: activity_closure:/gse:preview
+  closed_at: "2026-12-11T11:02:00Z"
+  timestamp: "2026-12-11T11:02:00Z"
+  note: "Preview closure — the ordering deviation (preview before REQS/DESIGN) is the same signal already advised at the tests closure in this session; no new axis signal. The UX-pass findings were handled by the ux-advocate sub-agent (RVW-132..139)."
+- axis: workflow_health
+  sprint: 3
+  decision: skip
+  moment: activity_closure:/gse:reqs
+  closed_at: "2026-12-11T11:22:00Z"
+  timestamp: "2026-12-11T11:22:00Z"
+  note: "Reqs closure — the earlier workflow_health advise (TSTs authored ahead of the REQ-005 decision) is resolved: REQ-005 criterion 3 was extended, REQ-007 added, and the new TSTs re-anchored (TST-062..064 → REQ-007; TST-065 → criteria 10/11). No new signal."
+- axis: process_deviation
+  sprint: 3
+  decision: skip
+  moment: activity_closure:/gse:reqs
+  closed_at: "2026-12-11T11:22:00Z"
+  timestamp: "2026-12-11T11:22:00Z"
+  note: "Reqs ran after tests/preview (the cycle's ordering deviation, already advised); sprint scope was confirmed unchanged — no new deviation."
+- axis: workflow_health
+  sprint: 3
+  decision: skip
+  moment: activity_closure:/gse:design
+  closed_at: "2026-12-11T11:40:00Z"
+  timestamp: "2026-12-11T11:40:00Z"
+  note: "Design closure — ran in its plan position (workflow.active). The design security pass covered the layer (no HIGH); its two MEDIUM fixes were folded into DES-008/DES-010 and the two LOWs parked in TASK-025. No new workflow signal."
 
-last_activity: "/gse:integrate"
-last_activity_timestamp: "2026-12-11T10:25:58Z"
+last_activity: "/gse:design"
+last_activity_timestamp: "2026-12-11T11:40:00Z"
 
-activity_history:
-  - activity: tests --strategy
-    completed_at: "2026-12-10T14:11:04Z"
-    sprint: 2
-    notes: "Sprint-2 strategy: 16 new TSTs (TST-020..035) at integration/E2E/policy; pyramid shifted up from unit-only for the rendered screen. Ran ahead of the plan order (REQS persist + DESIGN/PREVIEW pending) at the user's explicit request."
-  - activity: reqs
-    completed_at: "2026-12-10T14:12:04Z"
-    sprint: 2
-    notes: "Carried requirements confirmed for cycle 2; REQ-006/102/103 verification notes updated (DEC-006/007/008); no new REQs; approved."
-  - activity: produce
-    completed_at: "2026-12-10T14:17:37Z"
-    sprint: 2
-    notes: "TASK-019 produced → review: the four checks now run from Home&Food/ (quoted for the & in the path); project.app_dir recorded; TCP-001 (36 tests pass). Cycle-2 progress 1/6."
-  - activity: design
-    completed_at: "2026-12-10T14:34:40Z"
-    sprint: 2
-    notes: "DES-004/005/006; DEC-009 (shopping-list canonical key). Security pass: RVW-085 (MEDIUM) resolved with a stored item_key + unique index + backfill migration; RVW-086..088 LOW recorded. Design approved."
-  - activity: produce
-    completed_at: "2026-12-10T14:38:10Z"
-    sprint: 2
-    notes: "TASK-006 produced → review: regression baseline (TST-054/055), 38 tests pass. Cycle-2 progress 2/6. TST-056 (recipes screen) still unimplemented — flagged for REVIEW (TST-COVERAGE, MEDIUM)."
-  - activity: produce
-    completed_at: "2026-12-10T14:50:22Z"
-    sprint: 2
-    notes: "TASK-003 produced → review: « Dinner tonight » section (TST-045..048); 44 tests pass. Fixed a sprint-1 ranking-engine defect (RVW-046 comparator regression) found by the acceptance tests. Cycle-2 progress 3/6; budget 6/12."
-  - activity: produce
-    completed_at: "2026-12-11T08:13:01Z"
-    sprint: 2
-    notes: "TASK-004 produced → review: idempotent add-missing; stored item_key + unique index + migration; the auto-regeneration path moved onto the same key (RVW-085 resolved). 52 tests pass. Cycle-2 progress 4/6; budget 8/12."
-  - activity: produce
-    completed_at: "2026-12-11T08:26:54Z"
-    sprint: 2
-    notes: "TASK-014 produced → review: a failed save now shows a persistent app-shell banner (TST-057/058); 55 tests pass. Cycle-2 progress 5/6; budget 10/12."
-  - activity: produce
-    completed_at: "2026-12-11T09:15:46Z"
-    sprint: 2
-    notes: "TASK-008 produced → review: ARM64 nginx image + .dockerignore + TST-060; the container answered GET / = 200 and the no-secret assertion passed; 58 tests. All 6 cycle-2 tasks produced; budget 12/12."
-  - activity: review
-    completed_at: "2026-12-11T09:53:09Z"
-    sprint: 2
-    notes: "Six perspectives + devil's advocate: 44 findings (2 HIGH, 17 MEDIUM, 25 LOW). TASK-019/TASK-014 reviewed; TASK-006/TASK-003/TASK-004/TASK-008 → fixing. Health 7.25 → 5.61."
-  - activity: fix
-    completed_at: "2026-12-11T10:06:02Z"
-    sprint: 2
-    notes: "Fixed 17/17 HIGH+MEDIUM findings: 13 code/test commits + 4 artefact fixes (REQ→TST links, design diagram, REQ-103 evidence, DEC-010). 75 tests pass. TASK-003/004/006/008 → done; TASK-019/014 reviewed. review_findings_open → 0. Health 5.61 → 6.63."
-  - activity: deliver
-    completed_at: "2026-12-11T10:15:26Z"
-    sprint: 2
-    notes: "Sprint 2 merged to main (--no-ff) and tagged v0.2.0; 6 tasks delivered; feature + integration branches cleaned. Release notes + plan-summary written."
-  - activity: compound
-    completed_at: "2026-12-11T10:20:21Z"
-    sprint: 2
-    notes: "Axes 1-3: 4 patterns, 6 lessons, 14 observations → 6 themes (local export); competency map updated (tests-as-evidence practiced, deployment seen). Consolidation: sprint-03 seeded, alignment.md, REQ id guard OK. Archival: 6 delivered tasks moved."
-  - activity: integrate
-    completed_at: "2026-12-11T10:25:58Z"
-    sprint: 2
-    notes: "Axe 1: 3 prevention checks routed to config (8 total), 4 deferred-debt pool tasks queued (TASK-020..023). Axe 2: local export only (no tickets). Axe 3: competency map already current. Cycle 2 lifecycle complete."
+activity_history: []   # sprint-3 history starts fresh; sprint-2 history archived in plan-summary.md
 
-sessions_without_progress: 1
+sessions_without_progress: 0
 task_status_snapshot:
-  TASK-003: planned
-  TASK-004: planned
-  TASK-006: planned
   TASK-007: open
-  TASK-008: planned
   TASK-010: open
   TASK-011: open
   TASK-012: open
   TASK-013: open
-  TASK-014: planned
   TASK-015: open
   TASK-016: open
   TASK-017: open
   TASK-018: open
-  TASK-019: planned
+  TASK-020: open
+  TASK-021: open
+  TASK-022: open
+  TASK-023: open
 
 review_findings_open: 0
 

@@ -3,11 +3,11 @@ gse:
   type: requirement
   sprint: 3
   branch: gse/sprint-03/integration
-  elicitation_summary: ""
+  elicitation_summary: "No new features this cycle — the five cycle-3 tasks are corrections (filter correctness, restore validation) and delivery gates (CI, coverage, toolchain). User confirmed the carried requirement set and the amendments below."
   traces:
-    derives_from: []
-    decided_by: []
-  status: seeded
+    derives_from: [PLN-003]
+    decided_by: [DEC-011]
+  status: approved
   carried_from: 2
   created: "2026-12-11"
   updated: "2026-12-11"
@@ -54,8 +54,8 @@ gse:
 - **Feature:** recommendation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** sprint 2 — UI criteria (1–4) now in scope (TASK-003)
-- **Verified in:** sprint 1 for the pure logic (criteria 5–10, TASK-002); sprint 2 for the screen (criteria 1–4, TASK-003).
+- **Changed:** sprint 2 — UI criteria (1–4) now in scope (TASK-003); sprint 3 — criterion 11 added: a tag selection no candidate carries yields an empty list, never a wider one (TASK-016)
+- **Verified in:** sprint 1 for the pure logic (criteria 5–10, TASK-002); sprint 2 for the screen (criteria 1–4, TASK-003); sprint 3 for criterion 11 (TASK-016, TST-065 / TST-066).
 - **Type:** functional
 - **Actor:** the household cook at 6 pm
 - **Capability:** see which saved recipes she can cook tonight from the pantry she currently has, ranked by how few ingredients are missing, narrowed by the library's existing tag filters
@@ -73,7 +73,8 @@ gse:
   8. Given I add or remove a pantry item, when I return to « Dinner tonight », then the ranking reflects the pantry's current contents and not a previously computed result.
   9. Given I add a recipe's missing ingredients to the shopping list, when I return to « Dinner tonight », then the ranking is unchanged and nothing has been added to the pantry.
   10. Given a recipe with no tags, when I select any tag, then it is absent; when no tag is selected, then it is present.
-- **Traces:** derives_from (TASK-001, TASK-002, TASK-003) | tested_by (TST-045, TST-046, TST-047, TST-048) | supersedes (—) | superseded_by (—)
+  11. Given a selected tag that no candidate recipe carries and it is the only selection in its category, when the list renders, then that category yields no matches — the filter narrows, never widens (TASK-016). A second selected tag in the same category that a candidate does carry keeps the category non-empty (OR within a category).
+- **Traces:** derives_from (TASK-001, TASK-002, TASK-003, TASK-016) | tested_by (TST-045, TST-046, TST-047, TST-048, TST-065, TST-066) | supersedes (—) | superseded_by (—)
 
 ### REQ-003 — Turn a near-miss into a shopping list
 
@@ -118,8 +119,8 @@ gse:
 - **Feature:** regression
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** sprint 2 — verified in sprint 2 (TASK-006)
-- **Verified in:** sprint 2 (TASK-006)
+- **Changed:** sprint 2 — verified in sprint 2 (TASK-006); sprint 3 — criterion 3 extended: adds the no-match-filter case (new behaviour from TASK-016); the unfiltered assertion is unchanged
+- **Verified in:** sprint 2 (TASK-006); criterion 3 re-verified in sprint 3 (TASK-016, TST-056).
 - **Type:** functional
 - **Actor:** the household cook
 - **Capability:** keep using the planner, the recipe library and the shopping list exactly as before, while the recommendation is built on their shared code
@@ -128,7 +129,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given the planner holds a week of slots, when the recommendation code lands, then the same slots and the same recipes are shown.
   2. Given the shopping list holds rows, some checked, when the recommendation code lands, then the same rows and check states remain.
-  3. Given the recipes screen with no filter selected, when it renders, then it lists the same recipes as before the refactor.
+  3. Given the recipes screen with no filter selected, when it renders, then it lists every recipe in the library; given a filter that no recipe matches, then it lists none (amended in sprint 3 — the filter correction changes the filtered view, TASK-016).
 - **Traces:** derives_from (TASK-006) | tested_by (TST-054, TST-055, TST-056) | supersedes (—) | superseded_by (—)
 
 ### REQ-006 — Restaurants is not reachable from navigation
@@ -148,6 +149,25 @@ gse:
   2. Given the codebase, when I search for Supabase usage, then no source file imports it and the dependency is absent from `package.json`.
 - **Traces:** derives_from (TASK-010) | tested_by (—) | supersedes (—) | superseded_by (—)
 
+### REQ-007 — Restoring a backup is safe and validated
+
+- **Feature:** reliability
+- **Status:** approved
+- **Since:** sprint 3
+- **Changed:** —
+- **Type:** functional
+- **Actor:** the household cook
+- **Capability:** restore the whole store from a backup file, refusing a damaged file instead of loading it
+- **Rationale:** restoring is destructive; loading a file whose rows carry the wrong types white-screens the app — and because the bad data is written first, a reload does not recover. A restore must be all-or-nothing and refuse what it cannot load.
+- **Priority:** Must
+- **Semantics:** validation happens **before** anything is written; a rejected file leaves every table and count untouched. The check guards both the dialog path and a direct `restore()` call; the rescue path catches a storage read failure rather than throwing. **Boundary note:** this touches `local-db` — a targeted defect fix for RVW-022, not the `local-db` rewrite INT-001 forbids; it stands **beside** REQ-104 (write-failure visibility), and does not supersede it.
+- **Acceptance Criteria:**
+  1. Given a backup file whose rows carry a value of the wrong type, when I choose it, then it is rejected with a visible message written in plain language — no internal table name, no developer term ("type") — and nothing in the store changes.
+  2. Given a valid backup file, when I restore it, then every table is replaced with the file's contents and the app reloads correctly.
+  3. Given a storage read fails, when the rescue path runs, then it reports "nothing to rescue" rather than throwing.
+  4. Given the rejection message is shown, then it is announced to assistive technology (`role="alert"` / `aria-live`) and focus moves to it (RVW-133).
+- **Traces:** derives_from (TASK-013, RVW-022, RVW-132, RVW-133) | tested_by (TST-062, TST-063, TST-064) | supersedes (—) | superseded_by (—)
+
 ## Non-Functional Requirements
 
 ### REQ-101 — Recommendation logic is proven by table-driven tests
@@ -155,30 +175,30 @@ gse:
 - **Feature:** recommendation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
-- **Verified in:** sprint 1 (TASK-002)
+- **Changed:** sprint 3 — coverage scope widened from the two new modules to the whole `src/lib` tree; the threshold is enforced by `npm run test:coverage` (TASK-018)
+- **Verified in:** sprint 1 (TASK-002); scope widened in sprint 3 (TASK-018)
 - **Type:** non-functional
 - **Category:** maintainability
-- **Metric:** line coverage of the new pure modules implementing filtering, missing-count and ranking
-- **Target:** ≥ 80% line coverage on those modules; table-driven cases covering every REQ-002 criterion **verified in sprint 1** (criteria 5–10)
-- **Measurement:** vitest coverage report scoped to the new pure modules; the case table is reviewed against REQ-002 criteria 5–10
+- **Metric:** line coverage of the whole pure-logic tree `src/lib/**/*.ts`, excluding only type-only and generated files — each excluded path justified in `test-strategy.md`
+- **Target:** ≥ 80% line coverage over `src/lib/**/*.ts`; every exclude is a type-only or generated file, named and justified in `test-strategy.md` (asserted by TST-071); the threshold is enforced by `npm run test:coverage`, part of the four checks; table-driven cases cover every REQ-002 criterion verified in sprint 1 (criteria 5–10)
+- **Measurement:** vitest coverage report scoped to `src/lib/**`; the case table is reviewed against REQ-002 criteria 5–10; the coverage command's exit status **and its exclude set** are asserted by TST-071
 - **Priority:** Must
-- **Traces:** derives_from (TASK-002, TASK-005) | tested_by (TST-001–TST-010, TST-019) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-002, TASK-005, TASK-018) | tested_by (TST-001–TST-010, TST-019, TST-067–TST-071) | supersedes (—) | superseded_by (—)
 
 ### REQ-102 — Four checks are green on the delivered commit
 
 - **Feature:** engineering
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** sprint 2 — checks now run from `Home&Food/` (TASK-019); the CI form is deferred (DEC-008)
-- **Verified in:** sprint 1 locally (TASK-005), invoked from `Home&Food/` since sprint 2 (TASK-019); CI parity deferred to a later cycle (TASK-007, DEC-008)
+- **Changed:** sprint 2 — checks now run from `Home&Food/` (TASK-019); sprint 3 — CI delivered (TASK-007) and the toolchain advisories cleared (TASK-017)
+- **Verified in:** sprint 1 locally (TASK-005); invoked from `Home&Food/` since sprint 2 (TASK-019); green in CI from sprint 3 (TASK-007)
 - **Type:** non-functional
 - **Category:** maintainability
-- **Metric:** the four project checks — typecheck, test, lint, build — plus the count of new `any` types introduced
-- **Target:** all four pass **locally** on the delivered commit, invoked from `Home&Food/` (TASK-019); CI parity is verified when TASK-007 lands in a later cycle (DEC-008); no new `any` introduced
-- **Measurement:** the local run log of the four commands from `Home&Food/`; the CI run log replaces it when TASK-007 lands
+- **Metric:** the four project checks — typecheck, test, lint, build — plus the count of new `any` types introduced, plus the shipped-advisory count
+- **Target:** all four pass **in CI** on the delivered commit, invoked from `Home&Food/` (TASK-007), plus `npm audit --omit=dev --audit-level=moderate` reporting 0 shipped advisories (TASK-017); no new `any` introduced
+- **Measurement:** the CI run log (TST-072); the audit exit status (TST-073); the local four-command log as the pre-CI form
 - **Priority:** Must
-- **Traces:** derives_from (TASK-005, TASK-007) | tested_by (TST-060, TST-061) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-005, TASK-007, TASK-017) | tested_by (TST-060, TST-061, TST-072, TST-073) | supersedes (—) | superseded_by (—)
 
 ### REQ-103 — The static image builds for ARM64 and serves the app
 
@@ -220,13 +240,14 @@ _None yet._
 | Req ID  | Feature        | Since    | Tests | Status | Sprint coverage                    | Superseded by |
 |---------|----------------|----------|-------|--------|------------------------------------|---------------|
 | REQ-001 | pantry | sprint 1 | TST-052, TST-053 | approved | verified sprint 2 (TASK-006) | — |
-| REQ-002 | recommendation | sprint 1 | TST-045–048 | approved | logic 5–10 sprint 1 · UI 1–4 sprint 2 | — |
+| REQ-002 | recommendation | sprint 1 | TST-045–048, 065, 066 | approved | logic 5–10 sprint 1 · UI 1–4 sprint 2 · criterion 11 sprint 3 (TASK-016) | — |
 | REQ-003 | shopping-list | sprint 1 | TST-049–051 | approved | verified sprint 2 (TASK-004) | — |
 | REQ-004 | recipe-tags | sprint 1 | TST-011, 012, 018 | approved | verified sprint 1 (TASK-009) | — |
-| REQ-005 | regression | sprint 1 | TST-054–056 | approved | verified sprint 2 (TASK-006) | — |
-| REQ-006 | navigation | sprint 1 | — (deferred) | approved | deferred to a later cycle (TASK-010, DEC-008) | — |
-| REQ-101 | recommendation | sprint 1 | TST-001–010, 019 | approved | verified sprint 1 (TASK-002) | — |
-| REQ-102 | engineering | sprint 1 | TST-060, TST-061 | approved | local from Home&Food/ sprint 2 (TASK-019) · CI deferred (TASK-007, DEC-008) | — |
+| REQ-005 | regression | sprint 1 | TST-054–056 | approved | verified sprint 2 (TASK-006) · criterion 3 amended sprint 3 (TASK-016) | — |
+| REQ-006 | navigation | sprint 1 | — (deferred) | approved | deferred to a later cycle (TASK-010) | — |
+| REQ-007 | reliability | sprint 3 | TST-062–064 | approved | sprint 3 (TASK-013) | — |
+| REQ-101 | recommendation | sprint 1 | TST-001–010, 019, 067–071 | approved | verified sprint 1 (TASK-002) · scope widened sprint 3 (TASK-018) | — |
+| REQ-102 | engineering | sprint 1 | TST-060, 061, 072, 073 | approved | local from Home&Food/ sprint 2 (TASK-019) · CI green sprint 3 (TASK-007/017) | — |
 | REQ-103 | engineering | sprint 1 | TST-059 (manual) | approved | verified sprint 2 (TASK-008, context Home&Food/ DEC-007) | — |
 | REQ-104 | reliability | sprint 1 | TST-057, TST-058 | approved | verified sprint 2 (TASK-014) | — |
 
@@ -237,11 +258,11 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 | Quality Dimension | Covered? | Requirements | Gaps / Deferred |
 |-------------------|----------|--------------|-----------------|
 | Performance       | Partial  | REQ-002 (5–10), REQ-101 | No timing target. Tripwire agreed: REQ-002 returns under 50 ms for 53 recipes in a unit test. Formal NFR deferred — the data set is fixed and browser-local. |
-| Security          | Yes      | REQ-103      | No auth by design (INT-001). No secret in the image is asserted. |
-| Reliability       | Partial  | REQ-002 (7–9), REQ-003 (3), REQ-104, REQ-101 | Freshness and persistence asserted; no availability target — local-first, no server. **RVW-020 (HIGH)** promoted to REQ-104: a failed store write must be visible, never console-only. Backup-restore type validation is pool TASK-013 (RVW-022), a separate vector from quota/corrupt JSON. |
-| Usability         | Yes      | REQ-002 (2)  | Empty state is explicit, not silent. |
-| Maintainability   | Yes      | REQ-101, REQ-102 | Coverage target and four checks both measurable. |
-| Accessibility     | Gap      | —            | Deferred and user-acknowledged; no WCAG target for this slice. Tracked as pool TASK-012 so sprint 3 inherits it rather than a table row. |
+| Security          | Yes      | REQ-103, REQ-102 | No auth by design (INT-001). No secret in the image is asserted; the delivered tree carries no shipped dependency advisory (`npm audit --omit=dev --audit-level=moderate` = 0, TASK-017). |
+| Reliability       | Yes      | REQ-002 (7–9), REQ-003 (3), REQ-104, REQ-007 | Freshness and persistence asserted; no availability target — local-first, no server. **RVW-020 (HIGH)** promoted to REQ-104: a failed store write must be visible, never console-only. Backup-restore validation promoted to REQ-007 in sprint 3 (TASK-013, RVW-022). |
+| Usability         | Yes      | REQ-002 (2), REQ-007 | Empty state is explicit, not silent; a rejected restore is explained in plain language and announced to assistive tech (RVW-132/133). |
+| Maintainability   | Yes      | REQ-101, REQ-102 | Coverage target (now over `src/lib/**`) and the four checks in CI are both measurable. |
+| Accessibility     | Partial  | REQ-002 (2)  | Full WCAG target still deferred (pool TASK-012); one live-region inconsistency fixed in TASK-016 (RVW-136). |
 | Compatibility     | Yes      | REQ-103      | ARM64 build target stated. Browser matrix deferred. |
 
 ## Open Questions

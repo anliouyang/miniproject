@@ -4,7 +4,7 @@ items:
   description: GitHub Actions workflow running the four checks on push and pull request, with no secret and no network
     dependency beyond install.
   artefact_type: config
-  sprint: null
+  sprint: 3
   priority: should
   complexity: 2
   traces:
@@ -15,15 +15,15 @@ items:
     - GAP-07
   acceptance_criteria: A green run on the delivered commit shows all four checks executed and passing; a deliberately
     broken ranking rule makes the run red.
-  status: open
+  status: planned
   requires_review: true
   delivered_at: null
   completed_at: null
   origin: plan
   origin_ref: GAP-07
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-03/chore/ci-workflow
+    branch_status: planned
     worktree: null
     worktree_status: null
     last_commit: null
@@ -163,25 +163,25 @@ items:
     ''Objects are not valid as a React child'', and because restore() persists the payload the white screen survives
     a reload. client.local.rescue() also calls localStorage.getItem outside try/catch, unlike every other access.'
   artefact_type: code
-  sprint: null
+  sprint: 3
   priority: should
   complexity: 2
   traces:
     implements:
-    - REQ-104
+    - REQ-007
     derives_from:
     - RVW-022
   acceptance_criteria: A restore payload containing a non-string in a string column is rejected with a visible message
     and changes nothing; a valid payload still restores; rescue() cannot throw on a storage access failure.
-  status: open
+  status: planned
   requires_review: true
   delivered_at: null
   completed_at: null
   origin: review
   origin_ref: RVW-022
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-03/feat/backup-restore-validation
+    branch_status: planned
     worktree: null
     worktree_status: null
     last_commit: null
@@ -242,7 +242,7 @@ items:
     RecipesPage; the extraction was required to preserve behaviour (REQ-005), so the fix is deliberately outside
     this sprint.
   artefact_type: code
-  sprint: null
+  sprint: 3
   priority: should
   complexity: 2
   traces:
@@ -254,16 +254,17 @@ items:
     - RVW-049
     - RVW-050
   acceptance_criteria: Selecting a tag id that no recipe carries returns an empty list; the category grouping comes
-    from the tag catalogue, not the candidate list; a test covers the case.
-  status: open
+    from the tag catalogue, not the candidate list; the Recipes empty state is a live region (role="status") matching
+    the Planner's (RVW-136); a test covers the case.
+  status: planned
   requires_review: true
   delivered_at: null
   completed_at: null
   origin: review
   origin_ref: RVW-043
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-03/feat/filter-tag-no-candidate
+    branch_status: planned
     worktree: null
     worktree_status: null
     last_commit: null
@@ -285,7 +286,7 @@ items:
     which is a SHIPPED dependency. None of it reaches the bundle today, but the moment CI runs an audit gate the
     build goes red.
   artefact_type: config
-  sprint: null
+  sprint: 3
   priority: should
   complexity: 3
   traces:
@@ -297,15 +298,15 @@ items:
     - RVW-084
   acceptance_criteria: npm audit --omit=dev --audit-level=moderate reports 0 for shipped dependencies; npm audit
     --audit-level=high reports 0; the four checks still pass after the bumps; vitest stays on a supported major.
-  status: open
+  status: planned
   requires_review: true
   delivered_at: null
   completed_at: null
   origin: review
   origin_ref: RVW-080
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-03/chore/toolchain-upgrade
+    branch_status: planned
     worktree: null
     worktree_status: null
     last_commit: null
@@ -326,7 +327,7 @@ items:
     (432 lines) and pick-lang.ts have no tests. npm test does not pass --coverage, so the 80% threshold never runs
     in the four checks.
   artefact_type: config
-  sprint: null
+  sprint: 3
   priority: should
   complexity: 2
   traces:
@@ -338,15 +339,15 @@ items:
   acceptance_criteria: npm run test:coverage runs the threshold and is part of the delivered checks; coverage.include
     covers src/lib/**/*.ts with explicit excludes; ingredients.ts has tests for canonicalUnit, toBaseMeasure, formatMeasure
     and guessCategoryId.
-  status: open
+  status: planned
   requires_review: false
   delivered_at: null
   completed_at: null
   origin: review
   origin_ref: RVW-076
   git:
-    branch: null
-    branch_status: null
+    branch: gse/sprint-03/chore/coverage-gate
+    branch_status: planned
     worktree: null
     worktree_status: null
     last_commit: null
@@ -505,3 +506,82 @@ items:
     summary: null
   created: '2026-12-11T10:20:21Z'
   updated: '2026-12-11T10:20:21Z'
+- id: TASK-024
+  title: 'Polish the empty states: branch the copy and offer Clear filters'
+  description: 'Two deferred MEDIUM UX findings from the sprint-3 preview pass. (RVW-134) recipes.empty is filter-phrased
+    but also shows when the library is empty, telling a first-time cook to remove a filter they never set — branch the
+    copy (library-empty vs no-match). (RVW-135) the empty state offers no single-action escape — surface a "Clear
+    filters" button wired to the FilterBar onClear prop.'
+  artefact_type: code
+  sprint: null
+  priority: could
+  complexity: 1
+  traces:
+    implements:
+    - REQ-002
+    derives_from:
+    - RVW-134
+    - RVW-135
+  acceptance_criteria: An empty library and a no-match filter show distinct copy; the empty state offers a one-click
+    Clear filters that returns to the full list; the new copy exists in en/zh/it.
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-134
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T11:02:00Z'
+  updated: '2026-12-11T11:02:00Z'
+- id: TASK-025
+  title: 'Deploy hardening: static security headers + restore size/quota guard'
+  description: 'Two LOW design-security follow-ups from the sprint-3 pass ([DESIGN-SECURITY]). (RVW-154) the runtime nginx image ships stock defaults — no CSP, X-Content-Type-Options, X-Frame-Options or Referrer-Policy — while restored free-text flows into the render tree (defense-in-depth; React escapes today). (RVW-153) a chosen backup of arbitrary size is parsed synchronously on the main thread (a large file hangs the tab), and a restore larger than the localStorage quota fails to persist while BackupDialog reloads anyway, silently losing the data.'
+  artefact_type: config
+  sprint: null
+  priority: could
+  complexity: 1
+  traces:
+    implements:
+    - REQ-103
+    - REQ-007
+    derives_from:
+    - RVW-153
+    - RVW-154
+  acceptance_criteria: "The image serves a default-src 'self' CSP plus nosniff / DENY / no-referrer headers; a restore that cannot be persisted reports it instead of reloading into a reset store."
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-153
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T11:35:00Z'
+  updated: '2026-12-11T11:35:00Z'
