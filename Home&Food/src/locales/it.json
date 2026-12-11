@@ -2,6 +2,10 @@
   "app": {
     "name": "KitchenMate"
   },
+  "storageError": {
+    "title": "Non è stato possibile salvare l'ultima modifica",
+    "body": "Questo browser non è riuscito a scrivere nella memoria locale — potrebbe essere piena o bloccata. La modifica è ancora qui per ora, ma andrà persa al ricaricamento. Salva una copia dei tuoi dati dalla barra in alto per conservarla."
+  },
   "nav": {
     "recipes": "Ricette",
     "pantry": "Dispensa",

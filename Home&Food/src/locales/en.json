@@ -2,6 +2,10 @@
   "app": {
     "name": "KitchenMate"
   },
+  "storageError": {
+    "title": "Your last change could not be saved",
+    "body": "This browser could not write to its local storage — it may be full or blocked. Your edit is still here for now, but it will be lost when you reload. Save a copy of your data from the top bar to keep it."
+  },
   "nav": {
     "recipes": "Recipes",
     "pantry": "Pantry",

@@ -42,11 +42,11 @@ describe("LocalDb.persist() — a failed write is visible (TASK-014; REQ-104)", 
 
   it("a later save that succeeds clears the message", async () => {
     failWrites();
-    await db.from("pantry_items").insert({ name_en: "TASK-014 probe" });
+    await db.from("pantry_items").insert({ name_en: "TASK-014 clear probe" });
     expect(getStorageError()).not.toBeNull();
 
     vi.restoreAllMocks();
-    await db.from("pantry_items").insert({ name_en: "TASK-014 probe two" });
+    await db.from("pantry_items").insert({ name_en: "TASK-014 clear probe two" });
     expect(getStorageError()).toBeNull();
   });
 });
