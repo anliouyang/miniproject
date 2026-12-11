@@ -61,11 +61,14 @@ workflow:
     - activity: design
       completed_at: "2026-12-10T14:34:40Z"
       notes: "DES-004/005/006; DEC-009 (shopping-list canonical key, Gate); the security pass resolved RVW-085 (MEDIUM) with a stored item_key + unique index + backfill migration; RVW-086..088 recorded LOW."
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-11T09:15:46Z"
+      notes: "6/6 tasks produced to review: TASK-019, TASK-006, TASK-003, TASK-004, TASK-014, TASK-008. 58 tests; budget 12/12. Found and fixed a sprint-1 ranking-engine defect (RVW-046 regression)."
+  active: review
+  pending: [deliver]
   skipped:
     - activity: preview
-      reason: "User chose to proceed without a preview at the first TASK of sprint 2 (TASK-019 is a config fix with no UI). DESIGN is still owed before TASK-004."
+      reason: "User chose to proceed without a preview at the first TASK of sprint 2 (TASK-019 is a config fix with no UI)."
 
 coherence:
   last_evaluated: "2026-12-10T14:06:05Z"
@@ -76,7 +79,7 @@ coherence:
       budget_impact: "+2 pts"
     - timestamp: "2026-12-10T14:11:04Z"
       trigger: out-of-order-activity
-      description: "/gse:tests --strategy ran before REQS persist/approval and before DESIGN/PREVIEW, at the user's explicit request. 16 new TSTs defined (TST-020..035)."
+      description: "/gse:tests --strategy ran before REQS persist/approval and before DESIGN/PREVIEW, at the user's explicit request. 16 new TSTs defined (TST-045..060)."
       budget_impact: "0 pts"
   alerts: []
 
