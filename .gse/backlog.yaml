@@ -361,3 +361,147 @@ items:
     summary: null
   created: '2026-12-10T16:25:00Z'
   updated: '2026-12-10T16:25:00Z'
+- id: TASK-020
+  title: "Pin the container base images by digest"
+  description: "node:22-alpine and nginx:alpine are mutable tags, so a rebuild can pull different bits. Pin both by @sha256 digest for reproducibility."
+  artefact_type: config
+  sprint: null
+  priority: should
+  complexity: 1
+  traces:
+    implements:
+    - REQ-103
+    derives_from:
+    - RVW-120
+  acceptance_criteria: "Both FROM lines carry an @sha256 digest; the image still builds and serves GET / = 200."
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-120
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T10:20:21Z'
+  updated: '2026-12-11T10:20:21Z'
+- id: TASK-021
+  title: "Run the runtime container unprivileged"
+  description: "nginx:alpine starts the master as root. A static-file server needs no privilege; use nginxinc/nginx-unprivileged (port 8080) or add a non-root USER and adjust EXPOSE/HEALTHCHECK."
+  artefact_type: config
+  sprint: null
+  priority: should
+  complexity: 1
+  traces:
+    implements:
+    - REQ-103
+    derives_from:
+    - RVW-121
+  acceptance_criteria: "The container runs as a non-root user; GET / still returns 200 on the unprivileged port."
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-121
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T10:20:21Z'
+  updated: '2026-12-11T10:20:21Z'
+- id: TASK-022
+  title: "Trim the Docker build context to backup/data"
+  description: "seed.ts imports only backup/data/*.json, yet the whole backup/ tree (data.sql, recovery/, the CRM schema dump) enters the build context. Use backup/* plus !backup/data."
+  artefact_type: config
+  sprint: null
+  priority: could
+  complexity: 1
+  traces:
+    implements:
+    - REQ-103
+    derives_from:
+    - RVW-122
+  acceptance_criteria: ".dockerignore excludes backup/* but re-includes backup/data; the build still succeeds."
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-122
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T10:20:21Z'
+  updated: '2026-12-11T10:20:21Z'
+- id: TASK-023
+  title: "Polish the \u00ab Dinner tonight \u00bb section"
+  description: "Deferred LOW UX findings: the Italian plural (\"1 mancanti\"), a hardcoded list separator (use Intl.ListFormat), long missing lines with no clamp, a global button-disable on one pending mutation, and a11y nits (decorative icons, fixed title id)."
+  artefact_type: code
+  sprint: null
+  priority: could
+  complexity: 2
+  traces:
+    implements:
+    - REQ-002
+    derives_from:
+    - RVW-123
+  acceptance_criteria: "Each listed nit is addressed; the section keeps its tests green."
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-123
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T10:20:21Z'
+  updated: '2026-12-11T10:20:21Z'
