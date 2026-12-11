@@ -56,7 +56,7 @@ function pantry(...names: string[]): Set<string> {
 }
 
 function input(over: Partial<RecommendInput>): RecommendInput {
-  return { recipes: [], selected: new Set(), pantryKeys: new Set(), lang: "en", ...over };
+  return { recipes: [], selected: new Set(), pantryKeys: new Set(), lang: "en", tags: [], ...over };
 }
 
 const cardPantry = pantry("silken tofu", "spring onions", "doubanjiang", "white rice", "onion");
@@ -187,7 +187,7 @@ describe("recommendDinner — freshness and isolation", () => {
     // Asserted at the type level: adding a shopping-list parameter would fail
     // compilation here, whereas the previous version only inspected a test helper.
     expectTypeOf<keyof RecommendInput>().toEqualTypeOf<
-      "recipes" | "selected" | "pantryKeys" | "lang" | "limit"
+      "recipes" | "selected" | "pantryKeys" | "lang" | "tags" | "limit"
     >();
   });
 

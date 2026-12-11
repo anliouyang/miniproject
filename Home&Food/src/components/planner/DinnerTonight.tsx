@@ -7,6 +7,7 @@ import { RecipeTitle } from "@/components/recipes/RecipeTitle";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRecipes } from "@/hooks/useRecipes";
+import { useTags } from "@/hooks/useTags";
 import { usePantry } from "@/hooks/usePantry";
 import { useCurrentLang } from "@/hooks/useAutoTranslate";
 import { pantryKey } from "@/lib/ingredients";
@@ -39,6 +40,7 @@ export function DinnerTonight() {
     isLoading: recipesLoading,
     isError: recipesError,
   } = useRecipes();
+  const { data: tags = [] } = useTags();
   const {
     data: pantry = [],
     isLoading: pantryLoading,
@@ -61,8 +63,8 @@ export function DinnerTonight() {
   );
 
   const dinner = useMemo(
-    () => recommendDinner({ recipes, selected, pantryKeys, lang, limit: LIMIT }),
-    [recipes, selected, pantryKeys, lang],
+    () => recommendDinner({ recipes, tags, selected, pantryKeys, lang, limit: LIMIT }),
+    [recipes, tags, selected, pantryKeys, lang],
   );
 
   // The action writes the shopping list only. Its cache is the sole thing
@@ -111,7 +113,7 @@ export function DinnerTonight() {
       </header>
 
       <FilterBar
-        recipes={recipes}
+        tags={tags}
         selected={selected}
         onToggle={toggle}
         onClear={() => setSelected(new Set())}

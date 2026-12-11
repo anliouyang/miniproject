@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { pickField, type Lang } from "@/lib/pick-lang";
-import type { Recipe, Tag, TagCategory } from "@/types/recipe";
+import type { Tag, TagCategory } from "@/types/recipe";
 
 const CATEGORY_ORDER: TagCategory[] = [
   "cuisine",
@@ -13,27 +13,29 @@ const CATEGORY_ORDER: TagCategory[] = [
 ];
 
 type Props = {
-  recipes: Recipe[];
+  /** The tag catalogue — the options come from here, not from the candidates. */
+  tags: Tag[];
   selected: Set<string>;
   onToggle: (tagId: string) => void;
   onClear: () => void;
 };
 
-export function FilterBar({ recipes, selected, onToggle, onClear }: Props) {
+export function FilterBar({ tags, selected, onToggle, onClear }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language.slice(0, 2) as Lang;
 
-  // Derive the filter options from tags actually present on the fetched set.
+  // The options come from the tag catalogue, so a tag stays selectable — and its
+  // category stays visible — even when the current candidates carry none of it
+  // (DES-007 / DEC-012). Deriving them from the candidates made a selection
+  // silently drop its constraint and return a wider list (RVW-043).
   const byCategory = useMemo(() => {
-    const seen = new Map<string, Tag>();
-    for (const r of recipes) for (const tag of r.tags) seen.set(tag.id, tag);
     const groups: Record<TagCategory, Tag[]> = {
       cuisine: [],
       diet: [],
       time_investment: [],
       meal_type: [],
     };
-    for (const tag of seen.values()) {
+    for (const tag of tags) {
       const cat = tag.category as TagCategory;
       if (groups[cat]) groups[cat].push(tag);
     }
@@ -43,7 +45,7 @@ export function FilterBar({ recipes, selected, onToggle, onClear }: Props) {
       );
     }
     return groups;
-  }, [recipes, lang]);
+  }, [tags, lang]);
 
   return (
     <div className="space-y-4">

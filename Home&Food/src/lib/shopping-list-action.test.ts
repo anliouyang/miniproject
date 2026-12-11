@@ -237,6 +237,7 @@ describe("addMissingToShoppingList — REQ-003", () => {
       selected: new Set(),
       pantryKeys: pantryKeys(CARD_PANTRY),
       lang: "en",
+      tags: [],
     });
 
     await addMissingToShoppingList({
@@ -255,6 +256,7 @@ describe("addMissingToShoppingList — REQ-003", () => {
       selected: new Set(),
       pantryKeys: pantryKeys(CARD_PANTRY),
       lang: "en",
+      tags: [],
     });
     expect(rankingAfter.map((e) => e.recipe.id)).toEqual(
       rankingBefore.map((e) => e.recipe.id),

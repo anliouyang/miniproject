@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { filterRecipes } from "./recipe-filter";
+import { filterRecipes, tagCategoryIndex } from "./recipe-filter";
 import { recommendDinner } from "./recommendation";
-import type { Recipe } from "@/types/recipe";
+import type { Recipe, Tag } from "@/types/recipe";
 import ingredientLines from "../../backup/data/ingredient_lines.json";
 import recipes from "../../backup/data/recipes.json";
 import tags from "../../backup/data/tags.json";
@@ -110,8 +110,9 @@ describe("recipe tag data", () => {
     const vegetarian = (tags as SeedTag[]).find((t) => t.label_en === "Vegetarian")!;
     const quick = (tags as SeedTag[]).find((t) => t.label_en === "Quick")!;
     const chinese = (tags as SeedTag[]).find((t) => t.label_en === "Chinese")!;
+    const tagIndex = tagCategoryIndex(tags as unknown as Tag[]);
 
-    const filtered = filterRecipes(real, new Set([vegetarian.id, quick.id]));
+    const filtered = filterRecipes(real, new Set([vegetarian.id, quick.id]), tagIndex);
     // Every returned recipe carries BOTH selected tags…
     for (const r of filtered) {
       const ids = r.tags.map((t) => t.id);
@@ -125,10 +126,12 @@ describe("recipe tag data", () => {
     });
     expect(filtered.map((r) => r.id).sort()).toEqual(expected.map((r) => r.id).sort());
     // Adding a third category that none of them carries must empty the filter.
-    expect(filterRecipes(real, new Set([vegetarian.id, quick.id, chinese.id]))).toEqual([]);
+    expect(
+      filterRecipes(real, new Set([vegetarian.id, quick.id, chinese.id]), tagIndex),
+    ).toEqual([]);
 
     // The recommendation honours the same selection on the same data.
-    const ranked = recommendDinner({ recipes: real, selected: new Set([quick.id]), pantryKeys: new Set(), lang: "en" });
+    const ranked = recommendDinner({ recipes: real, selected: new Set([quick.id]), pantryKeys: new Set(), lang: "en", tags: tags as unknown as Tag[] });
     expect(ranked.length).toBeGreaterThan(0);
     for (const e of ranked) expect(e.recipe.tags.map((t) => t.id)).toContain(quick.id);
   });
