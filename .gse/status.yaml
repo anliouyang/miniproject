@@ -296,9 +296,16 @@ workflow_observations:
   count_raw_entries: 1
   severity_trend: improving
   summary_text: Compound closure — 14 observations → 6 themes exported locally; the claim-audit theme (DEC-010) is the cycle's main methodology lesson. Ledger condensed to 4 axis summaries.
+- axis: process_deviation
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-11T10:25:58Z"
+  count_raw_entries: 1
+  severity_trend: stable
+  summary_text: Integrate closure — 3 sprint-2 prevention checks routed to config (8 total); 4 deferred-debt pool tasks queued (TASK-020..023); methodology feedback kept local. Cycle 2 lifecycle complete.
 
-last_activity: "/gse:compound"
-last_activity_timestamp: "2026-12-11T10:20:21Z"
+last_activity: "/gse:integrate"
+last_activity_timestamp: "2026-12-11T10:25:58Z"
 
 activity_history:
   - activity: tests --strategy
@@ -353,6 +360,10 @@ activity_history:
     completed_at: "2026-12-11T10:20:21Z"
     sprint: 2
     notes: "Axes 1-3: 4 patterns, 6 lessons, 14 observations → 6 themes (local export); competency map updated (tests-as-evidence practiced, deployment seen). Consolidation: sprint-03 seeded, alignment.md, REQ id guard OK. Archival: 6 delivered tasks moved."
+  - activity: integrate
+    completed_at: "2026-12-11T10:25:58Z"
+    sprint: 2
+    notes: "Axe 1: 3 prevention checks routed to config (8 total), 4 deferred-debt pool tasks queued (TASK-020..023). Axe 2: local export only (no tickets). Axe 3: competency map already current. Cycle 2 lifecycle complete."
 
 sessions_without_progress: 1
 task_status_snapshot:
