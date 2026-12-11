@@ -40,3 +40,11 @@ Fixed in `d41fa3a` (Root cause + Evidence in the commit body), with a **multi-el
 
 - **TST-056** (recipes-screen baseline, REQ-005 criterion 3) remains declared-but-unimplemented — flagged for REVIEW (`[TST-COVERAGE]`, MEDIUM).
 - The engine defect is a **finding for REVIEW**: delivered sprint-1 code was wrong in a way its tests could not detect.
+
+## Inform-tier Decisions (accepted as-is)
+
+1. Section placed as a child of `PlannerPage`, between the header and the week grid.
+2. Component named `DinnerTonight`, in `src/components/planner/` (mirrors `SlotEditor` / `CookedDialog`).
+3. New top-level i18n namespace `dinner`; the missing-count line uses an explicit `{n, items}` form rather than i18next's plural-key lookup.
+4. A `data-recipe-name` attribute as the integration-test hook, so assertions do not depend on CSS classes.
+5. Empty state rendered as `<p role="status">` (announced, not only visual).
