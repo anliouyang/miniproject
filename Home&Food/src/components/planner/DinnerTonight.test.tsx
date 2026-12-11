@@ -12,6 +12,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import "@/lib/i18n";
 import { db } from "@/lib/db";
+import { NavProvider } from "@/lib/nav";
 import { DinnerTonight } from "@/components/planner/DinnerTonight";
 
 /**
@@ -48,7 +49,11 @@ function renderSection() {
     defaultOptions: { queries: { retry: false, gcTime: 0 } },
   });
   const wrapper = ({ children }: { children: ReactNode }) =>
-    createElement(QueryClientProvider, { client }, children);
+    createElement(
+      QueryClientProvider,
+      { client },
+      createElement(NavProvider, null, children),
+    );
   return render(createElement(DinnerTonight), { wrapper });
 }
 

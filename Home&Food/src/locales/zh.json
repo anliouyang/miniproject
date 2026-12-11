@@ -229,6 +229,8 @@
     "empty": "没有符合这些筛选条件的菜谱——移除一个筛选条件即可看到推荐。",
     "canCookNow": "现在就能做",
     "missing": "缺 {{n}} 样：{{items}}",
-    "addMissing": "把缺少的加入清单"
+    "addMissing": "把缺少的加入清单",
+    "added": "已添加",
+    "viewList": "查看清单"
   }
 }

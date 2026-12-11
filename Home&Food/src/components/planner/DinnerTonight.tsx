@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CookingPot, ShoppingCart } from "lucide-react";
+import { Check, CookingPot, ShoppingCart } from "lucide-react";
 import { FilterBar } from "@/components/recipes/FilterBar";
 import { RecipeTitle } from "@/components/recipes/RecipeTitle";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { pantryKey } from "@/lib/ingredients";
 import { recommendDinner } from "@/lib/recommendation";
 import { addMissingToShoppingList } from "@/lib/shopping-list-action";
 import { reportStorageError } from "@/lib/local-db/storage-error";
+import { useNav } from "@/lib/nav";
 import type { Recipe } from "@/types/recipe";
 
 /** The card's cap: at most ten suggestions, only when more than ten match. */
@@ -36,6 +37,10 @@ export function DinnerTonight() {
   const { data: pantry = [] } = usePantry();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const qc = useQueryClient();
+  const { setPage } = useNav();
+  // Rows whose « add missing » press has landed, so the press is visibly
+  // acknowledged and a second press reads as a no-op (RVW-098).
+  const [added, setAdded] = useState<Set<string>>(new Set());
 
   const pantryKeys = useMemo(
     () => new Set(pantry.map((item) => pantryKey(item.name_en))),
@@ -54,7 +59,14 @@ export function DinnerTonight() {
   const addMissing = useMutation({
     mutationFn: (recipe: Recipe) =>
       addMissingToShoppingList({ recipe, pantryKeys, lang }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["shopping"] }),
+    onSuccess: (_data, recipe) => {
+      setAdded((prev) => {
+        const next = new Set(prev);
+        next.add(recipe.id);
+        return next;
+      });
+      qc.invalidateQueries({ queryKey: ["shopping"] });
+    },
     // A failed write must never be silent (REQ-104): route it to the app-shell
     // error surface instead of letting React Query swallow it (RVW-092).
     onError: (error) => reportStorageError("write-failed", error),
@@ -122,18 +134,33 @@ export function DinnerTonight() {
                   })}
                 </span>
               )}
-              {entry.missingCount > 0 && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="mt-1 self-start gap-1.5"
-                  disabled={addMissing.isPending}
-                  onClick={() => addMissing.mutate(entry.recipe)}
-                >
-                  <ShoppingCart className="h-4 w-4" />
-                  {t("dinner.addMissing")}
-                </Button>
-              )}
+              {entry.missingCount > 0 &&
+                (added.has(entry.recipe.id) ? (
+                  <div className="mt-1 flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary">
+                      <Check className="h-4 w-4" />
+                      {t("dinner.added")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPage("shopping")}
+                      className="text-sm font-medium text-terracotta hover:underline"
+                    >
+                      {t("dinner.viewList")}
+                    </button>
+                  </div>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="mt-1 self-start gap-1.5"
+                    disabled={addMissing.isPending}
+                    onClick={() => addMissing.mutate(entry.recipe)}
+                  >
+                    <ShoppingCart className="h-4 w-4" />
+                    {t("dinner.addMissing")}
+                  </Button>
+                ))}
             </li>
           ))}
         </ul>

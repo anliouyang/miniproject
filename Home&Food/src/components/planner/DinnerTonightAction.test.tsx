@@ -13,6 +13,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import "@/lib/i18n";
 import { db } from "@/lib/db";
 import { pantryKey } from "@/lib/ingredients";
+import { NavProvider } from "@/lib/nav";
 import { DinnerTonight } from "@/components/planner/DinnerTonight";
 
 /**
@@ -51,7 +52,11 @@ describe("« Dinner tonight » — the add-missing action (TASK-004; REQ-003)", 
       defaultOptions: { queries: { retry: false, gcTime: 0 } },
     });
     const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(QueryClientProvider, { client }, children);
+      createElement(
+        QueryClientProvider,
+        { client },
+        createElement(NavProvider, null, children),
+      );
     render(createElement(DinnerTonight), { wrapper });
 
     await waitFor(() =>
@@ -63,6 +68,33 @@ describe("« Dinner tonight » — the add-missing action (TASK-004; REQ-003)", 
     await waitFor(async () => {
       const { data } = await db.from("shopping_list_items").select("*");
       expect((data ?? []).filter((r) => r.item_key === SICHUAN)).toHaveLength(1);
+    });
+  });
+
+  it("RVW-098 — a successful press is acknowledged inline, with a path to the list", async () => {
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, gcTime: 0 } },
+    });
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(
+        QueryClientProvider,
+        { client },
+        createElement(NavProvider, null, children),
+      );
+    render(createElement(DinnerTonight), { wrapper });
+
+    await waitFor(() =>
+      expect(screen.getAllByRole("listitem").length).toBeGreaterThan(0),
+    );
+    const mapo = screen.getByText("Mapo Tofu").closest("li") as HTMLElement;
+    fireEvent.click(within(mapo).getByRole("button"));
+
+    await waitFor(() => {
+      const row = screen.getByText("Mapo Tofu").closest("li") as HTMLElement;
+      expect(within(row).getByText("Added")).toBeTruthy();
+      expect(
+        within(row).getByRole("button", { name: "View list" }),
+      ).toBeTruthy();
     });
   });
 });
