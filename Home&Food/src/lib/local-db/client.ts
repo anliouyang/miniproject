@@ -20,7 +20,10 @@ import {
   type Row,
 } from "./schema";
 import { SEED_COUNTS, seedTables } from "./seed";
-import { migrateShoppingListKeys } from "./migrations";
+import {
+  migrateShoppingListKeys,
+  migrateShoppingDismissalKeys,
+} from "./migrations";
 import { clearStorageError, reportStorageError } from "./storage-error";
 
 const STORE_KEY = "kitchenmate.local-db.v1";
@@ -225,6 +228,9 @@ export class LocalDb {
     // (DEC-009 / RVW-085). Runs after the seed catch-up so newly added rows are
     // covered too; a no-op once the store has been migrated.
     if (migrateShoppingListKeys(this)) this.persist();
+    // Re-key old `<name>|<unit>` refusals onto the canonical key instead of
+    // letting the next regeneration sweep them as stale (DEC-009 / RVW-105).
+    if (migrateShoppingDismissalKeys(this)) this.persist();
   }
 
   /**

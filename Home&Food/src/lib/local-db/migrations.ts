@@ -72,3 +72,48 @@ export function migrateShoppingListKeys(db: LocalDb): boolean {
 
   return changed;
 }
+
+/**
+ * DEC-009 / RVW-105 — fold old-format dismissal keys onto the canonical key.
+ *
+ * Before the shopping list moved onto `pantryKey(name_en)`, a refusal was keyed
+ * on `ingredientKey(name_en, unit)` — `"<canonical name>|<base unit>"`. The
+ * regeneration now compares against name-only keys, so a leftover
+ * `"sichuan pepper|"` never matches a desired ingredient and is swept away as
+ * stale on the next boot: the user's refused ingredient silently reappears.
+ * This is user-visible data loss on upgrade, so the old rows are migrated, not
+ * cleared.
+ *
+ * A collision with an already-migrated row is de-duplicated (one row kept).
+ * Idempotent: a key with no unit suffix is left untouched.
+ */
+export function migrateShoppingDismissalKeys(db: LocalDb): boolean {
+  const rows = db.rows("shopping_dismissals");
+  let changed = false;
+
+  // 1. Re-key every row that still carries the old `<name>|<unit>` shape.
+  for (const row of rows) {
+    const key = String(row.item_key ?? "");
+    const pipe = key.indexOf("|");
+    if (pipe === -1) continue;
+    // The canonical name never contains a pipe (it is stripped by
+    // `canonicalName`), so everything before it is the name.
+    row.item_key = pantryKey(key.slice(0, pipe));
+    changed = true;
+  }
+
+  // 2. Collapse rows that now resolve to the same key, keeping the first.
+  const seen = new Set<string>();
+  const victims: Row[] = [];
+  for (const row of rows) {
+    const key = String(row.item_key ?? "");
+    if (seen.has(key)) victims.push(row);
+    else seen.add(key);
+  }
+  if (victims.length) {
+    db.removeRows("shopping_dismissals", victims);
+    changed = true;
+  }
+
+  return changed;
+}
