@@ -1,10 +1,14 @@
 /** @vitest-environment jsdom */
-import { beforeEach, describe, expect, it } from "vitest";
+import { createElement, type ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { cleanup, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { db } from "@/lib/db";
 import { createLocalClient } from "@/lib/local-db/client";
 import { pantryKey } from "@/lib/ingredients";
 import { addMissingToShoppingList } from "@/lib/shopping-list-action";
 import { recommendDinner } from "@/lib/recommendation";
+import { useShoppingMutations } from "@/hooks/useShoppingList";
 import type { Recipe } from "@/types/recipe";
 import seedRecipes from "../../backup/data/recipes.json";
 import seedLines from "../../backup/data/ingredient_lines.json";
@@ -108,6 +112,17 @@ async function rowsFor(key: string) {
   return (await shoppingRows()).filter((r) => r.item_key === key);
 }
 
+function renderWithClient<T>(hook: () => T) {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: 0 } },
+  });
+  const wrapper = ({ children }: { children: ReactNode }) =>
+    createElement(QueryClientProvider, { client }, children);
+  return renderHook(hook, { wrapper });
+}
+
+afterEach(() => cleanup());
+
 beforeEach(async () => {
   await setPantry(CARD_PANTRY);
   await db.from("shopping_list_items").delete();
@@ -185,6 +200,34 @@ describe("addMissingToShoppingList — REQ-003", () => {
     );
     const rows = await shoppingRows();
     expect(rows).toHaveLength(2);
+  });
+
+  it("RVW-100 — a row ticked through the real toggle stays checked after re-adding (REQ-003 criterion 3)", async () => {
+    await addMissingToShoppingList({
+      recipe: mapoTofu(),
+      pantryKeys: pantryKeys(CARD_PANTRY),
+      lang: "en",
+    });
+    const [row] = await rowsFor(SICHUAN);
+    expect(row.checked).toBe(false);
+
+    // Tick through the app's own mutation, not a direct store update — this is
+    // the write path the cook uses (RVW-100).
+    const { result } = renderWithClient(() => useShoppingMutations());
+    await result.current.toggle.mutateAsync(row);
+    expect((await rowsFor(SICHUAN))[0].checked).toBe(true);
+
+    // Re-pressing add-missing must merge onto the row without resetting the
+    // tick: `checked` is never part of the upsert payload.
+    await addMissingToShoppingList({
+      recipe: mapoTofu(),
+      pantryKeys: pantryKeys(CARD_PANTRY),
+      lang: "en",
+    });
+
+    const after = await rowsFor(SICHUAN);
+    expect(after).toHaveLength(1);
+    expect(after[0].checked).toBe(true);
   });
 
   it("never touches the pantry or the ranking (REQ-002 criterion 9)", async () => {
