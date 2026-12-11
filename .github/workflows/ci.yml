@@ -46,6 +46,11 @@ jobs:
       - name: Test
         run: npm test
 
+      # The coverage gate (REQ-101 / TASK-018): the threshold is enforced by the
+      # pipeline, not merely configured (RVW-191).
+      - name: Coverage gate
+        run: npm run test:coverage
+
       - name: Lint
         run: npm run lint
 

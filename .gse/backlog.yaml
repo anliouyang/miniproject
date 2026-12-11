@@ -339,7 +339,7 @@ items:
   acceptance_criteria: npm run test:coverage runs the threshold and is part of the delivered checks; coverage.include
     covers src/lib/**/*.ts with explicit excludes; ingredients.ts has tests for canonicalUnit, toBaseMeasure, formatMeasure
     and guessCategoryId.
-  status: planned
+  status: review
   requires_review: false
   delivered_at: null
   completed_at: null
@@ -347,21 +347,21 @@ items:
   origin_ref: RVW-076
   git:
     branch: gse/sprint-03/chore/coverage-gate
-    branch_status: planned
+    branch_status: active
     worktree: null
     worktree_status: null
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
-    code_coverage: null
-    summary: null
+    status: pass
+    campaign_ref: TCP-011
+    timestamp: '2026-12-11T13:12:00Z'
+    pass_rate: 100
+    code_coverage: 82.75
+    summary: '130 tests pass (43 new: TST-067..070 table-driven, TST-071 x4); four checks green; coverage 82.75% lines over src/lib/**/*.ts (threshold 80).'
   created: '2026-12-10T16:25:00Z'
-  updated: '2026-12-10T16:25:00Z'
+  updated: '2026-12-11T13:12:00Z'
 - id: TASK-020
   title: "Pin the container base images by digest"
   description: "node:22-alpine and nginx:alpine are mutable tags, so a rebuild can pull different bits. Pin both by @sha256 digest for reproducibility."
