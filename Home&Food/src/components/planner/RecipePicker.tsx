@@ -11,25 +11,8 @@ import { Button } from "@/components/ui/button";
 import { FilterBar } from "@/components/recipes/FilterBar";
 import { RecipeGrid } from "@/components/recipes/RecipeGrid";
 import { useRecipes } from "@/hooks/useRecipes";
-import type { Recipe, TagCategory } from "@/types/recipe";
-
-function filterRecipes(recipes: Recipe[], selected: Set<string>): Recipe[] {
-  if (selected.size === 0) return recipes;
-  const byCat = new Map<TagCategory, Set<string>>();
-  for (const r of recipes)
-    for (const tag of r.tags) {
-      if (!selected.has(tag.id)) continue;
-      const c = tag.category as TagCategory;
-      if (!byCat.has(c)) byCat.set(c, new Set());
-      byCat.get(c)!.add(tag.id);
-    }
-  return recipes.filter((r) => {
-    const ids = new Set(r.tags.map((t) => t.id));
-    for (const catIds of byCat.values())
-      if (![...catIds].some((id) => ids.has(id))) return false;
-    return true;
-  });
-}
+import { useTags } from "@/hooks/useTags";
+import { filterRecipes, tagCategoryIndex } from "@/lib/recipe-filter";
 
 type Props = {
   open: boolean;
@@ -49,12 +32,17 @@ export function RecipePicker({
 }: Props) {
   const { t } = useTranslation();
   const { data: recipes = [] } = useRecipes();
+  const {
+    data: tags = [],
+    isLoading: tagsLoading,
+    isError: tagsError,
+  } = useTags();
   const [tagFilter, setTagFilter] = useState<Set<string>>(new Set());
   const [chosen, setChosen] = useState<string[]>(initialSelected);
 
   const filtered = useMemo(
-    () => filterRecipes(recipes, tagFilter),
-    [recipes, tagFilter],
+    () => filterRecipes(recipes, tagFilter, tagCategoryIndex(tags)),
+    [recipes, tagFilter, tags],
   );
   const chosenSet = useMemo(() => new Set(chosen), [chosen]);
 
@@ -91,12 +79,20 @@ export function RecipePicker({
           </p>
         )}
 
-        <FilterBar
-          recipes={recipes}
-          selected={tagFilter}
-          onToggle={toggleTag}
-          onClear={() => setTagFilter(new Set())}
-        />
+        {tagsError && (
+          <p role="status" className="text-sm text-destructive">
+            {t("recipes.tagsError")}
+          </p>
+        )}
+
+        {!tagsError && !tagsLoading && (
+          <FilterBar
+            tags={tags}
+            selected={tagFilter}
+            onToggle={toggleTag}
+            onClear={() => setTagFilter(new Set())}
+          />
+        )}
 
         {filtered.length === 0 ? (
           <p className="py-10 text-center text-muted-foreground">

@@ -17,6 +17,8 @@ import {
   materialize,
   normalize,
   rowIdentity,
+  validateRow,
+  DamagedBackupError,
   type Row,
 } from "./schema";
 import { SEED_COUNTS, seedTables } from "./seed";
@@ -60,6 +62,73 @@ const clone = <T>(v: T): T => (v == null ? v : JSON.parse(JSON.stringify(v)));
 /* ------------------------------------------------------------------ store */
 
 type Tables = Record<string, Row[]>;
+
+/** Rejection messages, written for the person who picked the file. */
+const PLAIN = {
+  unreadable: "This file can't be used — it isn't a readable backup.",
+  notOurs: "This file can't be used — it isn't a KitchenMate backup.",
+  foreign: "This file can't be used — it is a backup from a different app.",
+  damaged:
+    "This file can't be used — its saved data is damaged. Nothing has been changed.",
+};
+
+/**
+ * Parse a backup and check it end to end **without touching the store**.
+ *
+ * `inspect` (before restoring) and `restore` (before writing) both come through
+ * here, so the guard cannot be bypassed by a caller that skips the dialog, and
+ * a rejected file leaves every row exactly as it was (REQ-007 / DEC-013).
+ */
+function readBackup(text: string): { tables: Tables; delivered: string[] } {
+  let parsed: { app?: string; tables?: unknown; delivered?: unknown };
+  try {
+    parsed = JSON.parse(text) as typeof parsed;
+  } catch {
+    throw new Error(PLAIN.unreadable);
+  }
+  if (
+    !parsed ||
+    typeof parsed !== "object" ||
+    Array.isArray(parsed) ||
+    !parsed.tables ||
+    typeof parsed.tables !== "object" ||
+    Array.isArray(parsed.tables)
+  ) {
+    throw new Error(PLAIN.notOurs);
+  }
+  if (parsed.app != null && parsed.app !== SNAPSHOT_APP) {
+    throw new Error(PLAIN.foreign);
+  }
+  const source = parsed.tables as Record<string, unknown>;
+  const tables: Tables = {};
+  for (const t of Object.keys(TABLES)) {
+    const rows = source[t];
+    if (rows == null) {
+      tables[t] = [];
+      continue;
+    }
+    if (!Array.isArray(rows)) throw new Error(PLAIN.damaged);
+    // Validate every row before normalising any of them. A row-level rejection
+    // carries its own plain sentence (schema.ts); surface it through the one
+    // message family this module owns (RVW-158), so the class is load-bearing
+    // rather than decorative (RVW-225).
+    for (const r of rows) {
+      try {
+        validateRow(t, r);
+      } catch (e) {
+        if (e instanceof DamagedBackupError) throw new Error(PLAIN.damaged);
+        throw e;
+      }
+    }
+    tables[t] = rows.map((r) => normalize(t, r as Row));
+  }
+  return {
+    tables,
+    delivered: Array.isArray(parsed.delivered)
+      ? parsed.delivered.filter((d): d is string => typeof d === "string")
+      : [],
+  };
+}
 
 type Stored = {
   tables: Tables;
@@ -331,30 +400,13 @@ export class LocalDb {
    * before a table existed still restores.
    */
   restore(text: string): Record<string, number> {
-    let parsed: { app?: string; tables?: Tables; delivered?: string[] };
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      throw new Error("That file is not valid JSON.");
-    }
-    if (!parsed || typeof parsed !== "object" || !parsed.tables) {
-      throw new Error("That file is not a KitchenMate backup.");
-    }
-    if (parsed.app != null && parsed.app !== SNAPSHOT_APP) {
-      throw new Error(`That backup is from "${parsed.app}", not KitchenMate.`);
-    }
-
-    const tables: Tables = {};
-    for (const t of Object.keys(TABLES)) {
-      const rows = parsed.tables[t];
-      if (rows != null && !Array.isArray(rows)) {
-        throw new Error(`The "${t}" section of that file is damaged.`);
-      }
-      tables[t] = (rows ?? []).map((r) => normalize(t, r));
-    }
+    // Parse and validate fully *before* touching the store: a rejected file
+    // changes nothing, so a bad restore can never leave a state a reload
+    // cannot clear (REQ-007 criterion 1 / DEC-013).
+    const { tables, delivered } = readBackup(text);
 
     this.tables = tables;
-    this.delivered = new Set(parsed.delivered ?? []);
+    this.delivered = new Set(delivered);
     this.persist();
     return Object.fromEntries(
       Object.keys(TABLES).map((t) => [t, tables[t].length]),
@@ -363,10 +415,9 @@ export class LocalDb {
 
   /** What a file holds, without touching the store — shown before restoring. */
   static inspect(text: string): Record<string, number> {
-    const parsed = JSON.parse(text) as { tables?: Tables };
-    if (!parsed?.tables) throw new Error("That file is not a KitchenMate backup.");
+    const { tables } = readBackup(text);
     return Object.fromEntries(
-      Object.keys(TABLES).map((t) => [t, (parsed.tables![t] ?? []).length]),
+      Object.keys(TABLES).map((t) => [t, tables[t].length]),
     );
   }
 

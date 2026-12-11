@@ -169,6 +169,7 @@
     "back": "Back to library",
     "availableIn": "Available in",
     "loadError": "Could not load recipes.",
+    "tagsError": "The recipe filters could not be loaded — filtering is off.",
     "add": "Add recipe",
     "newTitle": "New recipe",
     "editTitle": "Edit recipe",

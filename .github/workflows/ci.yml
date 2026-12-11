@@ -1,0 +1,65 @@
+# The four checks, plus the two advisory gates — run on every commit.
+#
+# Scope and hardening are DES-010: the same commands the pre-merge check runs
+# locally (REQ-102), invoked from the app directory; both audit levels as named
+# steps; every action pinned to a commit SHA; a read-only token; `npm ci`.
+# The workflow needs no secrets — the app is local-first (INT-001).
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Least privilege: reading the repository is all this workflow does.
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # The app lives in Home&Food/; the repository root has no manifest (TASK-019).
+    working-directory: Home&Food
+
+jobs:
+  checks:
+    name: typecheck · test · lint · build · audit
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned by commit SHA, not a moving tag — a retagged action is a
+      # supply-chain path (RVW-152).
+      - name: Check out
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Home&Food/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      # The coverage gate (REQ-101 / TASK-018): the threshold is enforced by the
+      # pipeline, not merely configured (RVW-191).
+      - name: Coverage gate
+        run: npm run test:coverage
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      # Two separate gates so a failure names the right surface (DES-010).
+      - name: Audit — shipped dependencies
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Audit — toolchain
+        run: npm audit --audit-level=high

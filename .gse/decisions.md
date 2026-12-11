@@ -227,3 +227,107 @@
   - impacts: []
 - **Status:** accepted
 - **Decided by:** agent
+
+### DEC-011 — Advisor ticket #2 declined literally; its spirit adopted for sprint-3 sizing
+
+- **Sprint:** 3
+- **Type:** external-advice
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic (Step 0.4)
+- **Branch:** main
+- **Decision:** Do not adopt the advisor's literal 3-point sprint budget; keep the project budget at 12 points (`config.yaml complexity.budget_per_sprint: 12`). Adopt the advisor's *spirit* — smaller, self-contained increments — by planning sprint 3 at ~10 Must points and holding ~2 points of the cap for review/fix churn.
+- **Context:** external advisor ticket #2 ("Sprint 1 used 10 points; the course sprint is 3 points, and 27 points wait in the pool") resurfaced at sprint-3 opening, unlinked to any backlog item and still open on GitHub. Its literal proposal had already been weighed in DEC-008 (option 3, excluded). Independently, the coach's sprint-promotion retrospective (axes 3/4/8) observed that both sprints landed at exactly 100% of budget while hiding unplanned rework (sprint-1's ranking defect; sprint-2's 17 late HIGH+MEDIUM fixes), and recommended planning ~10 Must points with ~2 reserved.
+- **Options considered:** (1) decline the literal 3-point rule, adopt its spirit at ~10 pts (recommended); (2) change the budget to 3 points and follow the course convention literally; (3) keep the ticket in the pool, budget unchanged.
+- **Chosen:** Option 1.
+- **Excluded alternative:** the literal 3-point cycle (option 2) — the six-minute graded demo path (recommendation screen → add-missing → shopping list → reload persistence → CI → container) cannot fit in 3 points; the 3-point figure is a course scoping convention (Moderate confidence), not a project target. Already excluded in DEC-008.
+- **Rationale:** reconciles three signals — the advisor's cadence instinct, the coach's reserve-for-churn advice, and the project's actual demo-path size — instead of trading one off against the other.
+- **Consequence horizon:**
+  - **Now:** sprint 3 is sized at ~10 points against the 12-point cap; the advisor ticket is closed with this reason.
+  - **3 months:** if the ~2-point reserve absorbs review/fix consistently, the budget starts constraining again (its intended role); if not, revisit sizing.
+  - **1 year:** the advisor's "small increments, `main` stays demoable" principle is honoured without distorting project scope.
+- **Reversibility:** High — a budget change is a one-line config edit.
+- **Review trigger:** if sprint 3 again consumes >100% of its planned Must points, the sizing convention itself (not the cap) is the thing to change.
+- **Traces:**
+  - derives_from: [INT-001]
+  - impacts: [PLN-003]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-012 — Filter constraints derive from the tag catalogue, not the candidate list
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** `filterRecipes` builds its per-category constraint groups from the **tag catalogue** (every selected tag id, with its category), not from the tags present on the candidate recipes; the duplicate filter inside `components/planner/RecipePicker.tsx` is deleted in favour of the shared `lib/recipe-filter`.
+- **Context:** the current implementation collects `selectedByCat` by walking the candidate recipes, so a selected tag that no candidate carries contributes no constraint and the result is wider than requested (RVW-043/048/049/050). The same bug exists in a second, private copy inside `RecipePicker.tsx`.
+- **Options considered:** (A) pass a tag→category lookup from the catalogue into `filterRecipes` and delete the duplicate; (B) fix both copies in place without changing the signature; (C) fix `lib` only and leave `RecipePicker` as-is.
+- **Chosen:** Option A.
+- **Excluded alternative:** Option B — it fixes today's symptom but keeps two engines to keep in sync, which is the exact duplication DES-001 set out to remove; the next divergence would be silent.
+- **Rationale:** one filter engine, driven by the same tag catalogue the FilterBar already reads, makes "every selected tag contributes a constraint" a property of the data rather than of the candidate set.
+- **Consequence horizon:**
+  - **Now:** the signature gains a tag→category input; 3 call sites updated (RecipesPage, recommendation, RecipePicker) and the duplicate removed; TST-065/TST-066 pin the catalogue-derived behaviour.
+  - **3 months:** one filter to reason about and one place to change; the "second engine" drift RVW-043 warned about cannot recur.
+  - **1 year:** the recommendation and the library stay consistent by construction, not by discipline.
+- **Reversibility:** Medium cost — the signature change touches 3 call sites plus tests.
+- **Review trigger:** if a caller needs filter behaviour the catalogue cannot express (e.g. a catalogue-independent selection), revisit.
+- **Traces:**
+  - derives_from: [REQ-002, RVW-043, RVW-048, RVW-049, RVW-050]
+  - impacts: [DES-007, TASK-016]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-013 — A restore validates on file choice and again before persisting
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** `inspect()` validates row types when a backup file is chosen (rejecting it before the destructive Replace step), and `restore()` re-validates before writing; both run before any mutation.
+- **Context:** `restore()` checks JSON shape and that each table is an array, but not the types inside rows; a payload with, say, an object where a string belongs is accepted, persisted, and white-screens the app — a state a reload does not clear (RVW-022).
+- **Options considered:** (A) validate at file-choose time and re-validate in `restore()`; (B) validate only inside `restore()` at Replace time.
+- **Chosen:** Option A.
+- **Excluded alternative:** Option B — it still lets the user commit to a destructive action with a file the app already knows is invalid; the check is cheap, so there is no reason to defer it past the point of no return.
+- **Rationale:** restoring is destructive and irreversible in the UI; error *prevention* at the earliest point beats error *recovery* at the last.
+- **Consequence horizon:**
+  - **Now:** the dialog shows a plain-language rejection (no table names, no "type") with `role="alert"` and focus moved to it; nothing is written.
+  - **3 months:** malformed backups are refused before they can leave the store in a state a reload cannot fix.
+  - **1 year:** "restore is always safe" holds for both the dialog path and any direct `restore()` caller.
+- **Reversibility:** Low cost — a validation call at the pick boundary plus the one already present.
+- **Review trigger:** if the validator grows to reject backups the app itself produces, the validator is the defect, not the backup.
+- **Traces:**
+  - derives_from: [REQ-007, RVW-022, RVW-132, RVW-133]
+  - impacts: [DES-008, TASK-013]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-014 — Toolchain upgrade accepts the two breaking majors to clear all advisories
+
+- **Sprint:** 3
+- **Type:** external-dependency
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** upgrade vitest 3 → 5 (clears the tinypool critical), i18next 23 → 27 (clears the shipped moderate), and take the non-breaking `npm audit fix` for vite / source-map-js / postcss — so `npm audit --omit=dev --audit-level=moderate` and `npm audit --audit-level=high` both reach 0.
+- **Context:** `npm audit` reports 2 critical, 4 high and 8 moderate advisories. The two blocking fixes are breaking majors: vitest 5 (via tinypool ≤2.1.1, a prototype-pollution → RCE gadget) and i18next 27 (a *shipped* dependency; the app renders every label and ingredient name through it).
+- **Options considered:** (A) take both breaking majors plus the non-breaking fixes; (B) non-breaking fixes only; (C) upgrade everything to latest across the board.
+- **Chosen:** Option A.
+- **Excluded alternative:** Option B — it leaves a critical advisory and the only *shipped* advisory in place, so TASK-017's acceptance (and CI's audit gate) cannot pass. Option C was rejected as unbound risk for no additional security benefit.
+- **Rationale:** a shipped-dependency advisory is a user-facing risk; a dev-toolchain RCE gadget is a build-pipeline risk. Both are cleared by scoped majors — a smaller change than leaving the gate red or suppressing it.
+- **Consequence horizon:**
+  - **Now:** i18next 27 must be re-checked across en/it/zh (the app's three locales) and vitest 5 re-run against the 75-test suite; expect a bump-and-retest cycle.
+  - **3 months:** CI's `npm audit` gate is meaningful, not permanently suppressed.
+  - **1 year:** toolchain versions are current and the "we'll patch later" debt recorded in sprint 1's review is closed.
+- **Reversibility:** Medium cost — a major downgrade would need its own decision, but the upgrades are individually revertable in `package.json`.
+- **Review trigger:** if i18next 27 or vitest 5 breaks behaviour the tests do not cover, re-open with the specific breakage; do not silently pin back.
+- **Traces:**
+  - derives_from: [REQ-102, RVW-080, RVW-081, RVW-084]
+  - impacts: [DES-009, TASK-017, TASK-007]
+- **Status:** accepted
+- **Decided by:** user

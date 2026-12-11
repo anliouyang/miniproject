@@ -33,10 +33,19 @@ const state = vi.hoisted(() => ({
     isLoading: boolean;
     isError: boolean;
   },
+  // The tag catalogue became a third ranking input in sprint 3 (RVW-155/221):
+  // loaded and empty by default, so the section behaves as before unless a test
+  // drives it.
+  tags: { data: [], isLoading: false, isError: false } as {
+    data: unknown[];
+    isLoading: boolean;
+    isError: boolean;
+  },
 }));
 
 vi.mock("@/hooks/useRecipes", () => ({ useRecipes: () => state.recipes }));
 vi.mock("@/hooks/usePantry", () => ({ usePantry: () => state.pantry }));
+vi.mock("@/hooks/useTags", () => ({ useTags: () => state.tags }));
 
 function setStates(recipes: QueryState, pantry: QueryState) {
   state.recipes = recipes;

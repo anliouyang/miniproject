@@ -7,6 +7,7 @@ import { RecipeTitle } from "@/components/recipes/RecipeTitle";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRecipes } from "@/hooks/useRecipes";
+import { useTags } from "@/hooks/useTags";
 import { usePantry } from "@/hooks/usePantry";
 import { useCurrentLang } from "@/hooks/useAutoTranslate";
 import { pantryKey } from "@/lib/ingredients";
@@ -40,14 +41,20 @@ export function DinnerTonight() {
     isError: recipesError,
   } = useRecipes();
   const {
+    data: tags = [],
+    isLoading: tagsLoading,
+    isError: tagsError,
+  } = useTags();
+  const {
     data: pantry = [],
     isLoading: pantryLoading,
     isError: pantryError,
   } = usePantry();
-  // The ranking needs both stores: while either is still loading — or has
-  // failed — the section must not claim "no recipe matches" (RVW-099).
-  const isLoading = recipesLoading || pantryLoading;
-  const isError = recipesError || pantryError;
+  // The ranking needs all three inputs: while any is still loading — or has
+  // failed — the section must not claim "no recipe matches" (RVW-099). The tag
+  // catalogue joined them in sprint 3 (RVW-155/221).
+  const isLoading = recipesLoading || pantryLoading || tagsLoading;
+  const isError = recipesError || pantryError || tagsError;
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const qc = useQueryClient();
   const { setPage } = useNav();
@@ -61,8 +68,8 @@ export function DinnerTonight() {
   );
 
   const dinner = useMemo(
-    () => recommendDinner({ recipes, selected, pantryKeys, lang, limit: LIMIT }),
-    [recipes, selected, pantryKeys, lang],
+    () => recommendDinner({ recipes, tags, selected, pantryKeys, lang, limit: LIMIT }),
+    [recipes, tags, selected, pantryKeys, lang],
   );
 
   // The action writes the shopping list only. Its cache is the sole thing
@@ -111,7 +118,7 @@ export function DinnerTonight() {
       </header>
 
       <FilterBar
-        recipes={recipes}
+        tags={tags}
         selected={selected}
         onToggle={toggle}
         onClear={() => setSelected(new Set())}

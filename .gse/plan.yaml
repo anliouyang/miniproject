@@ -2,107 +2,110 @@
 # Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
 
 version: 1
-id: PLN-002
-sprint: 2
+id: PLN-003
+sprint: 3
 mode: full
-status: completed
-goal: "Make the recommendation visible and actionable: render « Dinner tonight », turn a near-miss into a shopping list idempotently, fix the app directory so the checks run for real, surface a failed save instead of swallowing it, and prove the ARM64 image builds and serves."
+status: active
+goal: "Make the engineering evidence real and fix the two highest-severity defects: patch the toolchain (clears the shipped advisory), make a corrupt backup fail safely instead of white-screening and persisting the bad payload, stop the filter returning wider than requested, put the four checks in CI, and make the coverage gate real and honest."
 
 tasks:
-  - id: TASK-019
+  - id: TASK-017
     order: 1
-    complexity: 1
-    branch: gse/sprint-02/chore/app-directory
-  - id: TASK-006
+    complexity: 3
+    branch: gse/sprint-03/chore/toolchain-upgrade
+  - id: TASK-013
     order: 2
     complexity: 2
-    branch: gse/sprint-02/test/regression-baseline
-  - id: TASK-003
+    branch: gse/sprint-03/feat/backup-restore-validation
+  - id: TASK-016
     order: 3
-    complexity: 3
-    branch: gse/sprint-02/feat/dinner-tonight
-  - id: TASK-004
+    complexity: 2
+    branch: gse/sprint-03/feat/filter-tag-no-candidate
+  - id: TASK-007
     order: 4
     complexity: 2
-    branch: gse/sprint-02/feat/shopping-list-action
-  - id: TASK-014
+    branch: gse/sprint-03/chore/ci-workflow
+  - id: TASK-018
     order: 5
     complexity: 2
-    branch: gse/sprint-02/feat/visible-save-failure
-  - id: TASK-008
-    order: 6
-    complexity: 2
-    branch: gse/sprint-02/chore/dockerfile-arm64
+    branch: gse/sprint-03/chore/coverage-gate
 
 budget:
-  total: 12
-  consumed: 12
+  total: 11          # sum of selected task complexity
+  cap: 12            # config.yaml complexity.budget_per_sprint; 1 point held as reserve (DEC-011)
+  consumed: 11
   remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
-    - activity: collect
-      completed_at: "2026-12-10T14:00:31Z"
-      notes: "Sprint-2 opening inventory: 289 files / 92 source; app lives in Home&Food/; sprint-01 artefacts frozen complete; sprint-02 seeded (reqs/design/test-strategy); 14 dependency advisories."
-    - activity: assess
-      completed_at: "2026-12-10T14:01:36Z"
-      sprint: 2
-      notes: "Goals G1/G5 covered, G2/G4/G6 partial; 10 pool tasks map to the gaps; GAP-11 (app working directory) created as TASK-019."
     - activity: plan
-      completed_at: "2026-12-10T14:06:05Z"
-      notes: "Cap raised 10 → 12 (DEC-008); six Must tasks selected = 12/12; advisor tickets #1/#3 accepted (DEC-006/007), #2 discussed and not adopted as a 3-point cycle; CI deferred."
-    - activity: reqs
-      completed_at: "2026-12-10T14:12:04Z"
-      notes: "Carried requirements confirmed for sprint 2; REQ-006/102/103 verification notes updated for the DEC-006/007/008 scope changes; no new REQs; approved."
+      completed_at: "2026-12-11T10:52:03Z"
+      sprint: 3
+      notes: "Strategic plan PLN-003. High-priority scope: the five highest-severity Should tasks = 11/12 points (1 held as reserve, DEC-011). Advisor ticket #2 declined literally, spirit adopted (DEC-011). No Must task remains in the pool — all graded Must REQs delivered."
     - activity: tests
-      completed_at: "2026-12-10T14:11:04Z"
-      notes: "Strategy updated: 16 new TSTs (TST-045..060) at integration/E2E/policy. Ran ahead of reqs/design/preview at the user's request."
+      completed_at: "2026-12-11T10:55:00Z"
+      sprint: 3
+      notes: "Strategy refreshed for cycle 3: 12 new TSTs (TST-062..073 — malformed-restore, rescue, empty-filter, catalogue grouping, 4x ingredients table-driven, coverage/CI/audit policy) + TST-056 updated (REQ-005 criterion 3) + TST-061 declared retroactively. Pyramid: Policy raised 10→15%. Ran before REQS/DESIGN at the user's request (recorded as a scope change)."
+    - activity: preview
+      completed_at: "2026-12-11T11:02:00Z"
+      sprint: 3
+      notes: "Static variant (the app already exists; no scaffold). 2 of 5 tasks have a user-visible surface: TASK-013 (rejected-restore message) + TASK-016 (empty-state reach). UX heuristic pass: 8 findings → RVW-132..139 (2 HIGH cleared, 1 MEDIUM folded into TASK-016, 2 MEDIUM deferred → TASK-024, 3 LOW noted). Ran before REQS/DESIGN — 3rd out-of-order step this cycle."
+    - activity: reqs
+      completed_at: "2026-12-11T11:22:00Z"
+      sprint: 3
+      notes: "Carried requirements confirmed and amended for cycle 3: REQ-002 criterion 11 (a tag no candidate carries → empty, never wider), REQ-005 criterion 3 extended, REQ-007 added (backup restore validated), REQ-101 coverage scope widened to src/lib/**, REQ-102 CI now live + advisory gate. requirements-analyst pass: 9 findings (1 HIGH) all resolved. Approved. Sprint scope unchanged — still the five high-priority tasks."
     - activity: design
-      completed_at: "2026-12-10T14:34:40Z"
-      notes: "DES-004/005/006; DEC-009 (shopping-list canonical key, Gate); the security pass resolved RVW-085 (MEDIUM) with a stored item_key + unique index + backfill migration; RVW-086..088 recorded LOW."
-    - activity: produce
-      completed_at: "2026-12-11T09:15:46Z"
-      notes: "6/6 tasks produced to review: TASK-019, TASK-006, TASK-003, TASK-004, TASK-014, TASK-008. 58 tests; budget 12/12. Found and fixed a sprint-1 ranking-engine defect (RVW-046 regression)."
+      completed_at: "2026-12-11T11:40:00Z"
+      sprint: 3
+      notes: "DES-007/008/009/010; DEC-012 (catalogue-driven filter, RecipePicker duplicate deleted), DEC-013 (restore validated on choose + before persist, real type check), DEC-014 (vitest 5 + i18next 27 + non-breaking fixes). Design security pass: no HIGH; RVW-150/152 fixed in the design, RVW-151 deferred to TASK-010, RVW-153/154 → pool TASK-025. Approved. Ran in plan position."
     - activity: review
-      completed_at: "2026-12-11T09:53:09Z"
-      notes: "44 findings (2 HIGH, 17 MEDIUM, 25 LOW) from six perspectives + the devil's advocate. TASK-019/TASK-014 reviewed clean; TASK-006/TASK-003/TASK-004/TASK-008 → fixing."
+      completed_at: "2026-12-11T13:05:00Z"
+      sprint: 3
+      notes: "Six perspectives + devil's advocate (isolated): 50 findings — 2 CRITICAL, 6 HIGH, 17 MEDIUM, 25 LOW. Three clusters caught by 3+ reviewers (coverage gate REQ-101, tags-query gate, false verification labels). No REGRESSION (87/87). CI run 48787444824 green on f44bf83. All four produced tasks -> fixing. Ran before TASK-018 (still planned), which is itself a finding (RVW-180/223)."
+    - activity: produce
+      completed_at: "2026-12-11T13:12:00Z"
+      sprint: 3
+      notes: "All 5 tasks produced to review: TASK-017, TASK-013, TASK-016, TASK-007, TASK-018. 130 tests; coverage gate 82.75% over src/lib/**/*.ts; budget 11/11. TASK-018 produced AFTER the review, resolving the coverage-gate cluster (RVW-180/191/202/203/223/205/156)."
     - activity: fix
-      completed_at: "2026-12-11T10:06:02Z"
-      notes: "17/17 HIGH+MEDIUM fixed (13 code/test commits + 4 artefact fixes + DEC-010). 75 tests pass. 4 tasks → done, 2 reviewed; review_findings_open → 0."
+      completed_at: "2026-12-11T13:30:00Z"
+      sprint: 3
+      notes: "Fix pass 1 on gse/sprint-03/fix/review-round-1: all HIGH+CRITICAL findings fixed (TST-056 no-match case, BackupDialog DOM test, non-widening filter + tags gate, hardened TST-072, design/TCP alignment, validator strictness). Two MEDIUM/LOW deferred to pool TASK-026. 135 tests, coverage 83.4%. review_findings_open 25 -> 0. All 5 tasks -> done/reviewed."
   active: deliver
   pending: []
   skipped:
-    - activity: preview
-      reason: "User chose to proceed without a preview at the first TASK of sprint 2 (TASK-019 is a config fix with no UI)."
+    - activity: collect
+      reason: "Sprint-3 opening entered directly at PLAN by the user; the pool and gaps are fully known from the cycle-2 close (compound consolidation + alignment.md). No new external sources."
+    - activity: assess
+      reason: "Folded into the same direct-PLAN entry; the coach sprint-promotion retrospective (axes 3/4/8) and the sprint-2 alignment report supplied the gap analysis. No unmapped gap identified."
 
 coherence:
-  last_evaluated: "2026-12-10T14:06:05Z"
+  last_evaluated: "2026-12-11T10:55:00Z"
   scope_changes:
-    - timestamp: "2026-12-10T14:06:05Z"
-      trigger: plan-budget-raise
-      description: "Sprint-2 budget raised from 10 to 12 (DEC-008) to fit the six Must tasks; advisor ticket #2's 3-point course guidance not adopted. CI and all should/could items deferred."
-      budget_impact: "+2 pts"
-    - timestamp: "2026-12-10T14:11:04Z"
+    - timestamp: "2026-12-11T10:55:00Z"
       trigger: out-of-order-activity
-      description: "/gse:tests --strategy ran before REQS persist/approval and before DESIGN/PREVIEW, at the user's explicit request. 16 new TSTs defined (TST-045..060)."
+      description: "/gse:tests --strategy ran before REQS and DESIGN/PREVIEW for cycle 3, at the user's explicit request. 12 new TSTs (TST-062..073); TST-056 updated; TST-061 declared retroactively. Second consecutive cycle with this ordering."
       budget_impact: "0 pts"
-    - timestamp: "2026-12-11T09:53:09Z"
+    - timestamp: "2026-12-11T11:02:00Z"
+      trigger: out-of-order-activity
+      description: "/gse:preview ran before REQS and DESIGN for cycle 3, at the user's explicit request (3rd out-of-order step; tests preceded it). Static previews for TASK-013/TASK-016; UX pass produced RVW-132..139."
+      budget_impact: "0 pts"
+    - timestamp: "2026-12-11T13:05:00Z"
       trigger: review
-      description: "REVIEW produced 2 HIGH + 17 MEDIUM findings → FIX inserted at the head of the pending queue (4 tasks → fixing)."
+      description: "REVIEW produced 50 findings (2 CRITICAL, 6 HIGH, 17 MEDIUM, 25 LOW) -> FIX inserted at the head of the pending queue; all four produced tasks -> fixing. REVIEW ran before TASK-018 was produced (still planned)."
       budget_impact: "0 pts"
   alerts: []
 
 risks:
-  - description: "CI (TASK-007 / REQ-102's automated form) is deferred while the frozen card schedules lint/CI for this cycle; DELIVER may flag REQ-102 until it lands."
+  - description: "TASK-017 is a 3-point major-version dependency bump (vitest/vite); a major can break the existing 75 tests and consume the 1-point reserve."
     likelihood: medium
-    mitigation: "Pull TASK-007 into the sprint if capacity frees, or accept REQ-102's local-execution form explicitly at DELIVER."
-  - description: "TASK-019 must run before TASK-008 and before any pre-merge check; if the checks still point at the repo root while the app lives in Home&Food/ they pass on nothing."
+    mitigation: "Sequence TASK-017 first (order 1); if a bump breaks tests, pin to the highest supported non-breaking major and record the residual advisory rather than blocking the cycle."
+  - description: "TASK-016 adds the no-match-filter case to REQ-005 criterion 3 — a behaviour extension, not a silent fix; the unfiltered view is unchanged."
+    likelihood: high
+    mitigation: "Open DESIGN with the REQ-005 impact as its first decision; update the REQ-005 regression test (TST-054..056) alongside the fix; do not merge without the DEC."
+  - description: "CI (TASK-007) must be sequenced after the toolchain upgrade and coverage gate, or the pipeline starts red."
     likelihood: medium
-    mitigation: "Sequence TASK-019 first (order 1); its acceptance criterion proves the four checks and the audit run in Home&Food/."
-  - description: "TASK-004 carries a data-model decision (the shopping-list uniqueness key) that must be settled in DESIGN before code."
-    likelihood: medium
-    mitigation: "Open DESIGN with the uniqueness key as its first decision; TASK-004 stays blocked until it is recorded."
+    mitigation: "Order 4-5 after TASK-017/018/015-adjacent work; the delivered commit must show a green run of all four checks."
 
-created: "2026-12-10T14:06:05Z"
-updated: "2026-12-10T14:06:05Z"
+created: "2026-12-11T10:52:03Z"
+updated: "2026-12-11T11:40:00Z"
