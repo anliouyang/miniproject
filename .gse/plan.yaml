@@ -64,7 +64,10 @@ workflow:
     - activity: produce
       completed_at: "2026-12-11T09:15:46Z"
       notes: "6/6 tasks produced to review: TASK-019, TASK-006, TASK-003, TASK-004, TASK-014, TASK-008. 58 tests; budget 12/12. Found and fixed a sprint-1 ranking-engine defect (RVW-046 regression)."
-  active: review
+    - activity: review
+      completed_at: "2026-12-11T09:53:09Z"
+      notes: "44 findings (2 HIGH, 17 MEDIUM, 25 LOW) from six perspectives + the devil's advocate. TASK-019/TASK-014 reviewed clean; TASK-006/TASK-003/TASK-004/TASK-008 → fixing."
+  active: fix
   pending: [deliver]
   skipped:
     - activity: preview
@@ -80,6 +83,10 @@ coherence:
     - timestamp: "2026-12-10T14:11:04Z"
       trigger: out-of-order-activity
       description: "/gse:tests --strategy ran before REQS persist/approval and before DESIGN/PREVIEW, at the user's explicit request. 16 new TSTs defined (TST-045..060)."
+      budget_impact: "0 pts"
+    - timestamp: "2026-12-11T09:53:09Z"
+      trigger: review
+      description: "REVIEW produced 2 HIGH + 17 MEDIUM findings → FIX inserted at the head of the pending queue (4 tasks → fixing)."
       budget_impact: "0 pts"
   alerts: []
 
