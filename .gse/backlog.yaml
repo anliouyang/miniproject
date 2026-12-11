@@ -18,10 +18,11 @@ items:
     onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing
     1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine;
     adding Chinese shows the explicit empty state.
-  status: fixing
+  status: done
+  review_findings_fixed: 3
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-03
   git:
@@ -58,10 +59,11 @@ items:
     - GAP-04
   acceptance_criteria: Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row;
     checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code.
-  status: fixing
+  status: done
+  review_findings_fixed: 5
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-04
   git:
@@ -98,10 +100,11 @@ items:
     - GAP-06
   acceptance_criteria: A test fails if the planner loses its week slots or the shopping list loses a row or its
     checked state; it passes on the current code before refactoring begins.
-  status: fixing
+  status: done
+  review_findings_fixed: 2
   requires_review: false
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-06
   git:
@@ -180,10 +183,11 @@ items:
   acceptance_criteria: docker build --platform linux/arm64 ./Home&Food succeeds; the running container answers GET /
     with HTTP 200; a positive assertion over the image contents finds no secret value in the built output;
     .dockerignore excludes node_modules, dist, .git, docs, env files and *.local.
-  status: fixing
+  status: done
+  review_findings_fixed: 1
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: 2026-12-11T10:06:02Z
   origin: plan
   origin_ref: GAP-08
   git:

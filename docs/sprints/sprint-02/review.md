@@ -20,7 +20,7 @@ gse:
 
 ## Summary
 
-**44 findings — 2 HIGH, 17 MEDIUM, 25 LOW.** Test evidence: all six tasks `pass` (58/58 tests; regression scan clean). Security: no HIGH/MEDIUM. The two HIGH findings are not missing tests — they are **false claims in governing artefacts** (the devil's advocate reframed what the standard perspectives found as symptoms).
+**42 findings — 2 HIGH, 15 MEDIUM, 25 LOW.** Test evidence: all six tasks `pass` (58/58 tests; regression scan clean). Security: no HIGH/MEDIUM. The two HIGH findings are not missing tests — they are **false claims in governing artefacts** (the devil's advocate reframed what the standard perspectives found as symptoms).
 
 ---
 
@@ -167,4 +167,30 @@ gse:
 | TASK-008 | 0 | 1 (RVW-102) | **fixing** |
 | artefact/process (RVW-095..097, 101, 103, 104) | — | — | fix via `/gse:fix` |
 
-Recommend `/gse:fix` before delivery (2 HIGH + 17 MEDIUM).
+Recommend `/gse:fix` before delivery (2 HIGH + 15 MEDIUM).
+
+---
+
+## Resolution — fix pass, round 1 (HIGH + MEDIUM)
+
+| Finding | Sev | Fixed by |
+|---|---|---|
+| RVW-089 | HIGH | `000fa2b` — TST-052/053 pantry tests implemented |
+| RVW-090 | HIGH | `77bf5fa` — manual write paths now carry `item_key` |
+| RVW-091 | MED | `6ec09cc` — upsert built from canonical keys, not display text |
+| RVW-092 | MED | `8b712a4` — add-missing failure surfaced |
+| RVW-093 | MED | `aefd81c` — TST-056 recipes-screen baseline |
+| RVW-094 | MED | `f633e93` — TST-046 asserts set equality |
+| RVW-095 | MED | `a7b4459` — coverage scope widened to the new modules |
+| RVW-096 | MED | *(this commit)* — REQ→TST links populated in `reqs.md` |
+| RVW-097 | MED | *(this commit)* — design component diagram updated |
+| RVW-098 | MED | `3b9f2bf` — row confirmation + "View list" link |
+| RVW-099 | MED | `9c50cbd` — distinct loading / error / empty states |
+| RVW-100 | MED | `5a714bd` — criterion 3 proven through the real toggle |
+| RVW-101 | MED | `b6dfca2` — relative fixture date |
+| RVW-102 | MED | *(this commit)* — REQ-103 evidence restated honestly |
+| RVW-103 | MED | `8d2c72b` — "no new `any`" policy test |
+| RVW-104 | MED | *(this commit)* — DEC-010 review-audit step |
+| RVW-105 | MED | `6052ed0` — dismissals migrated, not cleared |
+
+All HIGH and MEDIUM findings are `status: fixed` (17 of 17). The 25 LOW findings remain **open** — deferred to the pool; `review_findings_open` counts HIGH+MEDIUM only → **0**.

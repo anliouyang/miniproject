@@ -26,7 +26,9 @@ read and write goes through `src/lib/local-db` — a small Supabase-shaped clien
 over `localStorage`. React Query sits above it as the cache; screens never touch
 storage directly.
 
-Sprint 1 adds two pure modules under `src/lib` and changes nothing else:
+Sprint 1 added two pure modules under `src/lib`. **Sprint 2 adds the rendered section,
+the shopping-list action, the storage-error surface and the `item_key` migration**
+(DES-004/005/006, DEC-009):
 
 ```
   pages/RecipesPage ──────────────→ lib/recipe-filter ─→ types (type-only)
@@ -46,6 +48,19 @@ Sprint 1 adds two pure modules under `src/lib` and changes nothing else:
 Direction of dependency is one-way and downward: pages depend on `lib`, `lib`
 never imports a page or a component. `recommendation` depends on `recipe-filter`
 and `ingredients`; neither depends on `recommendation`.
+
+**Sprint-2 modules (DES-004/005/006, DEC-009) — same one-way rule:**
+
+```
+  pages/PlannerPage ─→ components/planner/DinnerTonight (DES-004) ─→ lib/recommendation
+                    └─→ lib/shopping-list-action (DES-005, DEC-009)
+                             ├→ lib/recommendation
+                             └→ lib/shopping-list
+  components/layout/StorageErrorBanner (DES-006) ─→ hooks/useStorageError ─→ lib/local-db/storage-error
+  lib/local-db/migrations (DEC-009) ─→ lib/local-db/client  (boot: item_key backfill + dismissal re-key)
+```
+
+`lib/*` imports only `lib/*` and types; `components/*` and `hooks/*` sit above them.
 
 
 ## Component Diagram

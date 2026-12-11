@@ -201,3 +201,29 @@
 - **Refined by:** RVW-085 (design security pass) — the identity is stored as `shopping_list_items.item_key` with a unique index and a backfill migration; the auto-regeneration path is moved onto the same key.
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-010 — Review must audit every "verified" label against a covering test
+
+- **Sprint:** 2
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:review
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Add a standing review step — *for every `Verified in:` label and every DEC/DES claim, name the test or evidence that makes it true; if none exists, downgrade the label.*
+- **Context:** the cycle-2 review (six perspectives + devil's advocate, RVW-104) found that three governing claims were false, not merely under-tested: REQ-001 "verified in sprint 2" (no pantry test — RVW-089), DEC-009/DES-005 "one identity governs the table" (manual write paths bypassed `item_key` — RVW-090), and REQ-005 "verified" with criterion 3 unwritten (RVW-093). The six perspectives caught the missing tests but trusted the labels; only the devil's advocate reframed the labels themselves as the defect.
+- **Options considered:** (1) add the audit as a standing review step; (2) rely on the deterministic TST-coverage check alone; (3) leave it to the devil's advocate.
+- **Chosen:** Option 1 (plus the deterministic check, option 2).
+- **Excluded alternative:** relying on the TST-coverage check alone (option 2) catches a declared-but-unwritten TST, but not a label with *no* declared TST at all (REQ-001's case) nor a design claim contradicted by code (RVW-090).
+- **Rationale:** "green" is not the same as "the claims made about green are true"; the review must verify the artefact's own assertions against the code, not only the code against the tests.
+- **Consequence horizon:**
+  - **Now:** the fix pass implemented the missing tests (TST-052/053, TST-056) and made the manual write paths honour `item_key`.
+  - **3 months:** false "verified" labels are caught at review rather than at the next audit.
+  - **1 year:** the traceability chain stays trustworthy because each link is checked, not assumed.
+- **Reversibility:** Low cost — a review-checklist addition.
+- **Review trigger:** if the audit step produces no findings across two sprints, consider folding it into the deterministic checks.
+- **Traces:**
+  - derives_from: [RVW-104, RVW-089, RVW-090, RVW-093]
+  - impacts: []
+- **Status:** accepted
+- **Decided by:** agent

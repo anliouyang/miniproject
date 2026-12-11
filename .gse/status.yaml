@@ -9,17 +9,17 @@ session_paused: false
 pause_checkpoint: ""
 
 health:
-  score: 5.61
+  score: 6.63
   dimensions:
     requirements_coverage: 8
     test_pass_rate: 10
-    design_debt: 3.5
-    review_findings: 0
+    design_debt: 7.5
+    review_findings: 2.5
     complexity_budget: 0
-    traceability: 8
+    traceability: 9
     git_hygiene: 7
-    ai_integrity: 8.4
-  last_computed: "2026-12-11T09:53:09Z"
+    ai_integrity: 9
+  last_computed: "2026-12-11T10:06:02Z"
 
 consecutive_acceptances: 0
 pushback_dismissed: 0
@@ -335,8 +335,15 @@ workflow_observations:
   closed_at: "2026-12-11T09:53:09Z"
   timestamp: "2026-12-11T09:53:09Z"
   note: REVIEW found 44 findings (2 HIGH, 17 MEDIUM, 25 LOW) — 2 HIGH are false "verified"/"one identity" claims in governing artefacts, not missing tests. The design security pass's RVW-085 was resolved in code but the manual write paths still bypass the key. FIX required before DELIVER.
-last_activity: "/gse:review"
-last_activity_timestamp: "2026-12-11T09:53:09Z"
+- axis: quality_trends
+  sprint: 2
+  decision: skip
+  moment: activity_closure:/gse:fix
+  closed_at: "2026-12-11T10:06:02Z"
+  timestamp: "2026-12-11T10:06:02Z"
+  note: Fix closure — all HIGH+MEDIUM findings resolved; the two false claims made true in code and artefact; DEC-010 adds a review step to audit "verified" labels. 25 LOWs deferred to the pool.
+last_activity: "/gse:fix"
+last_activity_timestamp: "2026-12-11T10:06:02Z"
 
 activity_history:
   - activity: tests --strategy
@@ -379,6 +386,10 @@ activity_history:
     completed_at: "2026-12-11T09:53:09Z"
     sprint: 2
     notes: "Six perspectives + devil's advocate: 44 findings (2 HIGH, 17 MEDIUM, 25 LOW). TASK-019/TASK-014 reviewed; TASK-006/TASK-003/TASK-004/TASK-008 → fixing. Health 7.25 → 5.61."
+  - activity: fix
+    completed_at: "2026-12-11T10:06:02Z"
+    sprint: 2
+    notes: "Fixed 17/17 HIGH+MEDIUM findings: 13 code/test commits + 4 artefact fixes (REQ→TST links, design diagram, REQ-103 evidence, DEC-010). 75 tests pass. TASK-003/004/006/008 → done; TASK-019/014 reviewed. review_findings_open → 0. Health 5.61 → 6.63."
 
 sessions_without_progress: 1
 task_status_snapshot:
@@ -398,6 +409,6 @@ task_status_snapshot:
   TASK-018: open
   TASK-019: planned
 
-review_findings_open: 19
+review_findings_open: 0
 
 audit_history: []

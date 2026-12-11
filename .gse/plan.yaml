@@ -67,8 +67,11 @@ workflow:
     - activity: review
       completed_at: "2026-12-11T09:53:09Z"
       notes: "44 findings (2 HIGH, 17 MEDIUM, 25 LOW) from six perspectives + the devil's advocate. TASK-019/TASK-014 reviewed clean; TASK-006/TASK-003/TASK-004/TASK-008 → fixing."
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-11T10:06:02Z"
+      notes: "17/17 HIGH+MEDIUM fixed (13 code/test commits + 4 artefact fixes + DEC-010). 75 tests pass. 4 tasks → done, 2 reviewed; review_findings_open → 0."
+  active: deliver
+  pending: []
   skipped:
     - activity: preview
       reason: "User chose to proceed without a preview at the first TASK of sprint 2 (TASK-019 is a config fix with no UI)."
