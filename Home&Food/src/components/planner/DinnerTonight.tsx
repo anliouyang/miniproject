@@ -5,6 +5,7 @@ import { Check, CookingPot, ShoppingCart } from "lucide-react";
 import { FilterBar } from "@/components/recipes/FilterBar";
 import { RecipeTitle } from "@/components/recipes/RecipeTitle";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useRecipes } from "@/hooks/useRecipes";
 import { usePantry } from "@/hooks/usePantry";
 import { useCurrentLang } from "@/hooks/useAutoTranslate";
@@ -33,8 +34,20 @@ const LIMIT = 10;
 export function DinnerTonight() {
   const { t } = useTranslation();
   const lang = useCurrentLang();
-  const { data: recipes = [] } = useRecipes();
-  const { data: pantry = [] } = usePantry();
+  const {
+    data: recipes = [],
+    isLoading: recipesLoading,
+    isError: recipesError,
+  } = useRecipes();
+  const {
+    data: pantry = [],
+    isLoading: pantryLoading,
+    isError: pantryError,
+  } = usePantry();
+  // The ranking needs both stores: while either is still loading — or has
+  // failed — the section must not claim "no recipe matches" (RVW-099).
+  const isLoading = recipesLoading || pantryLoading;
+  const isError = recipesError || pantryError;
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const qc = useQueryClient();
   const { setPage } = useNav();
@@ -104,7 +117,23 @@ export function DinnerTonight() {
         onClear={() => setSelected(new Set())}
       />
 
-      {dinner.length === 0 ? (
+      {isLoading ? (
+        <div
+          className="space-y-3"
+          aria-busy="true"
+          data-testid="dinner-loading"
+        >
+          <Skeleton className="h-20 w-full rounded-[0.75rem]" />
+          <Skeleton className="h-20 w-full rounded-[0.75rem]" />
+        </div>
+      ) : isError ? (
+        <p
+          role="alert"
+          className="rounded-[1rem] bg-destructive/10 px-6 py-4 text-destructive"
+        >
+          {t("recipes.loadError")}
+        </p>
+      ) : dinner.length === 0 ? (
         <p
           role="status"
           className="rounded-[1rem] bg-white/40 px-6 py-8 text-center text-muted-foreground"
