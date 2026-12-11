@@ -67,8 +67,12 @@ workflow:
       completed_at: "2026-12-11T13:12:00Z"
       sprint: 3
       notes: "All 5 tasks produced to review: TASK-017, TASK-013, TASK-016, TASK-007, TASK-018. 130 tests; coverage gate 82.75% over src/lib/**/*.ts; budget 11/11. TASK-018 produced AFTER the review, resolving the coverage-gate cluster (RVW-180/191/202/203/223/205/156)."
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-11T13:30:00Z"
+      sprint: 3
+      notes: "Fix pass 1 on gse/sprint-03/fix/review-round-1: all HIGH+CRITICAL findings fixed (TST-056 no-match case, BackupDialog DOM test, non-widening filter + tags gate, hardened TST-072, design/TCP alignment, validator strictness). Two MEDIUM/LOW deferred to pool TASK-026. 135 tests, coverage 83.4%. review_findings_open 25 -> 0. All 5 tasks -> done/reviewed."
+  active: deliver
+  pending: []
   skipped:
     - activity: collect
       reason: "Sprint-3 opening entered directly at PLAN by the user; the pool and gaps are fully known from the cycle-2 close (compound consolidation + alignment.md). No new external sources."

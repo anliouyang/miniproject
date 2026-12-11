@@ -15,10 +15,10 @@ items:
     - GAP-07
   acceptance_criteria: A green run on the delivered commit shows all four checks executed and passing; a deliberately
     broken ranking rule makes the run red.
-  status: fixing
+  status: done
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-11T13:30:00Z'
   origin: plan
   origin_ref: GAP-07
   git:
@@ -173,10 +173,10 @@ items:
     - RVW-022
   acceptance_criteria: A restore payload containing a non-string in a string column is rejected with a visible message
     and changes nothing; a valid payload still restores; rescue() cannot throw on a storage access failure.
-  status: fixing
+  status: done
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-11T13:30:00Z'
   origin: review
   origin_ref: RVW-022
   git:
@@ -257,10 +257,10 @@ items:
   acceptance_criteria: Selecting a tag id that no recipe carries returns an empty list; the category grouping comes
     from the tag catalogue, not the candidate list; the Recipes empty state is a live region (role="status") matching
     the Planner's (RVW-136); a test covers the case.
-  status: fixing
+  status: done
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-11T13:30:00Z'
   origin: review
   origin_ref: RVW-043
   git:
@@ -299,10 +299,10 @@ items:
     - RVW-084
   acceptance_criteria: npm audit --omit=dev --audit-level=moderate reports 0 for shipped dependencies; npm audit
     --audit-level=high reports 0; the four checks still pass after the bumps; vitest stays on a supported major.
-  status: fixing
+  status: done
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-11T13:30:00Z'
   origin: review
   origin_ref: RVW-080
   git:
@@ -340,10 +340,10 @@ items:
   acceptance_criteria: npm run test:coverage runs the threshold and is part of the delivered checks; coverage.include
     covers src/lib/**/*.ts with explicit excludes; ingredients.ts has tests for canonicalUnit, toBaseMeasure, formatMeasure
     and guessCategoryId.
-  status: review
+  status: reviewed
   requires_review: false
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-11T13:30:00Z'
   origin: review
   origin_ref: RVW-076
   git:
@@ -586,3 +586,41 @@ items:
     summary: null
   created: '2026-12-11T11:35:00Z'
   updated: '2026-12-11T11:35:00Z'
+- id: TASK-026
+  title: 'Localise the refusal messages and group the filter chips'
+  description: 'Two MEDIUM/LOW findings deferred from the sprint-3 review fix pass. (RVW-210) the five backup-refusal messages are English literals in a three-locale app (WCAG 3.1.2) — move them to locale keys (one per cause: unreadable / notOurs / foreign / damaged / tooLarge) and have the client return a cause code rather than prose. (RVW-214) the filter chips are a flat run of toggle buttons for assistive tech — wrap each category in fieldset/legend (or role=group + aria-labelledby) so a chip announces the dimension it constrains.'
+  artefact_type: code
+  sprint: null
+  priority: should
+  complexity: 2
+  traces:
+    implements:
+    - REQ-007
+    - REQ-002
+    derives_from:
+    - RVW-210
+    - RVW-214
+  acceptance_criteria: 'A refusal is shown in the active language in all three locales; each filter category is an accessible group with its heading as the name; the existing tests stay green.'
+  status: open
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: review
+  origin_ref: RVW-210
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-11T13:30:00Z'
+  updated: '2026-12-11T13:30:00Z'

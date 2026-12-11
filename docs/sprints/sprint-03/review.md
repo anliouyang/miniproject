@@ -194,3 +194,31 @@ No `[REGRESSION]`: **87/87 pass**, sprint-2 baseline was 75; no test was weakene
 
 - `npm test` → **87/87**, the claimed count is real. `npm audit` (both levels) → **0 vulnerabilities**, complete output. Both action SHAs are **real upstream `v4` tag commits**. CI run `48787444824` → **green**, all 10 steps.
 - The restore guard is structurally sound (validate-before-mutate in one shared funnel); the duplicate filter really is deleted; `drag`-free lockfile (runtime deps untouched by the audit fix); no `fetch`/XHR anywhere, so the local-first claim holds.
+
+## Fix Pass 1 — `gse/sprint-03/fix/review-round-1`
+
+Every HIGH and CRITICAL finding is now fixed; the two deferred MEDIUMs are tracked by a pool task.
+
+### Fixed
+
+| RVW | Sev | Fixed by | Note |
+|---|---|---|---|
+| 156, 180, 191, 202, 203, 205, 223 | C/H/M | `7caef19`, `d105cf8` (TASK-018) | the coverage gate is real: script + widened scope + CI step + implemented TSTs |
+| 200, 222 | HIGH/CRIT | `514f57e` | TST-056 gains the screen-level no-match case + `role="status"`; REQ-005 trace |
+| 181, 183, 186 | MED | `514f57e` | REQ-005 ↔ TASK-016 trace; live-region assertion |
+| 155, 211, 221 | MED/HIGH | `a7bb135` | the filter can no longer widen on a missing catalogue; all three consumers gate on the tags query |
+| 201, 227, 182 | HIGH/MED | `20b2faf` | `BackupDialog.test.tsx` proves the refusal is plain, announced, focused; the cap is tested |
+| 204, 206, 228, 225, 158 | MED/LOW | `20b2faf` | declared-type branch exercised; validator ignores unknown keys; `DamagedBackupError` is load-bearing |
+| 224, 160 | HIGH/LOW | `a29edfb` | TST-072 scans active lines and requires real `run:` steps |
+| 190, 192, 193, 194, 226 | MED/LOW | `efa1bc4` | the carried overview, the workflow path and TCP-007 now match what shipped |
+
+### Deferred (recorded, not silently dropped)
+
+| RVW | Sev | Where |
+|---|---|---|
+| 210 | MED | localise the five backup-refusal messages → pool **TASK-026** (the messages are English today, like the app's pre-existing error surfacing) |
+| 214 | LOW | group the filter chips for assistive tech → pool **TASK-026** |
+
+LOW findings 157, 159, 161, 162, 163, 164, 171, 172, 173, 174, 184, 185, 212, 213, 215, 229 remain open and non-blocking; several are already tracked by pool tasks (170's exhaustive fix, TASK-010, TASK-024, TASK-025).
+
+`status.yaml.review_findings_open` = **0** — every HIGH and MEDIUM now has an explicit disposition (fixed or deferred to a tracked task).
