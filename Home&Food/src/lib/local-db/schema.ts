@@ -15,6 +15,12 @@ type Default = () => unknown;
 export type TableDef = {
   /** Every column, in schema order. Missing keys are filled with null. */
   columns: string[];
+  /**
+   * The JSON type of each column that is **not** text. Absent columns are text.
+   * Declared only where the seed data or a default proves it, so `validateRow`
+   * can never refuse a backup the app itself produced.
+   */
+  types?: Record<string, "number" | "boolean">;
   /** Identifies a row across copies of the data; used by the backup sync. */
   primaryKey: string[];
   /** Applied on insert when the caller left the column out. */
@@ -39,6 +45,7 @@ export const TABLES: Record<string, TableDef> = {
     ],
     defaults: { id: uuid, sort_order: zero, created_at: now },
     unique: [{ name: "categories_pkey", columns: ["id"] }],
+    types: { sort_order: "number" },
   },
 
   tags: {
@@ -67,6 +74,7 @@ export const TABLES: Record<string, TableDef> = {
     ],
     defaults: { id: uuid, sort_order: zero },
     unique: [{ name: "ingredient_lines_pkey", columns: ["id"] }],
+    types: { sort_order: "number", quantity: "number" },
   },
 
   recipe_photos: {
@@ -74,6 +82,7 @@ export const TABLES: Record<string, TableDef> = {
     columns: ["id", "recipe_id", "url", "sort_order"],
     defaults: { id: uuid, sort_order: zero },
     unique: [{ name: "recipe_photos_pkey", columns: ["id"] }],
+    types: { sort_order: "number" },
   },
 
   recipe_tags: {
@@ -89,6 +98,7 @@ export const TABLES: Record<string, TableDef> = {
       "cooked_at",
     ],
     defaults: { id: uuid, eat_out: no, takeaway: no, cook_home: no },
+    types: { eat_out: "boolean", takeaway: "boolean", cook_home: "boolean" },
     unique: [
       { name: "plan_slots_pkey", columns: ["id"] },
       { name: "plan_slots_date_meal_type_key", columns: ["date", "meal_type"] },
@@ -99,6 +109,7 @@ export const TABLES: Record<string, TableDef> = {
     primaryKey: ["id"],
     columns: ["id", "slot_id", "recipe_id", "sort_order", "servings"],
     defaults: { id: uuid, sort_order: zero, servings: () => 1 },
+    types: { sort_order: "number", servings: "number" },
     unique: [
       { name: "plan_slot_recipes_pkey", columns: ["id"] },
       {
@@ -128,6 +139,7 @@ export const TABLES: Record<string, TableDef> = {
       "checked", "category_id", "item_key", "created_at",
     ],
     defaults: { id: uuid, checked: no, created_at: now },
+    types: { checked: "boolean" },
     unique: [
       { name: "shopping_list_items_pkey", columns: ["id"] },
       // The canonical identity of the ingredient, `pantryKey(name_en)` — one
@@ -170,6 +182,13 @@ export const TABLES: Record<string, TableDef> = {
     defaults: { id: uuid, created_at: now, updated_at: now },
     touch: ["updated_at"],
     unique: [{ name: "restaurant_visits_pkey", columns: ["id"] }],
+    types: {
+      score_location: "number",
+      score_environment: "number",
+      score_service: "number",
+      score_pricing: "number",
+      score_taste: "number",
+    },
   },
 };
 
@@ -268,4 +287,39 @@ export function normalize(table: string, input: Row): Row {
   const row: Row = {};
   for (const col of def.columns) row[col] = input[col] ?? null;
   return row;
+}
+
+/** A backup the app refuses to load, with a message written for its reader. */
+export class DamagedBackupError extends Error {}
+
+const PRIMITIVE = new Set(["string", "number", "boolean"]);
+
+/**
+ * Refuse a row a backup cannot be trusted to carry.
+ *
+ * `normalize` (above) *projects* a row — it copies whatever value is present.
+ * That is not enough on the restore path: a row holding an object or a list
+ * does not merely fail to render, it white-screens the app **and is written
+ * first**, so a reload does not clear it (RVW-022). This runs before anything
+ * is stored, and its message is deliberately plain — the reader is a cook, not
+ * a developer (REQ-007 criterion 1).
+ */
+export function validateRow(table: string, row: unknown): void {
+  const damaged = () =>
+    new DamagedBackupError(
+      "This file can't be used — one of its saved rows isn't in the right format. Nothing has been changed.",
+    );
+  if (row === null || typeof row !== "object" || Array.isArray(row)) {
+    throw damaged();
+  }
+  const declared = TABLES[table]?.types;
+  for (const [col, value] of Object.entries(row as Row)) {
+    if (value === null || value === undefined) continue;
+    const actual = typeof value;
+    // A nested value (object or list) is what the renderer cannot survive.
+    if (!PRIMITIVE.has(actual)) throw damaged();
+    // A declared column must also hold the kind of value it declares.
+    const expected = declared?.[col];
+    if (expected && actual !== expected) throw damaged();
+  }
 }

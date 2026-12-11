@@ -19,6 +19,16 @@ import { createLocalClient } from "@/lib/local-db/client";
 const client = () => createLocalClient();
 type Client = ReturnType<typeof client>;
 
+/**
+ * The stored content, without the snapshot's volatile `savedAt` stamp — so
+ * "nothing changed" can be asserted without depending on the clock.
+ */
+function content(c: Client) {
+  const snap = JSON.parse(c.local.snapshot());
+  delete snap.savedAt;
+  return snap as unknown;
+}
+
 /** A real backup, with the first row of a non-empty table overwritten. */
 function tampered(c: Client, patch: Record<string, unknown>): string {
   const snap = JSON.parse(c.local.snapshot());
@@ -44,7 +54,7 @@ describe("backup restore is validated (TASK-013; REQ-007)", () => {
 
   it("TST-062 — refuses a row whose value is the wrong kind, and changes nothing (REQ-007 criterion 1)", () => {
     const c = client();
-    const before = c.local.snapshot();
+    const before = content(c);
     const bad = tampered(c, { title_en: { nested: true } });
 
     const message = rejection(c, bad);
@@ -56,12 +66,12 @@ describe("backup restore is validated (TASK-013; REQ-007)", () => {
     expect(message).not.toMatch(/tables?[ _]/i);
 
     // Nothing changed — no white screen survives a reload.
-    expect(c.local.snapshot()).toBe(before);
+    expect(content(c)).toEqual(before);
   });
 
   it("TST-062 — refuses a null row and an unreadable file, and changes nothing", () => {
     const c = client();
-    const before = c.local.snapshot();
+    const before = content(c);
 
     const snap = JSON.parse(c.local.snapshot());
     const table = Object.keys(snap.tables).find(
@@ -71,7 +81,7 @@ describe("backup restore is validated (TASK-013; REQ-007)", () => {
 
     expect(rejection(c, JSON.stringify(snap))).toMatch(/can't be used/i);
     expect(rejection(c, "{ not json")).toMatch(/can't be used/i);
-    expect(c.local.snapshot()).toBe(before);
+    expect(content(c)).toEqual(before);
   });
 
   it("TST-063 — a valid backup still restores (REQ-007 criterion 2)", async () => {
