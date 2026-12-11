@@ -55,3 +55,13 @@ competency_map:
       last_session: "2026-12-11"
       mode: contextual
       note: "First contact in sprint 2 — the ARM64 nginx image shipped (TASK-008, REQ-103); the build + run + GET / = 200 loop was exercised. No server deploy yet."
+    ci-and-coverage-gates:
+      level: practiced
+      last_session: "2026-12-11"
+      mode: contextual
+      note: "Sprint 3 — CI, coverage configuration, an enforced threshold, SHA-pinned actions and the two advisory gates were all exercised end to end (TASK-007/018). Next: what a deterministic gate looks like versus a review checklist line (the lesson DEC-010 did not prevent)."
+    scoping-choices:
+      level: seen
+      last_session: "2026-12-11"
+      mode: contextual
+      note: "Sprint 3 — at the fix Gate the user chose a scoped option (CRITICAL/HIGH + cheap MEDIUMs) and explicitly deferred two MEDIUMs to a tracked task, rather than accepting everything. First observed instance of informed narrowing."

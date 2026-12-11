@@ -1,9 +1,7 @@
 items:
 - id: TASK-001
   title: Lift filterRecipes out of RecipesPage into a pure, testable module
-  description: The tag-filter engine exists but is a private function inside the RecipesPage component, unreachable
-    by any other screen. Move it to src/lib as a pure function, keep the recipes screen working on it, and cover
-    both states (before and after) with tests. This is the card's 'one named refactor with tests before and after'.
+  description: The tag-filter engine exists but is a private function inside the RecipesPage component, unreachable by any other screen. Move it to src/lib as a pure function, keep the recipes screen working on it, and cover both states (before and after) with tests. This is the card's 'one named refactor with tests before and after'.
   artefact_type: code
   sprint: 1
   priority: must
@@ -14,9 +12,7 @@ items:
     derives_from:
     - INT-001
     - GAP-01
-  acceptance_criteria: filterRecipes is exported from src/lib; RecipesPage imports it instead of defining it; identical
-    behaviour on the card's filter examples (Vegetarian + Quick → 2 recipes; + Chinese → 0); a test existed and
-    passed before the move and still passes after, with the same assertions unedited.
+  acceptance_criteria: filterRecipes is exported from src/lib; RecipesPage imports it instead of defining it; identical behaviour on the card's filter examples (Vegetarian + Quick → 2 recipes; + Chinese → 0); a test existed and passed before the move and still passes after, with the same assertions unedited.
   status: delivered
   requires_review: true
   delivered_at: '2026-12-10T16:40:00Z'
@@ -37,15 +33,12 @@ items:
     timestamp: null
     pass_rate: null
     code_coverage: null
-    summary: 'TST-013 written before extraction (failed: module not found), green after; 11 tests pass; typecheck,
-      lint, build green'
+    summary: 'TST-013 written before extraction (failed: module not found), green after; 11 tests pass; typecheck, lint, build green'
   created: '2026-12-10T11:09:17Z'
   updated: '2026-12-10T11:09:17Z'
 - id: TASK-002
   title: Pure missing-count and ranking functions with table-driven tests
-  description: 'Compose filter → missing count → sort as pure functions under src/lib. Missing count uses the existing
-    canonical names (pantryKey / canonicalName) so plurals and synonyms match. Ranking: fewest missing first, zero
-    first, ties alphabetical. Ordered match set is capped at 10 only when more than 10 match.'
+  description: 'Compose filter → missing count → sort as pure functions under src/lib. Missing count uses the existing canonical names (pantryKey / canonicalName) so plurals and synonyms match. Ranking: fewest missing first, zero first, ties alphabetical. Ordered match set is capped at 10 only when more than 10 match.'
   artefact_type: code
   sprint: 1
   priority: must
@@ -57,9 +50,7 @@ items:
     derives_from:
     - INT-001
     - GAP-02
-  acceptance_criteria: 'Table-driven tests cover: zero-missing first; ties alphabetical; ''scallions'' matching
-    ''spring onions''; 12 matches → 10 shown; 7 matches → 7 shown; empty pantry → all recipes at equal missing count.
-    80% line coverage on the new pure modules.'
+  acceptance_criteria: 'Table-driven tests cover: zero-missing first; ties alphabetical; ''scallions'' matching ''spring onions''; 12 matches → 10 shown; 7 matches → 7 shown; empty pantry → all recipes at equal missing count. 80% line coverage on the new pure modules.'
   status: delivered
   requires_review: true
   delivered_at: '2026-12-10T16:40:00Z'
@@ -85,9 +76,7 @@ items:
   updated: '2026-12-10T11:09:17Z'
 - id: TASK-005
   title: 'Test and lint baseline: vitest, Testing Library, ESLint, npm scripts'
-  description: The repository has no test runner and no linter, yet git.pre_merge_check in config.yaml invokes 'npm
-    test' and 'npm run lint'. Without this task the first delivery blocks on its own pre-merge check. Also the prerequisite
-    for every other test task.
+  description: The repository has no test runner and no linter, yet git.pre_merge_check in config.yaml invokes 'npm test' and 'npm run lint'. Without this task the first delivery blocks on its own pre-merge check. Also the prerequisite for every other test task.
   artefact_type: config
   sprint: 1
   priority: must
@@ -99,8 +88,7 @@ items:
     derives_from:
     - INT-001
     - GAP-05
-  acceptance_criteria: npm test runs vitest; npm run lint runs ESLint; both exit 0 on a clean tree; typecheck and
-    build still pass; no new 'any' introduced by the config change.
+  acceptance_criteria: npm test runs vitest; npm run lint runs ESLint; both exit 0 on a clean tree; typecheck and build still pass; no new 'any' introduced by the config change.
   status: delivered
   requires_review: true
   delivered_at: '2026-12-10T16:40:00Z'
@@ -126,9 +114,7 @@ items:
   updated: '2026-12-10T11:09:17Z'
 - id: TASK-009
   title: Tag the 8–12 demo recipes so the filters have real data
-  description: Manual data work, not UI work. Only 13 of 53 recipes carry a meal type today and 40 carry none. The
-    demo path needs its recipes tagged across cuisine, diet, time investment and meal type. The remaining 41 recipes
-    stay untagged by design.
+  description: Manual data work, not UI work. Only 13 of 53 recipes carry a meal type today and 40 carry none. The demo path needs its recipes tagged across cuisine, diet, time investment and meal type. The remaining 41 recipes stay untagged by design.
   artefact_type: import
   sprint: 1
   priority: must
@@ -139,9 +125,7 @@ items:
     derives_from:
     - INT-001
     - GAP-09
-  acceptance_criteria: All 53 recipes carry at least one tag in each of the four categories (cuisine, diet, time
-    investment, meal type). The demo filters resolve against the whole library, not just a prepared subset. Recorded
-    as DEC-003, overriding the frozen card's demo-only rule.
+  acceptance_criteria: All 53 recipes carry at least one tag in each of the four categories (cuisine, diet, time investment, meal type). The demo filters resolve against the whole library, not just a prepared subset. Recorded as DEC-003, overriding the frozen card's demo-only rule.
   status: delivered
   requires_review: false
   delivered_at: '2026-12-10T16:40:00Z'
@@ -162,16 +146,12 @@ items:
     timestamp: '2026-12-10T14:35:00Z'
     pass_rate: 100
     code_coverage: null
-    summary: 125 tag links added; all 53 recipes now carry cuisine, diet, time investment and meal type; typecheck
-      and build green
+    summary: 125 tag links added; all 53 recipes now carry cuisine, diet, time investment and meal type; typecheck and build green
   created: '2026-12-10T11:09:17Z'
   updated: '2026-12-10T11:09:17Z'
 - id: TASK-019
   title: Point the pre-merge checks and CI at the app's real directory
-  description: The app lives in Home&Food/ (package.json, package-lock.json, src, vite.config.ts) while the repo root has
-    no manifest. git.pre_merge_check and the planned CI workflow (TASK-007) both run npm commands from the root, where they
-    resolve nothing — npm audit silently no-opped during the sprint-2 kickoff. Align the working directory, either by
-    prefixing the checks with the app path or by moving the app to the repo root.
+  description: The app lives in Home&Food/ (package.json, package-lock.json, src, vite.config.ts) while the repo root has no manifest. git.pre_merge_check and the planned CI workflow (TASK-007) both run npm commands from the root, where they resolve nothing — npm audit silently no-opped during the sprint-2 kickoff. Align the working directory, either by prefixing the checks with the app path or by moving the app to the repo root.
   artefact_type: config
   sprint: 2
   priority: must
@@ -182,13 +162,11 @@ items:
     derives_from:
     - INT-001
     - GAP-11
-  acceptance_criteria: The four checks (typecheck, test, lint, build) succeed when run from the documented location; the
-    dependency audit scans Home&Food/package-lock.json; the CI workflow added by TASK-007 invokes the checks with the app
-    directory as its working directory.
+  acceptance_criteria: The four checks (typecheck, test, lint, build) succeed when run from the documented location; the dependency audit scans Home&Food/package-lock.json; the CI workflow added by TASK-007 invokes the checks with the app directory as its working directory.
   status: delivered
   requires_review: true
-  delivered_at: 2026-12-11T10:15:26Z
-  completed_at: 2026-12-11T09:53:09Z
+  delivered_at: 2026-12-11 10:15:26+00:00
+  completed_at: 2026-12-11 09:53:09+00:00
   origin: assess
   origin_ref: GAP-11
   git:
@@ -202,16 +180,15 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-001
-    timestamp: "2026-12-10T14:16:37Z"
+    timestamp: '2026-12-10T14:16:37Z'
     pass_rate: 100
     code_coverage: null
-    summary: "Four checks from Home&Food/ pass (typecheck, 36 tests, lint with 1 warning, build); the dependency audit now scans the lockfile."
+    summary: Four checks from Home&Food/ pass (typecheck, 36 tests, lint with 1 warning, build); the dependency audit now scans the lockfile.
   created: '2026-12-10T14:00:31Z'
   updated: '2026-12-10T14:16:37Z'
 - id: TASK-006
   title: Regression test for existing planner and shopping-list behaviour
-  description: 'The recommendation work touches shared filter and storage code. A small regression test pins the
-    behaviour the card says must keep working: the planner''s week and the shopping list''s rows and check state.'
+  description: 'The recommendation work touches shared filter and storage code. A small regression test pins the behaviour the card says must keep working: the planner''s week and the shopping list''s rows and check state.'
   artefact_type: test
   sprint: 2
   priority: must
@@ -223,13 +200,12 @@ items:
     derives_from:
     - INT-001
     - GAP-06
-  acceptance_criteria: A test fails if the planner loses its week slots or the shopping list loses a row or its
-    checked state; it passes on the current code before refactoring begins.
+  acceptance_criteria: A test fails if the planner loses its week slots or the shopping list loses a row or its checked state; it passes on the current code before refactoring begins.
   status: delivered
   review_findings_fixed: 2
   requires_review: false
-  delivered_at: 2026-12-11T10:15:26Z
-  completed_at: 2026-12-11T10:06:02Z
+  delivered_at: 2026-12-11 10:15:26+00:00
+  completed_at: 2026-12-11 10:06:02+00:00
   origin: plan
   origin_ref: GAP-06
   git:
@@ -243,17 +219,15 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-002
-    timestamp: "2026-12-10T14:38:10Z"
+    timestamp: '2026-12-10T14:38:10Z'
     pass_rate: 100
     code_coverage: null
-    summary: "38 tests pass (36 existing + TST-054/TST-055 baseline); baseline confirmed on the current code."
+    summary: 38 tests pass (36 existing + TST-054/TST-055 baseline); baseline confirmed on the current code.
   created: '2026-12-10T11:09:17Z'
   updated: '2026-12-10T14:38:10Z'
 - id: TASK-003
   title: « Dinner tonight » section at the top of the Planner page
-  description: 'Compact row of recommendations at the top of the Planner: 10 when 10+ match, every match otherwise,
-    each with its missing ingredient names, reusing FilterBar for cuisine/diet/time/meal-type selection. Explicit
-    empty state when a filter combination matches nothing; ''can cook now'' when missing count is zero.'
+  description: 'Compact row of recommendations at the top of the Planner: 10 when 10+ match, every match otherwise, each with its missing ingredient names, reusing FilterBar for cuisine/diet/time/meal-type selection. Explicit empty state when a filter combination matches nothing; ''can cook now'' when missing count is zero.'
   artefact_type: code
   sprint: 2
   priority: must
@@ -264,15 +238,12 @@ items:
     derives_from:
     - INT-001
     - GAP-03
-  acceptance_criteria: One integration test covers a filter change and the empty state. With silken tofu, spring
-    onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing
-    1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine;
-    adding Chinese shows the explicit empty state.
+  acceptance_criteria: One integration test covers a filter change and the empty state. With silken tofu, spring onions, doubanjiang, white rice and onion in the pantry, no filter shows 10 recipes with Mapo tofu (missing 1) ahead of ratatouille (missing 3); Vegetarian + Quick narrows to Pesto Pasta and Zesty Garlic & Herb Linguine; adding Chinese shows the explicit empty state.
   status: delivered
   review_findings_fixed: 3
   requires_review: true
-  delivered_at: 2026-12-11T10:15:26Z
-  completed_at: 2026-12-11T10:06:02Z
+  delivered_at: 2026-12-11 10:15:26+00:00
+  completed_at: 2026-12-11 10:06:02+00:00
   origin: plan
   origin_ref: GAP-03
   git:
@@ -286,17 +257,15 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-003
-    timestamp: "2026-12-10T14:50:22Z"
+    timestamp: '2026-12-10T14:50:22Z'
     pass_rate: 100
     code_coverage: null
-    summary: "44 tests pass; the section renders per REQ-002 criteria 1-4; a sprint-1 ranking-engine defect was found and fixed (RVW-046 regression) with a multi-element test."
+    summary: 44 tests pass; the section renders per REQ-002 criteria 1-4; a sprint-1 ranking-engine defect was found and fixed (RVW-046 regression) with a multi-element test.
   created: '2026-12-10T11:09:17Z'
   updated: '2026-12-10T14:50:22Z'
 - id: TASK-004
   title: Add a recommendation's missing ingredients to the shopping list, idempotently
-  description: One action on a recommendation pushes its missing ingredient names onto the shopping list. shopping_list_items
-    currently has no uniqueness constraint, so a naive insert duplicates rows on the second press. The dedupe rule
-    is a data-model decision and must be settled in DESIGN before implementation.
+  description: One action on a recommendation pushes its missing ingredient names onto the shopping list. shopping_list_items currently has no uniqueness constraint, so a naive insert duplicates rows on the second press. The dedupe rule is a data-model decision and must be settled in DESIGN before implementation.
   artefact_type: code
   sprint: 2
   priority: must
@@ -307,13 +276,12 @@ items:
     derives_from:
     - INT-001
     - GAP-04
-  acceptance_criteria: Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row;
-    checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code.
+  acceptance_criteria: Mapo tofu missing 'Sichuan pepper' → adding puts exactly 1 row; adding again still 1 row; checking it and reloading keeps it checked. Requires a DESIGN decision on the uniqueness key before code.
   status: delivered
   review_findings_fixed: 5
   requires_review: true
-  delivered_at: 2026-12-11T10:15:26Z
-  completed_at: 2026-12-11T10:06:02Z
+  delivered_at: 2026-12-11 10:15:26+00:00
+  completed_at: 2026-12-11 10:06:02+00:00
   origin: plan
   origin_ref: GAP-04
   git:
@@ -327,17 +295,15 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-004
-    timestamp: "2026-12-11T08:13:01Z"
+    timestamp: '2026-12-11T08:13:01Z'
     pass_rate: 100
     code_coverage: null
-    summary: "52 tests pass; idempotent add-missing (REQ-003 criteria 1-3), criterion 9, the item_key migration, and the auto-path alignment onto item_key."
+    summary: 52 tests pass; idempotent add-missing (REQ-003 criteria 1-3), criterion 9, the item_key migration, and the auto-path alignment onto item_key.
   created: '2026-12-10T11:09:17Z'
   updated: '2026-12-11T08:13:01Z'
 - id: TASK-014
   title: Surface a failed local-store write instead of swallowing it
-  description: LocalDb.persist() catches every write error and only console.warns. With the storage quota exhausted,
-    the cook's pantry edits vanish on reload with nothing on screen. REQ-104 requires a bounded, user-visible failure
-    state.
+  description: LocalDb.persist() catches every write error and only console.warns. With the storage quota exhausted, the cook's pantry edits vanish on reload with nothing on screen. REQ-104 requires a bounded, user-visible failure state.
   artefact_type: code
   sprint: 2
   priority: must
@@ -347,12 +313,11 @@ items:
     - REQ-104
     derives_from:
     - RVW-020
-  acceptance_criteria: A forced write failure sets a visible error state; the message renders in the app shell;
-    the edit is not silently discarded; the app stays usable after the failure.
+  acceptance_criteria: A forced write failure sets a visible error state; the message renders in the app shell; the edit is not silently discarded; the app stays usable after the failure.
   status: delivered
   requires_review: true
-  delivered_at: 2026-12-11T10:15:26Z
-  completed_at: 2026-12-11T09:53:09Z
+  delivered_at: 2026-12-11 10:15:26+00:00
+  completed_at: 2026-12-11 09:53:09+00:00
   origin: review
   origin_ref: RVW-020
   git:
@@ -366,19 +331,15 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-005
-    timestamp: "2026-12-11T08:26:54Z"
+    timestamp: '2026-12-11T08:26:54Z'
     pass_rate: 100
     code_coverage: null
-    summary: "55 tests pass; a forced write failure sets a visible state and renders in the app shell (REQ-104 / DES-006)."
+    summary: 55 tests pass; a forced write failure sets a visible state and renders in the app shell (REQ-104 / DES-006).
   created: '2026-12-10T14:25:00Z'
   updated: '2026-12-11T08:26:54Z'
 - id: TASK-008
   title: Multi-stage Dockerfile serving the static build with nginx on ARM64
-  description: Build the Vite output and serve it from nginx:alpine in one container on port 80, built for linux/arm64.
-    Vite is the only memory risk under 512 MB, so the build may be done outside the container and the dist copied
-    in. A .dockerignore file is a named deliverable, and the no-secret property is proven by a positive assertion
-    over the image contents rather than by a successful build (RVW-021). The app lives in Home&Food/, so the Dockerfile
-    sits there and the build context is Home&Food/, not the repository root (advisor ticket #3).
+  description: Build the Vite output and serve it from nginx:alpine in one container on port 80, built for linux/arm64. Vite is the only memory risk under 512 MB, so the build may be done outside the container and the dist copied in. A .dockerignore file is a named deliverable, and the no-secret property is proven by a positive assertion over the image contents rather than by a successful build (RVW-021). The app lives in Home&Food/, so the Dockerfile sits there and the build context is Home&Food/, not the repository root (advisor ticket
   artefact_type: config
   sprint: 2
   priority: must
@@ -389,14 +350,12 @@ items:
     derives_from:
     - INT-001
     - GAP-08
-  acceptance_criteria: docker build --platform linux/arm64 ./Home&Food succeeds; the running container answers GET /
-    with HTTP 200; a positive assertion over the image contents finds no secret value in the built output;
-    .dockerignore excludes node_modules, dist, .git, docs, env files and *.local.
+  acceptance_criteria: docker build --platform linux/arm64 ./Home&Food succeeds; the running container answers GET / with HTTP 200; a positive assertion over the image contents finds no secret value in the built output; .dockerignore excludes node_modules, dist, .git, docs, env files and *.local.
   status: delivered
   review_findings_fixed: 1
   requires_review: true
-  delivered_at: 2026-12-11T10:15:26Z
-  completed_at: 2026-12-11T10:06:02Z
+  delivered_at: 2026-12-11 10:15:26+00:00
+  completed_at: 2026-12-11 10:06:02+00:00
   origin: plan
   origin_ref: GAP-08
   git:
@@ -410,9 +369,197 @@ items:
   test_evidence:
     status: pass
     campaign_ref: TCP-006
-    timestamp: "2026-12-11T09:15:46Z"
+    timestamp: '2026-12-11T09:15:46Z'
     pass_rate: 100
     code_coverage: null
-    summary: "58 tests pass; the ARM64 image builds, the container answers GET / with 200, and the no-secret assertion over the image contents passes (REQ-103)."
+    summary: 58 tests pass; the ARM64 image builds, the container answers GET / with 200, and the no-secret assertion over the image contents passes (REQ-103).
   created: '2026-12-10T11:09:17Z'
   updated: '2026-12-11T09:15:46Z'
+- id: TASK-007
+  title: 'CI workflow: typecheck, test, lint, build'
+  description: GitHub Actions workflow running the four checks on push and pull request, with no secret and no network dependency beyond install.
+  artefact_type: config
+  sprint: 3
+  priority: should
+  complexity: 2
+  traces:
+    implements:
+    - REQ-102
+    derives_from:
+    - INT-001
+    - GAP-07
+  acceptance_criteria: A green run on the delivered commit shows all four checks executed and passing; a deliberately broken ranking rule makes the run red.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-11T13:50:00Z'
+  completed_at: '2026-12-11T13:30:00Z'
+  origin: plan
+  origin_ref: GAP-07
+  git:
+    branch: gse/sprint-03/chore/ci-workflow
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-010
+    timestamp: '2026-12-11T13:45:00Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: '87 tests pass (4 new policy assertions: TST-072 x4); four checks green. CI workflow runs the four checks from Home&Food/, both audit levels, SHA-pinned actions, read-only token.'
+  created: '2026-12-10T11:09:17Z'
+  updated: '2026-12-11T12:53:00Z'
+- id: TASK-013
+  title: Validate the backup-restore payload before persisting it
+  description: 'restore() checks JSON shape but not types: a string column can arrive as an object, React throws ''Objects are not valid as a React child'', and because restore() persists the payload the white screen survives a reload. client.local.rescue() also calls localStorage.getItem outside try/catch, unlike every other access.'
+  artefact_type: code
+  sprint: 3
+  priority: should
+  complexity: 2
+  traces:
+    implements:
+    - REQ-007
+    derives_from:
+    - RVW-022
+  acceptance_criteria: A restore payload containing a non-string in a string column is rejected with a visible message and changes nothing; a valid payload still restores; rescue() cannot throw on a storage access failure.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-11T13:50:00Z'
+  completed_at: '2026-12-11T13:30:00Z'
+  origin: review
+  origin_ref: RVW-022
+  git:
+    branch: gse/sprint-03/feat/backup-restore-validation
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-008
+    timestamp: '2026-12-11T13:45:00Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: '79 tests pass (4 new: TST-062 x2, TST-063, TST-064); four checks green. A type-invalid restore payload is refused with a plain message; the store is unchanged.'
+  created: '2026-12-10T14:25:00Z'
+  updated: '2026-12-11T12:46:00Z'
+- id: TASK-016
+  title: A selected tag carried by no candidate must empty the filter, not widen it
+  description: filterRecipes builds its AND-groups only from tags present on the input recipes, so a selected tag no candidate carries contributes no constraint and the result is wider than requested. Inherited verbatim from RecipesPage; the extraction was required to preserve behaviour (REQ-005), so the fix is deliberately outside this sprint.
+  artefact_type: code
+  sprint: 3
+  priority: should
+  complexity: 2
+  traces:
+    implements:
+    - REQ-002
+    - REQ-005
+    derives_from:
+    - RVW-043
+    - RVW-048
+    - RVW-049
+    - RVW-050
+  acceptance_criteria: Selecting a tag id that no recipe carries returns an empty list; the category grouping comes from the tag catalogue, not the candidate list; the Recipes empty state is a live region (role="status") matching the Planner's (RVW-136); a test covers the case.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-11T13:50:00Z'
+  completed_at: '2026-12-11T13:30:00Z'
+  origin: review
+  origin_ref: RVW-043
+  git:
+    branch: gse/sprint-03/feat/filter-tag-no-candidate
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-009
+    timestamp: '2026-12-11T13:45:00Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: '83 tests pass (4 new: TST-065 x2, TST-066); four checks green. The filter narrows from the tag catalogue; a tag no candidate carries returns empty, never a wider list.'
+  created: '2026-12-10T16:00:00Z'
+  updated: '2026-12-11T12:51:00Z'
+- id: TASK-017
+  title: 'Upgrade the toolchain: vitest/tinypool critical, vite high, i18next moderate'
+  description: npm audit reports 2 critical and 4 high advisories across the test and build toolchain (tinypool prototype-pollution gadget, @vitest/mocker code injection, vite dev-server file read), plus 1 moderate in i18next which is a SHIPPED dependency. None of it reaches the bundle today, but the moment CI runs an audit gate the build goes red.
+  artefact_type: config
+  sprint: 3
+  priority: should
+  complexity: 3
+  traces:
+    implements:
+    - REQ-102
+    derives_from:
+    - RVW-080
+    - RVW-081
+    - RVW-084
+  acceptance_criteria: npm audit --omit=dev --audit-level=moderate reports 0 for shipped dependencies; npm audit --audit-level=high reports 0; the four checks still pass after the bumps; vitest stays on a supported major.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-11T13:50:00Z'
+  completed_at: '2026-12-11T13:30:00Z'
+  origin: review
+  origin_ref: RVW-080
+  git:
+    branch: gse/sprint-03/chore/toolchain-upgrade
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-007
+    timestamp: '2026-12-11T13:45:00Z'
+    pass_rate: 100
+    code_coverage: null
+    summary: 75 tests pass; four checks green on vitest 5.1.2 / i18next 27.2.12 / vite 6.4.6; npm audit 0 advisories (shipped and toolchain).
+  created: '2026-12-10T16:25:00Z'
+  updated: '2026-12-11T11:52:00Z'
+- id: TASK-018
+  title: Make the coverage gate real and its scope honest
+  description: coverage.include names only the two new modules, so '98.64% overall' measures two files while ingredients.ts (432 lines) and pick-lang.ts have no tests. npm test does not pass --coverage, so the 80% threshold never runs in the four checks.
+  artefact_type: config
+  sprint: 3
+  priority: should
+  complexity: 2
+  traces:
+    implements:
+    - REQ-101
+    - REQ-102
+    derives_from:
+    - RVW-076
+  acceptance_criteria: npm run test:coverage runs the threshold and is part of the delivered checks; coverage.include covers src/lib/**/*.ts with explicit excludes; ingredients.ts has tests for canonicalUnit, toBaseMeasure, formatMeasure and guessCategoryId.
+  status: delivered
+  requires_review: false
+  delivered_at: '2026-12-11T13:50:00Z'
+  completed_at: '2026-12-11T13:30:00Z'
+  origin: review
+  origin_ref: RVW-076
+  git:
+    branch: gse/sprint-03/chore/coverage-gate
+    branch_status: deleted
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-011
+    timestamp: '2026-12-11T13:45:00Z'
+    pass_rate: 100
+    code_coverage: 82.75
+    summary: '130 tests pass (43 new: TST-067..070 table-driven, TST-071 x4); four checks green; coverage 82.75% lines over src/lib/**/*.ts (threshold 80).'
+  created: '2026-12-10T16:25:00Z'
+  updated: '2026-12-11T13:12:00Z'
