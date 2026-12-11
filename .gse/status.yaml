@@ -26,7 +26,7 @@ pushback_dismissed: 0
 fix_attempts_on_current_symptom: 0
 counters_last_write: ""
 
-activity_start_sha: "c51c0fc80bbbc8fe88f02ae6d304b95bdb06a49e"
+activity_start_sha: ""
 
 learning_preambles:
 - topic: tests-as-evidence
